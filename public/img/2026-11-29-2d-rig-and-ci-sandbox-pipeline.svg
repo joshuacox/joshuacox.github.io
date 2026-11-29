@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 500" width="1160" height="500" role="img" aria-label="Architecture diagram comparing an Auto-Discovery 2D Skeletal Rigging and Headless Visual QA Pipeline on the left with Unprivileged Updater CI Sandboxing and Zero-TOCTOU Socket Isolation on the right">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070a14"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+    </marker>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="500" rx="16" fill="url(#bg3)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- LEFT PANEL: 2D SKELETAL RIG PIPELINE -->
+  <rect x="24" y="24" width="546" height="452" rx="12" fill="#0d1120" stroke="#581c87" stroke-width="1.5"/>
+  <text x="44" y="56" fill="#c084fc" font-family="ui-monospace, monospace" font-size="15" font-weight="700">A. 152-ENTITY 2D SKELETAL RIG PIPELINE</text>
+  <text x="44" y="76" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="12">Decoupling asset discovery from 6 body-archetype procedural rigs + headless QA</text>
+
+  <!-- Step 1 -->
+  <rect x="44" y="98" width="506" height="66" rx="9" fill="#17152b" stroke="#a855f7" stroke-width="1.3"/>
+  <text x="60" y="120" fill="#e9d5ff" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">1. DROP-IN PAINTED SPRITE INGESTION</text>
+  <text x="60" y="140" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">2×2 atlas slicing → alpha cutout → convention-based registry scan (0 per-unit code edits)</text>
+  <text x="60" y="155" fill="#c084fc" font-family="ui-monospace, monospace" font-size="10">Graceful fallback: procedural geometry renders until painted PNG lands on disk</text>
+
+  <line x1="297" y1="164" x2="297" y2="184" stroke="#a855f7" stroke-width="2" marker-end="url(#arr-p)"/>
+
+  <!-- Step 2: 6 Body Archetypes Grid -->
+  <rect x="44" y="190" width="506" height="142" rx="9" fill="#0f172a" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="60" y="212" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">2. SIX BODY-ARCHETYPE RIGS + GLSL SHADER STACK</text>
+
+  <g font-family="ui-monospace, monospace" font-size="10.5" text-anchor="middle">
+    <rect x="60" y="226" width="148" height="36" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/>
+    <text x="134" y="248" fill="#c7d2fe">Quadruped Rig</text>
+
+    <rect x="223" y="226" width="148" height="36" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/>
+    <text x="297" y="248" fill="#c7d2fe">Biped / Construct</text>
+
+    <rect x="386" y="226" width="148" height="36" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/>
+    <text x="460" y="248" fill="#c7d2fe">Avian Wing Rig</text>
+
+    <rect x="60" y="274" width="148" height="36" rx="6" fill="#2e1065" stroke="#a855f7" stroke-width="1"/>
+    <text x="134" y="296" fill="#e9d5ff">Serpentine Spine</text>
+
+    <rect x="223" y="274" width="148" height="36" rx="6" fill="#2e1065" stroke="#a855f7" stroke-width="1"/>
+    <text x="297" y="296" fill="#e9d5ff">Arthropod / Critter</text>
+
+    <rect x="386" y="274" width="148" height="36" rx="6" fill="#2e1065" stroke="#a855f7" stroke-width="1"/>
+    <text x="460" y="296" fill="#e9d5ff">Winged Colossus</text>
+  </g>
+  <text x="60" y="324" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="9.5">Shaders: painted_rim • wind_sway • wing_flutter • trap_pulse (GPU motion)</text>
+
+  <line x1="297" y1="332" x2="297" y2="352" stroke="#a855f7" stroke-width="2" marker-end="url(#arr-p)"/>
+
+  <!-- Step 3: Headless Visual QA -->
+  <rect x="44" y="358" width="506" height="98" rx="9" fill="#064e3b" fill-opacity="0.35" stroke="#10b981" stroke-width="1.4"/>
+  <text x="60" y="382" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">3. HEADLESS CONTACT-SHEET VISUAL REGRESSION QA</text>
+  <text x="60" y="404" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="11.5">• Renders multi-phase stride/wing/attack strips for every body family offscreen.</text>
+  <text x="60" y="423" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="11.5">• Catches pivot offsets, alpha halo leaks, and shader clipping before commit.</text>
+  <text x="60" y="442" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10">Result: 152/152 painted animated assets verified across automated test scenes</text>
+
+  <!-- RIGHT PANEL: UNPRIVILEGED CI + ZERO-TOCTOU SOCKET WALL -->
+  <rect x="590" y="24" width="546" height="452" rx="12" fill="#0d1120" stroke="#1e3a5f" stroke-width="1.5"/>
+  <text x="610" y="56" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="15" font-weight="700">B. SANDBOXED CI &amp; SOCKET-LAYER WALL</text>
+  <text x="610" y="76" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="12">Testing root updaters safely in CI + collapsing SSRF checks into connect(2)</text>
+
+  <!-- Top Half: Unprivileged Updater CI -->
+  <rect x="610" y="98" width="506" height="164" rx="9" fill="#0f172a" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="626" y="120" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">UNPRIVILEGED SYSTEM UPDATER CI HARNESS</text>
+
+  <rect x="626" y="136" width="144" height="62" rx="7" fill="#082f49" stroke="#38bdf8" stroke-width="1"/>
+  <text x="698" y="156" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="10" font-weight="700" text-anchor="middle">Temp-Dir Sandbox</text>
+  <text x="698" y="173" fill="#bae6fd" font-family="ui-sans-serif, sans-serif" font-size="10" text-anchor="middle">Path-rewritten root</text>
+  <text x="698" y="188" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="9" text-anchor="middle">cp -r (no root perm)</text>
+
+  <line x1="770" y1="167" x2="792" y2="167" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-c)"/>
+
+  <rect x="798" y="136" width="144" height="62" rx="7" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="870" y="156" fill="#fef3c7" font-family="ui-monospace, monospace" font-size="10" font-weight="700" text-anchor="middle">Fail-Closed CLI</text>
+  <text x="870" y="173" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="10" text-anchor="middle">--version required</text>
+  <text x="870" y="188" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="9" text-anchor="middle">atomic mv -f swap</text>
+
+  <line x1="942" y1="167" x2="964" y2="167" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-c)"/>
+
+  <rect x="970" y="136" width="130" height="62" rx="7" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="1035" y="156" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="10" font-weight="700" text-anchor="middle">Namespace Sim</text>
+  <text x="1035" y="173" fill="#a7f3d0" font-family="ui-sans-serif, sans-serif" font-size="10" text-anchor="middle">Rollback + lock</text>
+  <text x="1035" y="188" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="9" text-anchor="middle">GitHub Actions</text>
+
+  <text x="626" y="224" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11">Standalone CI job runs with zero toolchain bloat while namespace sim verifies</text>
+  <text x="626" y="242" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11">Btrfs/ZFS rollback invariants, anti-downgrade manifests, and lock discipline.</text>
+
+  <!-- Bottom Half: Zero-TOCTOU Socket Defense -->
+  <rect x="610" y="282" width="506" height="174" rx="9" fill="#0f172a" stroke="#f43f5e" stroke-width="1.4"/>
+  <text x="626" y="304" fill="#fb7185" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">ZERO-TOCTOU SOCKET-PINNED SSRF DEFENSE</text>
+
+  <!-- 3-layer stack -->
+  <rect x="626" y="320" width="474" height="34" rx="6" fill="#3b0712" stroke="#f43f5e" stroke-width="1"/>
+  <text x="638" y="341" fill="#fecdd3" font-family="ui-monospace, monospace" font-size="9.8">L1 DialContext: resolve once → validate IP → dial literal IP (zero TOCTOU)</text>
+
+  <rect x="626" y="364" width="474" height="34" rx="6" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+  <text x="638" y="385" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9.8">L2 Prefix Unpack: ::ffff: • NAT64 64:ff9b::/96 • 6to4 • Teredo • CGNAT</text>
+
+  <rect x="626" y="408" width="474" height="34" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="638" y="429" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="9.8">L3 Ring-0 Backstop: nftables + eBPF cgroup/connect fences 169.254.169.254</text>
+</svg>
