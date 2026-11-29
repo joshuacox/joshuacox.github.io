@@ -1,6 +1,6 @@
 ---
 title: "Fair Queues, Zero-SDK SigV4, Socket-Layer Walls, and 152 Skeletal Rigs"
-published: false
+published: true
 layout: post
 disqus: yes
 fbcomments: no
@@ -16,12 +16,12 @@ tags:
   - devops
   - gamedev
 photo_url: /img/2026-11-29-fair-queues-sigv4-socket-walls-and-150-rigs-banner.jpg
-description: "A 24-hour systems-engineering field dispatch: bounding UDP telemetry queues with per-exporter fairness, hand-rolling AWS SigV4 dynamic DNS with zero cloud SDK bloat, deleting simulated agent harnesses and locking down telemetry gates, surviving 1,350+ file clean-break renames and unprivileged updater CI sandboxes, pinning sockets against DNS rebinding and IPv6 smuggling, and crossing 152/152 painted 2D skeletal rigs."
+description: "A 24-hour systems-engineering field dispatch: bounding UDP telemetry queues with per-exporter fairness, hand-rolling AWS SigV4 dynamic DNS with zero cloud SDK bloat, deleting simulated agent harnesses and locking down telemetry gates, surviving a clean-break package rename and unprivileged updater CI sandboxes, pinning sockets against DNS rebinding and IPv6 smuggling, and crossing 152/152 painted 2D skeletal rigs."
 ---
 
 Every once in a while, a 24-hour engineering sprint stitches together half a dozen wildly different layers of the computing stack—and somehow they all end up teaching the exact same lesson: **draw hard boundaries, refuse fake abstractions, and automate the verification loop until regressions have nowhere to hide.**
 
-Over the past day, the workbench bounced from kernel-adjacent UDP packet queues and stdlib-only cryptographic signers, through multi-agent runtime hygiene, 1,350-file package renames, unprivileged CI sandboxes, and socket-layer SSRF walls, all the way out to finishing a **152-unit 2D procedural skeletal rigging pipeline** with headless contact-sheet regression tests.
+Over the past day, the workbench bounced from kernel-adjacent UDP packet queues and stdlib-only cryptographic signers, through multi-agent runtime hygiene, a clean-break package rename, unprivileged CI sandboxes, and socket-layer SSRF walls, all the way out to finishing a **152-unit 2D procedural skeletal rigging pipeline** with headless contact-sheet regression tests.
 
 Here is the full systems-engineering pulse before we drop into the architectural trenches:
 
@@ -37,7 +37,7 @@ Worse yet, if the socket reader blocks waiting for a slow downstream storage sin
 
 ![Isometric cutaway of a high-speed network intake manifold throttling a noisy crimson packet flood while cyan and emerald telemetry streams flow cleanly into the core](/img/2026-11-29-udp-fair-queue-manifold.jpg)
 
-The fix is a **two-level bounded ingest queue with per-exporter fairness** and **drop-newest backpressure**:
+The fix, open as Axonwall PR #162, is a **two-level bounded ingest queue with per-exporter fairness and round-robin draining** and **drop-newest backpressure**:
 
 | Parameter | Bound | Why It Matters |
 | :--- | :--- | :--- |
@@ -45,47 +45,41 @@ The fix is a **two-level bounded ingest queue with per-exporter fairness** and *
 | **Per-Exporter Budget** | `128` datagrams / exporter | Prevents any single noisy peer from consuming more than 12.5% of the listener queue. |
 | **Exporter Cardinality Cap** | `256` tracked exporters | Stops spoofed-source IP floods from turning the tracking map into an unbounded OOM vector. |
 | **Overload Policy** | **Drop-newest** + atomic shed counters | Keeps the UDP `ReadFromUDP` loop completely non-blocking while exposing exact drop telemetry. |
-| **Alert Hygiene** | Rate-limited warning (`1 / min`) | Alerts operators to active shedding without letting an attacker turn a packet flood into a disk-filling log storm. |
+| **Alert Hygiene** | Rate-limited warning (`1 / 10 s`) | Alerts operators to active shedding without letting an attacker turn a packet flood into a disk-filling log storm. |
 
-In Go, keeping the hot path lock-light and allocation-lean looks conceptually like this:
+In Go, the core of it is a per-exporter sub-queue map with round-robin dequeue:
 
 ```go
-type FairIngestGate struct {
-    mu              sync.Mutex
-    maxGlobal       int
-    maxPerExporter  int
-    maxExporters    int
-    globalDepth     int
-    perExporter     map[netip.Addr]int
-    shedCount       atomic.Uint64
-    lastWarnUnixSec atomic.Int64
+type ingestQueue struct {
+    mu     sync.Mutex
+    queues map[string][]ingestDatagram // one sub-queue per exporter
+    order  []string                    // round-robin dequeue order
+    total  int
+    shed   atomic.Uint64
 }
 
-func (g *FairIngestGate) TryAdmit(src netip.Addr) bool {
-    g.mu.Lock()
-    defer g.mu.Unlock()
-
-    if g.globalDepth >= g.maxGlobal {
-        g.recordShed("listener_full", src)
+func (q *ingestQueue) enqueue(ip string, raw []byte) bool {
+    q.mu.Lock()
+    defer q.mu.Unlock()
+    qs := q.queues[ip]
+    if len(qs) >= 128 || q.total >= 1024 {
+        q.shed.Add(1) // drop-newest: queued work is never evicted
         return false
     }
-    depth, exists := g.perExporter[src]
-    if !exists && len(g.perExporter) >= g.maxExporters {
-        g.recordShed("exporter_table_full", src)
-        return false
+    if qs == nil {
+        if len(q.queues) >= 256 {
+            q.shed.Add(1)
+            return false
+        }
+        q.order = append(q.order, ip)
     }
-    if depth >= g.maxPerExporter {
-        g.recordShed("exporter_quota", src)
-        return false
-    }
-
-    g.perExporter[src] = depth + 1
-    g.globalDepth++
+    q.queues[ip] = append(qs, ingestDatagram{ip, raw})
+    q.total++
     return true
 }
 ```
 
-When a worker finishes decoding a datagram, it calls `Release(src)` (deleting the map key when the exporter's counter returns to zero so idle peers don't occupy cardinality slots). Simple, deterministic, zero-drama backpressure.
+Workers drain the queue with `tryDequeue`, which walks the exporters round-robin — one datagram per exporter per turn — and drops an exporter from the rotation entirely once its sub-queue empties, so idle peers don't occupy cardinality slots. Simple, deterministic, zero-drama backpressure.
 
 ---
 
@@ -93,7 +87,7 @@ When a worker finishes decoding a datagram, it calls `Release(src)` (deleting th
 
 If you maintain lightweight Linux appliances or minimalist Go daemons, adding a dynamic DNS provider like Amazon Route 53 triggers a familiar temptation: pull in the official multi-module AWS SDK. Suddenly your clean static binary swells by tens of megabytes, your `go.sum` explodes with transitive packages, and every Dependabot cycle turns into a dependency treadmill—all just to issue **two XML HTTP requests**.
 
-When the surface area is tiny and the wire protocol is rock-stable (Route 53's `2013-04-01` API hasn't broken compatibility in over a decade), hand-rolling a stdlib-only **AWS Signature Version 4 (SigV4)** signer is dramatically cleaner, faster to audit, and easier to keep supply-chain airtight.
+When the surface area is tiny and the wire protocol is rock-stable (Route 53's `2013-04-01` API hasn't broken compatibility in over a decade), hand-rolling a stdlib-only **AWS Signature Version 4 (SigV4)** signer (Axonwall PR #165) is dramatically cleaner, faster to audit, and easier to keep supply-chain airtight.
 
 The entire signing derivation is a crisp four-step `HMAC-SHA256` cascade using nothing outside Go's `crypto/hmac`, `crypto/sha256`, and `net/http`:
 
@@ -110,7 +104,7 @@ Pair that signer with an idempotent **list-compare-UPSERT** state machine:
 1. Query `GET /2013-04-01/hostedzone/{id}/rrset?name=...&type=A` (`ListResourceRecordSets`).
 2. Compare the live `ResourceRecord` IP against the newly observed WAN address.
 3. **If unchanged**: return immediately with **zero write API calls** (no noisy Route 53 change batches, no unnecessary rate-limit burn).
-4. **If changed**: issue a single `POST /2013-04-01/hostedzone/{id}/rrset/` `UPSERT` batch at `TTL 300`, hashing the XML body with SHA-256 and signing `host;x-amz-content-sha256;x-amz-date`.
+4. **If changed**: issue a single `POST /2013-04-01/hostedzone/{id}/rrset` `UPSERT` batch at `TTL 300`, hashing the XML body with SHA-256 and signing `host;x-amz-content-sha256;x-amz-date`.
 
 ![Side-by-side architecture diagram comparing Per-Exporter Fair UDP Ingest Queuing and the Zero-SDK AWS SigV4 Dynamic DNS pipeline](/img/2026-11-29-udp-fair-queue-and-sigv4.svg)
 
@@ -121,7 +115,7 @@ Pair that signer with an idempotent **list-compare-UPSERT** state machine:
 Working heavily with multi-agent developer tooling and model routers exposes a subtle form of architectural rot: **optimistic scaffolding that looks real in unit tests but lies at runtime.** Four concrete hardening patterns stood out in sharp relief over the last 24 hours:
 
 ### Delete Simulated Harnesses Immediately
-Nothing creates nastier production confusion than a "simulated" execution adapter sitting inside a live router—code that never spawns a subprocess or touches a file, yet synthesizes plausible-looking diff templates, fabricated `tool_calls`, and arithmetically invented token counts. When an integration is only a placeholder fiction, **delete it completely** (even if it costs 400+ lines of code and 17 files). A crisp `unsupported provider` error is infinitely better than a hallucinated success response.
+Nothing creates nastier production confusion than a "simulated" execution adapter sitting inside a live router—code that never spawns a subprocess or touches a file, yet synthesizes plausible-looking diff templates, fabricated `tool_calls`, and arithmetically invented token counts. When an integration is only a placeholder fiction, **delete it completely** — Eluvix PR #48 did exactly that, removing 448 lines across 17 files. A crisp `unsupported provider` error is infinitely better than a hallucinated success response.
 
 ### Enforce Hard Telemetry Kill-Switches & Single Construction Sites
 Modern agent frameworks love enabling OpenTelemetry or anonymous phone-home beacons by default—sometimes reading environment variables at import time before application config even loads. Treating privacy and determinism as Phase-0 release gates requires three invariants:
@@ -129,7 +123,7 @@ Modern agent frameworks love enabling OpenTelemetry or anonymous phone-home beac
 - **Single Construction Site**: Funnel every agent/orchestrator creation through one audited factory so telemetry flags, sandbox limits, and memory roots can never be bypassed by an ad-hoc call site.
 - **Per-Project Memory Isolation**: Scope persistent agent memory stores per project/workspace path rather than sharing a global home-directory blob, eliminating cross-repository context bleed.
 
-### Anatomy of a 1,350-File Clean-Break Package Rename
+### Anatomy of a Clean-Break Package Rename
 When a community fork matures into its own distinct project, half-renaming it (leaving old package directories, `OLD_PREFIX_*` environment variables, or stale build-time defaults inside a Rust/Tauri desktop wrapper) guarantees endless papercuts. A clean-break rename succeeds when treated as an atomic, mechanically verified checklist:
 1. Rename package directories, class hierarchies, environment prefixes, and console entrypoints (`long-name` + short CLI alias) in one coherent pass.
 2. Synchronize **all three copies** of pinned runtime version specs across desktop wrappers (`main.rs`, `build.rs` compile-time defaults, and release CI fallbacks).
@@ -137,7 +131,7 @@ When a community fork matures into its own distinct project, half-renaming it (l
 4. Fix subpath documentation links when hosting static docs under `/docs/` so link-checkers don't blow up on root-relative navigation paths.
 
 ### Real Migrations vs. Stale Dependency Bumps
-Automated dependency PRs are great until three of them drift out of sync or propose a major version jump that silently breaks the build. Rather than clicking merge on stale bot branches, re-applying bumps freshly onto `main` with a single pinned package-manager lockfile—and executing real migrations (like upgrading **Tailwind CSS v3 → v4** properly with `@tailwindcss/postcss` instead of a broken version-only bump)—keeps CI green and diffs readable.
+Automated dependency PRs are great until three of them drift out of sync or propose a major version jump that silently breaks the build. Rather than clicking merge on stale bot branches, re-applying bumps freshly onto `main` with a single pinned package-manager lockfile (Eluvix PR #42)—and executing real migrations (like upgrading **Tailwind CSS v3 → v4** properly with `@tailwindcss/postcss` instead of a broken version-only bump, PR #45)—keeps CI green and diffs readable.
 
 ---
 
@@ -167,12 +161,12 @@ Two more infrastructure themes rounded out the systems side of the day:
 ### Testing Root Firmware Updaters Without Root in CI
 Firmware and OS updaters are famously scary to refactor because they mutate `/usr/local/bin`, boot snapshots (ZFS / Btrfs), and service units as `root`. Leaving them untested until a live rollout is a recipe for bricked boxes.
 
-The clean solution is splitting verification into **two complementary CI jobs**:
+The clean solution, in Axonwall PRs #163 and #164, is splitting verification into **two complementary CI jobs**:
 - **Path-Rewritten Temp-Dir Sandbox**: Rewrite hardcoded system paths inside a temporary directory so a fast shell unit-test suite runs on standard unprivileged GitHub Actions runners with zero heavy toolchains. Bonus CI gotcha discovered in the trenches: `cp -a` inside unprivileged container workspaces can trip over ownership/xattr preservation where portable `cp -r` succeeds cleanly!
 - **Linux Namespace Simulation Harness**: Run end-to-end rollback, lockfile contention, and fail-closed CLI invariants (for example, requiring an explicit `--version` argument on every updater path so a bare invocation can never stage an artifact while skipping version-stamp writes) inside isolated mount/user namespaces on every PR.
 
 ### Schema-First Threat Intelligence Graph Integration
-When integrating an external threat-intelligence platform (such as STIX 2.1 / OpenCTI via GraphQL) across four slices—ingestion engine, CLI + MCP tools, web dashboard, and Helm deployment charts—never trust secondhand issue summaries for field names or auth flows. Verifying every query, mutation, and environment variable directly against the upstream GraphQL schema and official deployment manifests upfront eliminates days of silent runtime mismatches.
+When integrating an external threat-intelligence platform (such as STIX 2.1 / OpenCTI via GraphQL) across four slices—ingestion engine, CLI + MCP tools, web dashboard, and Helm deployment charts (Vigilante PR #27, merged)—never trust secondhand issue summaries for field names or auth flows. Verifying every query, mutation, and environment variable directly against the upstream GraphQL schema and official deployment manifests upfront eliminates days of silent runtime mismatches.
 
 ---
 
@@ -211,4 +205,3 @@ The architecture that broke the combinatorial wall rests on three cleanly decoup
 
 Whether you are bounding a UDP socket against a spoofed telemetry flood, deleting a dishonest mock harness out of an AI router, or verifying 152 painted 2D creatures on a headless contact sheet, great systems engineering keeps coming back to the same quiet discipline: **make invalid states unrepresentable, bound every resource, and let automated harnesses prove the invariants before a single byte hits production.**
 
-*(Draft ready for review & editing — preview locally with `SHOW_DRAFTS=true pnpm run dev`, or publish when ready via `./publishdraft fair-queues-stdlib-sigv4-socket-walls-and-152-skeletal-rigs` after flipping `published: true`.)*
