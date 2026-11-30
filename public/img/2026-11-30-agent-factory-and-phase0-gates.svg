@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="Architecture diagram showing Polyglot Autonomous Agent Factory Workspaces and Async Git Handoff Queues on the left, paired with Phase-0 Security Gates and Control-Plane Privilege Intersection on the right">
+  <defs>
+    <linearGradient id="bgAF" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060914"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="560" rx="16" fill="url(#bgAF)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="40" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">POLYGLOT AGENT FACTORIES &amp; PHASE-0 RUNTIME HARDENING</text>
+  <text x="32" y="62" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">Left: Unified localWorkspace + Git-backed async queue  •  Right: Pre-import telemetry gates, zero-os factories &amp; privilege intersection</text>
+
+  <!-- LEFT PANEL: POLYGLOT WORKER FACTORY -->
+  <rect x="28" y="82" width="540" height="450" rx="12" fill="#0b1222" stroke="#1e3a5f" stroke-width="1.5"/>
+  <text x="48" y="108" fill="#22d3ee" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">A. POLYGLOT AGENT FACTORY DISPATCH</text>
+
+  <!-- Tick Controller -->
+  <rect x="48" y="124" width="500" height="54" rx="9" fill="#082f49" stroke="#22d3ee" stroke-width="1.4"/>
+  <text x="64" y="146" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">Tick Controller &amp; Pinned Commit SHA</text>
+  <text x="64" y="165" fill="#bae6fd" font-family="ui-sans-serif, sans-serif" font-size="11.5">Resolves issue → pins base SHA → selects worker kind via FACTORY_WORKER</text>
+
+  <!-- Split arrows down -->
+  <line x1="175" y1="178" x2="175" y2="210" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrCyan)"/>
+  <line x1="425" y1="178" x2="425" y2="210" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrAmber)"/>
+
+  <!-- Path 1: Local Process Workers -->
+  <rect x="48" y="214" width="256" height="196" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="62" y="236" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">HEADLESS PROCESS WORKERS</text>
+  <text x="62" y="254" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="11">Shared localWorkspace.ts primitive</text>
+
+  <rect x="62" y="266" width="228" height="36" rx="6" fill="#172554" stroke="#3b82f6" stroke-width="1"/>
+  <text x="72" y="282" fill="#dbeafe" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">1. Clone @ SHA → factory/* branch</text>
+  <text x="72" y="295" fill="#93c5fd" font-family="ui-sans-serif, sans-serif" font-size="10">Isolated telemetry/workspaces/&lt;id&gt;</text>
+
+  <rect x="62" y="310" width="228" height="40" rx="6" fill="#172554" stroke="#3b82f6" stroke-width="1"/>
+  <text x="72" y="326" fill="#dbeafe" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">2. SDK / stream-json JSONL Stdio</text>
+  <text x="72" y="341" fill="#93c5fd" font-family="ui-sans-serif, sans-serif" font-size="10">Resume via --conversation &lt;id&gt; on CI fix</text>
+
+  <rect x="62" y="358" width="228" height="40" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="72" y="374" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">3. Bounded Turn + 15m Wrap-Up</text>
+  <text x="72" y="389" fill="#6ee7b7" font-family="ui-sans-serif, sans-serif" font-size="10">Graceful final turn if code pushed at limit</text>
+
+  <!-- Path 2: Async Git Queue -->
+  <rect x="320" y="214" width="228" height="196" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.4"/>
+  <text x="334" y="236" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">ASYNC GIT HANDOFF QUEUE</text>
+  <text x="334" y="254" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="11">For interactive/non-CLI assistants</text>
+
+  <rect x="334" y="266" width="200" height="36" rx="6" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+  <text x="344" y="282" fill="#fef3c7" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">1. Commit queue/&lt;id&gt;.md</text>
+  <text x="344" y="295" fill="#fcd34d" font-family="ui-sans-serif, sans-serif" font-size="10">Idempotent per issue; zero scraping</text>
+
+  <rect x="334" y="310" width="200" height="40" rx="6" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+  <text x="344" y="326" fill="#fef3c7" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">2. Poll Drain Marker (5m)</text>
+  <text x="344" y="341" fill="#fcd34d" font-family="ui-sans-serif, sans-serif" font-size="10">queue/done/&lt;id&gt;.md OR PR comment</text>
+
+  <rect x="334" y="358" width="200" height="40" rx="6" fill="#3b0764" stroke="#c084fc" stroke-width="1"/>
+  <text x="344" y="374" fill="#f3e8ff" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">3. Non-Budget Timeout</text>
+  <text x="344" y="389" fill="#d8b4fe" font-family="ui-sans-serif, sans-serif" font-size="10">Preserves groom; re-queues next tick</text>
+
+  <!-- Bottom unified outcome bar -->
+  <line x1="175" y1="410" x2="175" y2="444" stroke="#34d399" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <line x1="425" y1="410" x2="425" y2="444" stroke="#34d399" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="48" y="448" width="500" height="64" rx="9" fill="#064e3b" stroke="#34d399" stroke-width="1.4"/>
+  <text x="64" y="470" fill="#ecfdf5" font-family="ui-monospace, monospace" font-size="12" font-weight="700">PR Opened + Containerized Review / Security Phases</text>
+  <text x="64" y="490" fill="#a7f3d0" font-family="ui-sans-serif, sans-serif" font-size="11.5">Honest disclosures: unverified stubs stay in forks; headless auth gaps documented openly</text>
+
+  <!-- RIGHT PANEL: PHASE-0 GATES & CONTROL PLANE -->
+  <rect x="592" y="82" width="540" height="450" rx="12" fill="#0b1222" stroke="#4c1d95" stroke-width="1.5"/>
+  <text x="612" y="108" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">B. PHASE-0 GATES &amp; CONTROL-PLANE HARDENING</text>
+
+  <!-- Gate 1 -->
+  <rect x="612" y="124" width="500" height="82" rx="9" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.4"/>
+  <rect x="624" y="136" width="46" height="24" rx="5" fill="#4c1d95"/>
+  <text x="647" y="152" fill="#f5f3ff" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" text-anchor="middle">G1</text>
+  <text x="682" y="152" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="13.5" font-weight="700">Pre-Import Telemetry Kill-Switch</text>
+  <text x="624" y="176" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">Force-sets OTEL_SDK_DISABLED=1 before SDK import (overrides ambient "0"/"false")</text>
+  <text x="624" y="194" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="10.5">Inspector checks _active_span_processor / _multi_span_processor → []</text>
+
+  <line x1="862" y1="206" x2="862" y2="224" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arrViolet)"/>
+
+  <!-- Gate 2 -->
+  <rect x="612" y="228" width="500" height="82" rx="9" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.4"/>
+  <rect x="624" y="240" width="46" height="24" rx="5" fill="#3730a3"/>
+  <text x="647" y="256" fill="#eef2ff" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" text-anchor="middle">G2</text>
+  <text x="682" y="256" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="13.5" font-weight="700">Single Zero-os.environ Factory Site</text>
+  <text x="624" y="280" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">Frozen dataclass wiring never imports os; omits unused keys instead of passing None</text>
+  <text x="624" y="298" fill="#a5b4fc" font-family="ui-monospace, monospace" font-size="10.5">Negative-control grep test bans default vendor literals from entering module</text>
+
+  <line x1="862" y1="310" x2="862" y2="328" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arrViolet)"/>
+
+  <!-- Gate 3 -->
+  <rect x="612" y="332" width="500" height="82" rx="9" fill="#0f2922" stroke="#34d399" stroke-width="1.4"/>
+  <rect x="624" y="344" width="46" height="24" rx="5" fill="#065f46"/>
+  <text x="647" y="360" fill="#ecfdf5" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" text-anchor="middle">G3</text>
+  <text x="682" y="360" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="13.5" font-weight="700">Per-Project 0700 Memory &amp; Envelope Crypto</text>
+  <text x="624" y="384" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">private_umask(0o077) isolates local vector DBs; KMS AES-256-GCM seals cloud configs</text>
+  <text x="624" y="402" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10.5">No global $STORAGE_DIR bleed • dual-key _PREVIOUS rotation for zero downtime</text>
+
+  <!-- Privilege Intersection Box -->
+  <rect x="612" y="432" width="500" height="80" rx="9" fill="#172554" stroke="#60a5fa" stroke-width="1.4"/>
+  <text x="628" y="454" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">CONTROL-PLANE PRIVILEGE INTERSECTION</text>
+  <text x="628" y="475" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="10.4">role = min(runtime_owner, agent_owner, trigger_user, assignee)</text>
+  <text x="628" y="497" fill="#bfdbfe" font-family="ui-sans-serif, sans-serif" font-size="11.5">Re-checks active membership on replay; blocks machine tokens on secret/MCP routes</text>
+</svg>
