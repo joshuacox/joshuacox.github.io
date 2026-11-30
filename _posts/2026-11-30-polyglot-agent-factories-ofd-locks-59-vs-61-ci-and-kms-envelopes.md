@@ -1,6 +1,6 @@
 ---
 title: "Polyglot Agent Factories, Kernel OFD Locks, The 59-vs-61 CI Trap, and KMS Envelopes"
-published: false
+published: true
 layout: post
 disqus: yes
 fbcomments: no
@@ -69,28 +69,32 @@ Enforcing three **Phase-0 release gates**—verified by **negative-control tests
 
 | Gate | Threat Prevented | Concrete Mechanism | Negative-Control Proof |
 | :--- | :--- | :--- | :--- |
-| **G1 — Telemetry Off** | Import-time OTel beacons & silent update pings | Early-boot helper force-sets `OTEL_SDK_DISABLED=1` and framework opt-outs *before* any agent import, overriding ambient `"0"`/`"false"`. | Subprocess test proves flags are absent pre-import & `"1"` post-import; OTel tracer-provider inspector returns `[]` exporters (handling SDK renames from `_active_span_processor` to `_multi_span_processor`). |
-| **G2 — Zero Ambient Defaults** | Silent fallback to hardcoded vendor models or `os.environ` keys | Single frozen-dataclass wiring module that **does not even import `os`**; optional embedder keys are omitted outright rather than passed as `None`. | Grep test fails CI if any banned default-vendor literal enters the wiring module; missing model or embedder field raises a typed `WiringError`. |
-| **G3 — Per-Project `0700` Memory** | Cross-repo vector-DB bleed & world-readable caches | Pure path resolver + `private_umask(0o077)` context manager + explicit `chmod 0700` on every vector/memory root. | Mode assertions (`0700`/`0600`) plus a same-named-repo collision test proving two separate projects never share a global storage directory. |
+| **G1 — Telemetry Off** | Import-time OTel beacons & silent update pings | Early-boot helper force-sets `OTEL_SDK_DISABLED=1` and framework opt-outs *before* any agent import, overriding ambient `"0"`/`"false"`. | Subprocess test proves flags are absent pre-import & `"1"` post-import; OTel tracer-provider inspector returns `[]` exporters (checking `_active_span_processor` on SDK 1.45+, falling back to the older `_multi_span_processor`). |
+| **G2 — Zero Ambient Defaults** | Silent fallback to hardcoded vendor models or `os.environ` keys | Single frozen-dataclass wiring module that **does not even import `os`**; optional embedder keys are omitted outright rather than passed as `None`. | Grep test fails CI if any banned default-vendor literal enters the wiring module; missing model or embedder field raises a typed `CrewAIWiringError`. |
+| **G3 — Per-Project `0700` Memory** | Cross-repo vector-DB bleed & world-readable caches | Pure path resolver + `private_umask()` context manager + explicit `chmod 0700` on every vector/memory root. | Mode assertions (`0700`/`0600`) plus a same-named-repo collision test proving two separate projects never share a global storage directory. |
 
 That tiny `private_umask` helper is worth keeping in every Python systems toolkit:
 
 ```python
-from contextlib import contextmanager
+# crewsaidarr/helpers/memory/paths.py — the real G3 helper
+import contextlib
 import os
 from pathlib import Path
+from typing import Iterator
 
-@contextmanager
-def private_umask(mask: int = 0o077):
-    previous = os.umask(mask)
+@contextlib.contextmanager
+def private_umask() -> Iterator[None]:
+    """Run the enclosed block with a 0700-style umask, then restore it."""
+    previous = os.umask(0o077)
     try:
         yield
     finally:
         os.umask(previous)
 
-def prepare_isolated_store(path: Path) -> Path:
-    with private_umask(0o077):
-        path.mkdir(parents=True, exist_ok=True)
+def prepare_lancedb_dir(root: Path | str | None = None) -> Path:
+    """Create the LanceDB directory (0700) under a restricted umask."""
+    with private_umask():
+        path = lancedb_dir(root)
     os.chmod(path, 0o700)
     return path
 ```
@@ -150,7 +154,7 @@ The subtle engineering challenge when adding a "private network URLs for private
 
 ## 5. Merge-Train Velocity, The "59 vs. 61" CI Trap, and Clean Migration Triage
 
-Few moments in DevOps are funnier—or more educational—than watching **six green pull requests merge cleanly in under two minutes**, with zero Git conflicts, only to watch `main` turn bright crimson thirty seconds later.
+Few moments in DevOps are funnier—or more educational—than watching **six green pull requests merge cleanly in just over two minutes**, with zero Git conflicts, only to watch `main` turn bright crimson on the very next run.
 
 Here is the exact anatomy of how **adding more passing tests broke CI**:
 
@@ -164,6 +168,8 @@ Here is the exact anatomy of how **adding more passing tests broke CI**:
 A surgical `+4/-4` hotfix restored `main` immediately, leaving two timeless CI principles etched in stone:
 - **Never hardcode expected test-count magic numbers in CI YAML.** Assert on process exit status `0` plus structured summary checks (`0 failed`, TAP/JUnit XML) so adding tests is always monotonically safe.
 - **Keep breaking migrations out of routine dependency rollups.** While rolling up 16 routine Dependabot bumps freshly onto `main` with a single pinned lockfile, major architectural shifts—like migrating an EOL OpenLDAP 2.4 stack to 2.6 (where env vars, bootstrap LDIF paths, and default listeners `389/636 → 3890/6360` all break with zero auto-migration), adding console credential parity for new DDNS providers, or designing multi-channel `.deb` release promotion—belong in dedicated, scoped architecture issues rather than stealth tag bumps.
+
+And the morning’s seventh merge closed the arc the rollup had been blocking: Vault Phase 3 (PR #170) landed the Alpine vault flavor and the edge flavor on main at 07:40 CST.
 
 ---
 
@@ -202,5 +208,3 @@ Four patterns stood out as the gold standard for any multi-tenant agent control 
 Every piece of engineering from the last 24 hours points to the same quiet truth: **most catastrophic failures don't happen inside a single function—they happen in the seams between layers.** Between a `stat()` and an `unlink()`. Between an import and a config loader. Between two green pull requests merging into the same workflow file. Between the human who triggered an agent and the machine token that executes it.
 
 Seal the seams, prove the negative controls, and keep your boundaries honest.
-
-*(Draft ready for review & editing — preview locally with `SHOW_DRAFTS=true pnpm run dev`, or publish when ready via `./publishdraft polyglot-agent-factories-ofd-locks-59-vs-61-ci-and-kms-envelopes` after flipping `published: true`.)*
