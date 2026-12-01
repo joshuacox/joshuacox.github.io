@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="Dual-panel visualization comparing the 13x NetFlow template-flood decode speedup and distinct-IP fair-queue isolation on the left with the 5-pillar fail-closed security audit matrix on the right">
+  <defs>
+    <linearGradient id="nfBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="barRed" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="barGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="barAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="560" rx="16" fill="url(#nfBg)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="40" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">THE 13x TEMPLATE-FLOOD FIX &amp; FIVE FAIL-CLOSED CONTROL-PLANE SEAMS</text>
+  <text x="32" y="62" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">Left: Removing one per-field map allocation + fixing shared-IP queue collision  •  Right: Closing silent fail-open paths across boot, auth, and config</text>
+
+  <!-- LEFT PANEL: NetFlow Template-Flood Benchmark -->
+  <rect x="28" y="82" width="520" height="452" rx="12" fill="#091022" stroke="#fbbf24" stroke-width="1.4"/>
+  <text x="48" y="110" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="12" font-weight="700">A. NETFLOW v9 5,000-DEF FLOOD BENCHMARK</text>
+
+  <!-- Chart 1: Decode Cost per Flood Datagram -->
+  <text x="48" y="142" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="12.5" font-weight="700">Decode Time per 5,000-Field Flood Datagram (Lower = Better)</text>
+
+  <text x="48" y="168" fill="#fda4af" font-family="ui-monospace, monospace" font-size="11">Before: map[uint16]string built inside ieName()</text>
+  <rect x="48" y="176" width="440" height="28" rx="6" fill="url(#barRed)"/>
+  <text x="478" y="195" fill="#fff1f2" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="end">~20.0 ms / pkt</text>
+
+  <text x="48" y="226" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="11">After: package-level read-only var ieNames</text>
+  <rect x="48" y="234" width="36" height="28" rx="6" fill="url(#barGreen)"/>
+  <text x="94" y="253" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="12" font-weight="700">~1.5 ms / pkt  (13.3x faster!)</text>
+
+  <!-- Chart 2: Legit Flow Survival Under Sustained Flood -->
+  <line x1="48" y1="286" x2="528" y2="286" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="48" y="312" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="12.5" font-weight="700">Legitimate Flow Survival Under Sustained Flood (Higher = Better)</text>
+
+  <text x="48" y="338" fill="#fde68a" font-family="ui-monospace, monospace" font-size="11">Shared 127.0.0.1 test harness (same 128-slot queue)</text>
+  <rect x="48" y="346" width="440" height="26" rx="6" fill="#1e293b"/>
+  <rect x="48" y="346" width="70" height="26" rx="6" fill="url(#barAmber)"/>
+  <text x="128" y="364" fill="#fde68a" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">16% ingested (shed by flood!)</text>
+
+  <text x="48" y="396" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="11">Distinct exporter IPs + hoisted ieNames + 2 workers</text>
+  <rect x="48" y="404" width="440" height="26" rx="6" fill="url(#barGreen)"/>
+  <text x="478" y="422" fill="#022c22" font-family="ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="end">100% ingested ✓</text>
+
+  <!-- Callout Box -->
+  <rect x="48" y="450" width="480" height="66" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="64" y="472" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11" font-weight="700">KEY LESSON: FAIRNESS NEEDS BOTH QUEUE &amp; CPU BUDGET</text>
+  <text x="64" y="491" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11">Per-exporter DRR queues isolate noisy neighbors — but an O(fields) heap</text>
+  <text x="64" y="507" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11">allocation lets one flood datagram stall worker CPU for 20ms anyway.</text>
+
+  <!-- RIGHT PANEL: 5 Fail-Closed Audit Pillars -->
+  <rect x="572" y="82" width="560" height="452" rx="12" fill="#091022" stroke="#fb7185" stroke-width="1.4"/>
+  <text x="592" y="110" fill="#fb7185" font-family="ui-monospace, monospace" font-size="12" font-weight="700">B. FIVE SILENT FAIL-OPEN SEAMS SEALED</text>
+
+  <!-- Row 1 -->
+  <rect x="592" y="126" width="520" height="68" rx="8" fill="#111827" stroke="#fb7185" stroke-width="1.1"/>
+  <text x="606" y="146" fill="#fda4af" font-family="ui-monospace, monospace" font-size="11" font-weight="700">1. PLAINTEXT IMDS &amp; WS:// BOOTSTRAP</text>
+  <text x="606" y="165" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="11">Before: Auto-probed 169.254.169.254 on blank boot; accepted ws:// hub URLs.</text>
+  <text x="606" y="182" fill="#6ee7b7" font-family="ui-sans-serif, sans-serif" font-size="11">After: Explicit IMDS opt-in only, zero creds from IMDS, wss://-only + DHCP pin.</text>
+
+  <!-- Row 2 -->
+  <rect x="592" y="204" width="520" height="68" rx="8" fill="#111827" stroke="#fbbf24" stroke-width="1.1"/>
+  <text x="606" y="224" fill="#fde68a" font-family="ui-monospace, monospace" font-size="11" font-weight="700">2. OVERLOADED ENROLLMENT / ADMIN TOKEN</text>
+  <text x="606" y="243" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="11">Before: One shared ZTP token authorized both edge enrollment and fleet admin.</text>
+  <text x="606" y="260" fill="#6ee7b7" font-family="ui-sans-serif, sans-serif" font-size="11">After: Hard privilege split between single-purpose enrollment and admin scopes.</text>
+
+  <!-- Row 3 -->
+  <rect x="592" y="282" width="520" height="68" rx="8" fill="#111827" stroke="#a78bfa" stroke-width="1.1"/>
+  <text x="606" y="302" fill="#ddd6fe" font-family="ui-monospace, monospace" font-size="11" font-weight="700">3. THE 8-HOUR GHOST SESSION (KEY MISMATCH)</text>
+  <text x="606" y="321" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="11">Before: JWTs keyed by ldap:&lt;user&gt;; deletion bumped bare &lt;user&gt; epoch only.</text>
+  <text x="606" y="338" fill="#6ee7b7" font-family="ui-sans-serif, sans-serif" font-size="11">After: Unknown-source revocation sweeps bare, ldap:, and oidc: keys atomically.</text>
+
+  <!-- Row 4 -->
+  <rect x="592" y="360" width="520" height="68" rx="8" fill="#111827" stroke="#22d3ee" stroke-width="1.1"/>
+  <text x="606" y="380" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11" font-weight="700">4. UNREDACTED GITOPS STATE HISTORY</text>
+  <text x="606" y="399" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="11">Before: Local GitOps repo committed raw DesiredState with live secrets.</text>
+  <text x="606" y="416" fill="#6ee7b7" font-family="ui-sans-serif, sans-serif" font-size="11">After: Deep-clone + recursive redaction; refuse to commit if redactor fails.</text>
+
+  <!-- Row 5 -->
+  <rect x="592" y="438" width="520" height="78" rx="8" fill="#111827" stroke="#34d399" stroke-width="1.1"/>
+  <text x="606" y="458" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="11" font-weight="700">5. ATOMIC CANONICAL CONFIG &amp; MIRROR ADOPTION</text>
+  <text x="606" y="477" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="11">Before: Missing canonical silently adopted mirrors without lstat or confirmation.</text>
+  <text x="606" y="494" fill="#6ee7b7" font-family="ui-sans-serif, sans-serif" font-size="11">After: lstat() rejects symlinks/non-regular/foreign-UID files; corrupt canonical</text>
+  <text x="606" y="509" fill="#6ee7b7" font-family="ui-sans-serif, sans-serif" font-size="11">fails closed; mirror adoption requires explicit operator confirmation hook.</text>
+</svg>
