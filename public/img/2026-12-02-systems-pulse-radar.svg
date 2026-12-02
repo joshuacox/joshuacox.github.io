@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="24-Hour Systems Engineering Pulse for Dec 1 to Dec 2, 2026 covering Signed kexec_file_load Fast Reboots, 74-Finding Audit Merge and CI Supply-Chain Hardening, Hardened MCP and SGLang/vLLM Orchestration, Killibre Android AppOps Alert Replacement, Grace Hopper GH200 NVFP4 and SVDQuant Empirical Audit, and Cross-Stack Boundary Hygiene">
+  <defs>
+    <linearGradient id="bg02" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#070d1b"/>
+    </linearGradient>
+    <linearGradient id="spine02" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="20%" stop-color="#fb7185"/>
+      <stop offset="40%" stop-color="#a78bfa"/>
+      <stop offset="60%" stop-color="#22d3ee"/>
+      <stop offset="80%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <filter id="glow02" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1160" height="560" rx="16" fill="url(#bg02)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Subtle background grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.4">
+    <line x1="32" y1="92" x2="1128" y2="92"/>
+    <line x1="32" y1="224" x2="1128" y2="224"/>
+    <line x1="32" y1="352" x2="1128" y2="352"/>
+    <line x1="32" y1="496" x2="1128" y2="496"/>
+  </g>
+
+  <!-- Title Header -->
+  <text x="34" y="42" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700">24-HOUR SYSTEMS ENGINEERING PULSE</text>
+  <text x="34" y="66" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Dec 1 → Dec 2, 2026  •  6 Tracks • Signed kexec_file_load, 74 Audit Merge, Hardened MCP, Android AppOps &amp; GH200 FP4 Audit</text>
+
+  <!-- Top KPI Pills -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">
+    <rect x="572" y="20" width="136" height="32" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="640" y="40" fill="#a7f3d0" text-anchor="middle">KEXEC_SIG_FORCE</text>
+
+    <rect x="718" y="20" width="134" height="32" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.2"/>
+    <text x="785" y="40" fill="#fda4af" text-anchor="middle">74 AUDIT MERGED</text>
+
+    <rect x="862" y="20" width="124" height="32" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.2"/>
+    <text x="924" y="40" fill="#ddd6fe" text-anchor="middle">MCP + SGLANG</text>
+
+    <rect x="996" y="20" width="132" height="32" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.2"/>
+    <text x="1062" y="40" fill="#fde68a" text-anchor="middle">SVDQUANT 5.40</text>
+  </g>
+
+  <!-- Central Luminous Spine -->
+  <rect x="44" y="285.5" width="1072" height="5" rx="2.5" fill="url(#spine02)" filter="url(#glow02)"/>
+
+  <!-- Spine Track Labels -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94a3b8" text-anchor="middle">
+    <text x="140" y="313">TRACK 01</text>
+    <text x="265" y="273">TRACK 02</text>
+    <text x="520" y="313">TRACK 03</text>
+    <text x="645" y="273">TRACK 04</text>
+    <text x="900" y="313">TRACK 05</text>
+    <text x="1025" y="273">TRACK 06</text>
+  </g>
+
+  <!-- UPPER ROW (TRACKS 01, 03, 05) -->
+  <!-- Card 01 -->
+  <line x1="140" y1="288" x2="140" y2="226" stroke="#34d399" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="140" cy="288" r="7.5" fill="#34d399" stroke="#050814" stroke-width="2.5"/>
+  <rect x="32" y="102" width="332" height="124" rx="11" fill="#0b1324" stroke="#34d399" stroke-width="1.5"/>
+  <text x="48" y="124" fill="#34d399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">01 • SIGNED KEXEC FAST REBOOTS</text>
+  <text x="48" y="146" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700">Skip BIOS/POST, Keep Lockdown</text>
+  <text x="48" y="167" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">CONFIG_KEXEC=n + KEXEC_SIG_FORCE=y</text>
+  <text x="48" y="185" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">Pure-Go kexec_file_load + Watchdog Pet</text>
+  <text x="48" y="209" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10.5">ZBM RO BE mount • bootcount guard</text>
+
+  <!-- Card 03 -->
+  <line x1="520" y1="288" x2="520" y2="226" stroke="#a78bfa" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="520" cy="288" r="7.5" fill="#a78bfa" stroke="#050814" stroke-width="2.5"/>
+  <rect x="414" y="102" width="332" height="124" rx="11" fill="#0b1324" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="430" y="124" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="11" font-weight="700">03 • HARDENED MCP &amp; AI ROUTER</text>
+  <text x="430" y="146" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700">Loop Gates, SGLang &amp; vLLM Recipes</text>
+  <text x="430" y="167" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">ELUVIX_HOPS &lt; 2 • symlink-proof sandbox</text>
+  <text x="430" y="185" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">Host-clamped TP • SemanticCache hit/miss</text>
+  <text x="430" y="209" fill="#ddd6fe" font-family="ui-monospace, monospace" font-size="10.5">In-flight poll dedup • T5 memory gate</text>
+
+  <!-- Card 05 -->
+  <line x1="900" y1="288" x2="900" y2="226" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="900" cy="288" r="7.5" fill="#fbbf24" stroke="#050814" stroke-width="2.5"/>
+  <rect x="796" y="102" width="332" height="124" rx="11" fill="#0b1324" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="812" y="124" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11" font-weight="700">05 • REAL-SILICON FP4 AUDIT</text>
+  <text x="812" y="146" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700">GH200 &amp; vLLM 0.30 Reality Check</text>
+  <text x="812" y="167" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">Caught 2x B200 spec erratum &amp; FWHT cost</text>
+  <text x="812" y="185" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">BOS-sink smear vs. SVDQuant-R16 (5.40)</text>
+  <text x="812" y="209" fill="#fde68a" font-family="ui-monospace, monospace" font-size="10.5">sm_90 Marlin fallback • 191K× spikes</text>
+
+  <!-- LOWER ROW (TRACKS 02, 04, 06) -->
+  <!-- Card 02 -->
+  <line x1="265" y1="288" x2="265" y2="352" stroke="#fb7185" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="265" cy="288" r="7.5" fill="#fb7185" stroke="#050814" stroke-width="2.5"/>
+  <rect x="32" y="352" width="332" height="124" rx="11" fill="#0b1324" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="48" y="374" fill="#fb7185" font-family="ui-monospace, monospace" font-size="11" font-weight="700">02 • AUDIT MERGE &amp; SUPPLY CHAIN</text>
+  <text x="48" y="396" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700">74 Fixes Land + Real Sig Checks</text>
+  <text x="48" y="417" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">PR #241 merged; split "use server" helper</text>
+  <text x="48" y="435" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">openssl dgst -verify + signed rolling ISOs</text>
+  <text x="48" y="459" fill="#fda4af" font-family="ui-monospace, monospace" font-size="10.5">Dropped wildcard pnpm restore-keys</text>
+
+  <!-- Card 04 -->
+  <line x1="645" y1="288" x2="645" y2="352" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="645" cy="288" r="7.5" fill="#22d3ee" stroke="#050814" stroke-width="2.5"/>
+  <rect x="414" y="352" width="332" height="124" rx="11" fill="#0b1324" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="430" y="374" fill="#22d3ee" font-family="ui-monospace, monospace" font-size="11" font-weight="700">04 • ANDROID APPOPS &amp; AUDIO DSP</text>
+  <text x="430" y="396" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700">Silencing CGM Sirens Safely</text>
+  <text x="430" y="417" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">Shizuku UID 2000 PLAY_AUDIO deny + verify</text>
+  <text x="430" y="435" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">44.1 kHz PCM chimes + progress² ramp</text>
+  <text x="430" y="459" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="10.5">Android 15+ sensitive listener + TTS</text>
+
+  <!-- Card 06 -->
+  <line x1="1025" y1="288" x2="1025" y2="352" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="1025" cy="288" r="7.5" fill="#60a5fa" stroke="#050814" stroke-width="2.5"/>
+  <rect x="796" y="352" width="332" height="124" rx="11" fill="#0b1324" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="812" y="374" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="11" font-weight="700">06 • CROSS-STACK BOUNDARIES</text>
+  <text x="812" y="396" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700">Contracts Over Assumptions</text>
+  <text x="812" y="417" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">HTTP 301 strips POST Authorization headers</text>
+  <text x="812" y="435" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">Kebab-case CLI schemas &amp; k3d preflight</text>
+  <text x="812" y="459" fill="#bfdbfe" font-family="ui-monospace, monospace" font-size="10.5">ZFSBootMenu deep dive published</text>
+
+  <!-- Footer legend -->
+  <text x="580" y="530" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="middle">PRINCIPLE OF THE DAY: SKIP THE SLOW PATH, NEVER SKIP THE VERIFICATION — SIGN THE KERNEL, TEST ON REAL SILICON, PROVE EVERY SIG</text>
+</svg>

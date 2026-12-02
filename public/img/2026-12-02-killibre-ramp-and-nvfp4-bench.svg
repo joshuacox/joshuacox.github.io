@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" width="1160" height="520" role="img" aria-label="Dual-panel data chart showing Killibre quadratic volume escalation ramp versus instant siren on the left, and Grace Hopper GH200 empirical W4A4 perplexity and FWHT latency measurements on the right">
+  <defs>
+    <linearGradient id="bgKN" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="rampGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="60%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="rampArea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="520" rx="16" fill="url(#bgKN)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- LEFT PANEL: KILLIBRE QUADRATIC ESCALATION CURVE -->
+  <rect x="24" y="24" width="546" height="472" rx="12" fill="#091122" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="44" y="54" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">PANEL A • KILLIBRE QUADRATIC ESCALATION CURVE</text>
+  <text x="44" y="74" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Shizuku PLAY_AUDIO deny + 44.1 kHz PCM 50ms chunks: v(t) = v₀ + (v₁ - v₀)·(t/T)²</text>
+
+  <!-- Chart Axes & Grid (Plot area: x=92..536 (w=444), y=108..348 (h=240)) -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="92" y1="108" x2="536" y2="108"/>
+    <line x1="92" y1="168" x2="536" y2="168"/>
+    <line x1="92" y1="228" x2="536" y2="228"/>
+    <line x1="92" y1="288" x2="536" y2="288"/>
+    <line x1="92" y1="348" x2="536" y2="348" stroke="#475569" stroke-width="1.5"/>
+    <line x1="92" y1="108" x2="92" y2="348" stroke="#475569" stroke-width="1.5"/>
+  </g>
+
+  <!-- Y Axis Labels -->
+  <g fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5" text-anchor="end">
+    <text x="84" y="112">100%</text>
+    <text x="84" y="172">75%</text>
+    <text x="84" y="232">50%</text>
+    <text x="84" y="292">25%</text>
+    <text x="84" y="352">0%</text>
+  </g>
+  <!-- X Axis Labels -->
+  <g fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5" text-anchor="middle">
+    <text x="92" y="366">0s</text>
+    <text x="203" y="366">0.25T</text>
+    <text x="314" y="366">0.50T</text>
+    <text x="425" y="366">0.75T</text>
+    <text x="536" y="366">1.00T</text>
+  </g>
+
+  <!-- Default Media Siren (instant 100% step function) -->
+  <polyline points="92,348 94,108 536,108" fill="none" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <rect x="116" y="116" width="234" height="24" rx="5" fill="#4c0519" stroke="#fb7185" stroke-width="1"/>
+  <text x="233" y="132" fill="#fda4af" font-family="ui-monospace, monospace" font-size="10.5" text-anchor="middle">Default CGM Media Siren (100%)</text>
+
+  <!-- Quadratic Ramp Area & Curve (start=15% -> y=312, target=90% -> y=132)
+       At p=0: 15% (y=312)
+       At p=0.25: 15 + 75*0.0625 = 19.7% (y=300.7)
+       At p=0.50: 15 + 75*0.25 = 33.75% (y=267.0)
+       At p=0.75: 15 + 75*0.5625 = 57.2% (y=210.7)
+       At p=1.00: 90% (y=132) -->
+  <path d="M 92 312 Q 314 312 536 132 L 536 348 L 92 348 Z" fill="url(#rampArea)"/>
+  <path d="M 92 312 Q 314 312 536 132" fill="none" stroke="url(#rampGrad)" stroke-width="3.5"/>
+
+  <!-- Sample points on curve -->
+  <circle cx="92" cy="312" r="5" fill="#22d3ee" stroke="#050814" stroke-width="2"/>
+  <circle cx="203" cy="301" r="4.5" fill="#22d3ee" stroke="#050814" stroke-width="2"/>
+  <circle cx="314" cy="267" r="4.5" fill="#34d399" stroke="#050814" stroke-width="2"/>
+  <circle cx="425" cy="211" r="4.5" fill="#34d399" stroke="#050814" stroke-width="2"/>
+  <circle cx="536" cy="132" r="5" fill="#fbbf24" stroke="#050814" stroke-width="2"/>
+
+  <rect x="278" y="294" width="244" height="44" rx="7" fill="#082433" stroke="#22d3ee" stroke-width="1.2"/>
+  <text x="290" y="313" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">Killibre Quadratic Ease-In</text>
+  <text x="290" y="329" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11">Gentle wake-up → full alarm urgency</text>
+
+  <!-- Pipeline Pills at bottom of Panel A -->
+  <g font-family="ui-monospace, monospace" font-size="10.5">
+    <rect x="44" y="388" width="158" height="86" rx="8" fill="#0f1d35" stroke="#22d3ee" stroke-width="1.2"/>
+    <text x="56" y="408" fill="#67e8f9" font-weight="700">1. APPOPS DENY</text>
+    <text x="56" y="427" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11">Shizuku UID 2000</text>
+    <text x="56" y="443" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11">PLAY_AUDIO deny</text>
+    <text x="56" y="460" fill="#a7f3d0" font-size="10">Verified via get</text>
+
+    <rect x="218" y="388" width="158" height="86" rx="8" fill="#0f1d35" stroke="#a78bfa" stroke-width="1.2"/>
+    <text x="230" y="408" fill="#ddd6fe" font-weight="700">2. CLASSIFY</text>
+    <text x="230" y="427" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11">mg/dL &amp; mmol/L</text>
+    <text x="230" y="443" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11">Filter 1-min noise</text>
+    <text x="230" y="460" fill="#c4b5fd" font-size="10">Android 15+ perm</text>
+
+    <rect x="392" y="388" width="158" height="86" rx="8" fill="#0f1d35" stroke="#34d399" stroke-width="1.2"/>
+    <text x="404" y="408" fill="#a7f3d0" font-weight="700">3. SYNTH + TTS</text>
+    <text x="404" y="427" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11">C5→E5→G5 chime</text>
+    <text x="404" y="443" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11">Spoken glucose</text>
+    <text x="404" y="460" fill="#6ee7b7" font-size="10">USAGE_ALARM DND</text>
+  </g>
+
+  <!-- RIGHT PANEL: GH200 NVFP4 & SVDQUANT EMPIRICAL BENCHMARKS -->
+  <rect x="590" y="24" width="546" height="472" rx="12" fill="#091122" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="610" y="54" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">PANEL B • GH200 (sm_90) FP4 EMPIRICAL AUDIT</text>
+  <text x="610" y="74" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Measured W4A4 Perplexity (lower is better) &amp; d=8192 FWHT Latency</text>
+
+  <!-- Sub-section 1: W4A4 Perplexity Bar Chart (max PPL=11 -> width=320) -->
+  <text x="610" y="106" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">W4A4 PERPLEXITY (PPL) — LOWER IS BETTER</text>
+
+  <!-- Bar 1: MXFP4 Unrotated 10.54 (10.54/11 * 320 = 306.6) -->
+  <text x="610" y="132" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="12">MXFP4 Unrotated (E8M0 1×32)</text>
+  <rect x="610" y="140" width="320" height="22" rx="5" fill="#1e293b"/>
+  <rect x="610" y="140" width="307" height="22" rx="5" fill="#fb7185"/>
+  <text x="942" y="156" fill="#fda4af" font-family="ui-monospace, monospace" font-size="12" font-weight="700">10.54 PPL</text>
+
+  <!-- Bar 2: MXFP4 + Global FWHT 9.81 (9.81/11 * 320 = 285.4) -->
+  <text x="610" y="182" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="12">MXFP4 + Global FWHT (Helps MXFP4)</text>
+  <rect x="610" y="190" width="320" height="22" rx="5" fill="#1e293b"/>
+  <rect x="610" y="190" width="285" height="22" rx="5" fill="#fb923c"/>
+  <text x="942" y="206" fill="#fed7aa" font-family="ui-monospace, monospace" font-size="12" font-weight="700">9.81 PPL</text>
+
+  <!-- Bar 3: NVFP4 Unrotated 8.12 (8.12/11 * 320 = 236.2) -->
+  <text x="610" y="232" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="12">NVFP4 Unrotated (FP8 1×16 Micro-Block)</text>
+  <rect x="610" y="240" width="320" height="22" rx="5" fill="#1e293b"/>
+  <rect x="610" y="240" width="236" height="22" rx="5" fill="#22d3ee"/>
+  <text x="942" y="256" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="12" font-weight="700">8.12 PPL</text>
+
+  <!-- Bar 4: NVFP4 + SVDQuant-R16 5.40 (5.3972/11 * 320 = 157.0) -->
+  <text x="610" y="282" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="12" font-weight="700">NVFP4 + SVDQuant-R16 (Absorbs BOS Sink)</text>
+  <rect x="610" y="290" width="320" height="22" rx="5" fill="#1e293b"/>
+  <rect x="610" y="290" width="157" height="22" rx="5" fill="#34d399"/>
+  <text x="942" y="306" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="12" font-weight="700">5.40 PPL ★</text>
+
+  <!-- Divider -->
+  <line x1="610" y1="334" x2="1116" y2="334" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Sub-section 2: FWHT Latency Reality Check (d=8192 bf16) -->
+  <text x="610" y="360" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">FWHT LATENCY AT d=8192 (bf16 ON GH200)</text>
+
+  <!-- Eager PyTorch: 695.9 us (full 310px) -->
+  <text x="610" y="384" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">Verbatim PyTorch Eager Loop</text>
+  <rect x="610" y="391" width="310" height="18" rx="4" fill="#fb7185"/>
+  <text x="932" y="405" fill="#fda4af" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">695.9 µs</text>
+
+  <!-- torch.compile: 93.9 us (93.9/695.9 * 310 = 41.8 -> 42px) -->
+  <text x="610" y="427" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">torch.compile (single-token / batched 70.7 µs)</text>
+  <rect x="610" y="434" width="310" height="18" rx="4" fill="#1e293b"/>
+  <rect x="610" y="434" width="42" height="18" rx="4" fill="#fbbf24"/>
+  <text x="932" y="448" fill="#fde68a" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">93.9 µs</text>
+
+  <!-- Fused CUDA Target: <8 us (8/695.9 * 310 = 3.6 -> 8px min visual) -->
+  <text x="610" y="470" fill="#a7f3d0" font-family="ui-sans-serif, sans-serif" font-size="11.5">Custom Fused CUDA C++ Kernel Target</text>
+  <rect x="610" y="477" width="310" height="10" rx="3" fill="#1e293b"/>
+  <rect x="610" y="477" width="8" height="10" rx="3" fill="#34d399"/>
+  <text x="932" y="486" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">&lt;8.0 µs</text>
+</svg>

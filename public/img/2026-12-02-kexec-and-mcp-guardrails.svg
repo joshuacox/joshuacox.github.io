@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" width="1160" height="520" role="img" aria-label="Dual-panel architecture diagram showing Signed kexec_file_load fast reboot pipeline with ZFSBootMenu bootcount guard on the left, and Hardened MCP Server loop gates, media sandbox, and SGLang/vLLM orchestration on the right">
+  <defs>
+    <linearGradient id="bgKM" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0d1527"/>
+    </linearGradient>
+    <marker id="arrowEm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowVi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arrowRo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arrowCy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="520" rx="16" fill="url(#bgKM)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- LEFT PANEL: SIGNED KEXEC_FILE_LOAD -->
+  <rect x="24" y="24" width="546" height="472" rx="12" fill="#091122" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="44" y="54" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">PANEL A • SIGNED kexec_file_load(2) FAST REBOOT</text>
+  <text x="44" y="74" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Bypass 90–180s BIOS/UEFI POST while enforcing kernel lockdown</text>
+
+  <!-- Step 1 -->
+  <rect x="44" y="94" width="506" height="58" rx="9" fill="#0f1d35" stroke="#22d3ee" stroke-width="1.3"/>
+  <text x="60" y="116" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">1. FETCH &amp; VERIFY (HTTPS-ONLY • NO CRED REDIRECTS • ≤64 MiB)</text>
+  <text x="60" y="136" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">Verify SHA-256 + RSA release sig (Edge UKI) or mount RO ZFS BE</text>
+
+  <line x1="297" y1="152" x2="297" y2="176" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEm)"/>
+
+  <!-- Step 2: Decision Split -->
+  <rect x="44" y="180" width="246" height="82" rx="9" fill="#062c22" stroke="#34d399" stroke-width="1.4"/>
+  <text x="58" y="202" fill="#34d399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">2A. ZBM CANARY BUDGET OK</text>
+  <text x="58" y="221" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="11.5">bootcount &lt; bootlimit</text>
+  <text x="58" y="239" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10.5">zfs set bootcount+=1</text>
+  <text x="58" y="253" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">kexec_file_load(kfd, ifd)</text>
+
+  <rect x="306" y="180" width="244" height="82" rx="9" fill="#2c0b16" stroke="#fb7185" stroke-width="1.4"/>
+  <text x="320" y="202" fill="#fb7185" font-family="ui-monospace, monospace" font-size="11" font-weight="700">2B. BUDGET EXHAUSTED</text>
+  <text x="320" y="221" fill="#fecdd3" font-family="ui-sans-serif, sans-serif" font-size="11.5">bootcount &gt;= bootlimit</text>
+  <text x="320" y="239" fill="#fda4af" font-family="ui-monospace, monospace" font-size="10.5">REFUSE FAST KEXEC!</text>
+  <text x="320" y="253" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="10.5">Cold reboot → ZBM rollback</text>
+
+  <line x1="167" y1="262" x2="167" y2="288" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEm)"/>
+
+  <!-- Step 3: Kernel Gate -->
+  <rect x="44" y="292" width="506" height="84" rx="9" fill="#0d1b2a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="60" y="314" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">3. RING-0 KERNEL SIGNATURE GATE (lockdown=confidentiality)</text>
+  <text x="60" y="335" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11">CONFIG_KEXEC=n  (legacy userspace memory-load DISABLED)</text>
+  <text x="60" y="353" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="11">CONFIG_KEXEC_FILE=y • CONFIG_KEXEC_SIG_FORCE=y</text>
+  <text x="60" y="368" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10.5">CONFIG_SIGNED_PE_FILE_VERIFICATION=y (sbsign PE/bzImage)</text>
+
+  <line x1="297" y1="376" x2="297" y2="400" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEm)"/>
+
+  <!-- Step 4: Jump -->
+  <rect x="44" y="404" width="506" height="72" rx="9" fill="#063029" stroke="#34d399" stroke-width="1.5"/>
+  <text x="60" y="426" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">4. SYNC, PET WATCHDOG &amp; KERNEL-TO-KERNEL JUMP</text>
+  <text x="60" y="446" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="11.5">syscall.Sync() → PetHardwareWatchdog() → syscall.Reboot(0x45584543)</text>
+  <text x="60" y="464" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Target kernel boots in seconds • Zero POST • Zero unsigned code</text>
+
+  <!-- RIGHT PANEL: HARDENED MCP & LOCAL AI ORCHESTRATION -->
+  <rect x="590" y="24" width="546" height="472" rx="12" fill="#091122" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="610" y="54" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">PANEL B • HARDENED MCP &amp; LOCAL AI ORCHESTRATION</text>
+  <text x="610" y="74" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Loop bounds, symlink-proof sandboxes, and host-clamped GPU runtimes</text>
+
+  <!-- Agent Caller -->
+  <rect x="610" y="94" width="506" height="58" rx="9" fill="#171232" stroke="#a78bfa" stroke-width="1.4"/>
+  <text x="626" y="116" fill="#ddd6fe" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">1. MCP ENTRY GUARD (stdio / Hybrid --remote / Streamable HTTP)</text>
+  <text x="626" y="136" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">Check ELUVIX_HOPS &gt;= 2 → reject max_hops_exceeded • Direct 127.0.0.1 (no 301)</text>
+
+  <line x1="740" y1="152" x2="740" y2="178" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrowVi)"/>
+  <line x1="990" y1="152" x2="990" y2="178" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrowCy)"/>
+
+  <!-- Mid Split: T5 Memory & Sandbox vs Semantic Cache -->
+  <rect x="610" y="182" width="244" height="106" rx="9" fill="#1b102c" stroke="#fb7185" stroke-width="1.4"/>
+  <text x="624" y="203" fill="#fda4af" font-family="ui-monospace, monospace" font-size="11" font-weight="700">2A. T5 GATE &amp; MEDIA SANDBOX</text>
+  <text x="624" y="223" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="11.5">• PromptGuard injection → block</text>
+  <text x="624" y="241" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="11.5">• PrivacyGuard PII → redact</text>
+  <text x="624" y="259" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="11.5">• Media I/O confined to sandbox</text>
+  <text x="624" y="277" fill="#fda4af" font-family="ui-monospace, monospace" font-size="10">Defeats ../ &amp; escaping symlinks</text>
+
+  <rect x="870" y="182" width="246" height="106" rx="9" fill="#082433" stroke="#22d3ee" stroke-width="1.4"/>
+  <text x="884" y="203" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11" font-weight="700">2B. SEMANTIC CACHE NODE</text>
+  <text x="884" y="224" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="11.5">Explicit dual output handles:</text>
+  <rect x="884" y="234" width="98" height="22" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="933" y="249" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10.5" text-anchor="middle">HIT → $0.00</text>
+  <rect x="992" y="234" width="110" height="22" rx="5" fill="#451a03" stroke="#fbbf24" stroke-width="1"/>
+  <text x="1047" y="249" fill="#fde68a" font-family="ui-monospace, monospace" font-size="10.5" text-anchor="middle">MISS → ENGINE</text>
+  <text x="884" y="276" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Remote endpoints gated by policy</text>
+
+  <line x1="993" y1="288" x2="993" y2="314" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrowCy)"/>
+  <line x1="732" y1="288" x2="732" y2="314" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrowVi)"/>
+
+  <!-- Step 3: SGLang / vLLM Runtime Generator -->
+  <rect x="610" y="318" width="506" height="80" rx="9" fill="#111827" stroke="#34d399" stroke-width="1.4"/>
+  <text x="626" y="340" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">3. COMPOSE RUNTIME GENERATOR (vLLM Recipes + SGLang)</text>
+  <text x="626" y="360" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11">effectiveTp = min(requestedTp, hostGpuCount)  •  ipc: host</text>
+  <text x="626" y="378" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">Sanitized model paths • 127.0.0.1:!override bindings • Cooperative VRAM</text>
+
+  <!-- Step 4: Poll Dedup -->
+  <rect x="610" y="410" width="506" height="66" rx="9" fill="#0f172a" stroke="#60a5fa" stroke-width="1.4"/>
+  <text x="626" y="432" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">4. CANVAS UI POLL DEDUP (useDockerStatus)</text>
+  <text x="626" y="452" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">In-flight promise coalescing + JSON diff skip → zero redundant canvas re-renders</text>
+</svg>
