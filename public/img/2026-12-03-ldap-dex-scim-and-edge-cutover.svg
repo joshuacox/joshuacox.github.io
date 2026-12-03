@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" role="img" aria-label="Dual-panel architecture diagram showing Zero-Patch OpenLDAP to OIDC and SCIM 2.0 SOC Federation on the left, and Legacy Router VM to 256 MiB Compiled Hosted Edge UKI migration with 60-second dual-disk BIOS rollback on the right">
+  <defs>
+    <linearGradient id="bgDual" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060a16"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="540" rx="16" fill="url(#bgDual)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="38" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">ZERO-PATCH IDENTITY FEDERATION &amp; DECLARATIVE EDGE MIGRATION</text>
+  <text x="32" y="60" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">Composing OpenLDAP + Dex + SCIM 2.0 without forking upstream, alongside shrinking a 15 GiB firewall VM into a 256 MiB UKI</text>
+
+  <!-- LEFT PANEL: LDAP -> DEX -> SCIM -> SOC -->
+  <rect x="28" y="80" width="536" height="432" rx="12" fill="#0b1222" stroke="#334155" stroke-width="1.5"/>
+  <text x="46" y="106" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="12" font-weight="700">ZERO-PATCH OPENLDAP &#8596; SOC FEDERATION</text>
+
+  <!-- Step 1: OpenLDAP -->
+  <rect x="46" y="122" width="500" height="66" rx="9" fill="#291a05" stroke="#fbbf24" stroke-width="1.4"/>
+  <text x="62" y="143" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">1. DIRECTORY SYSTEM OF RECORD (OpenLDAP)</text>
+  <text x="62" y="162" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="11.5">Gate: !locked &amp;&amp; memberOf("soc-users" POSIX group)</text>
+  <text x="62" y="178" fill="#fde68a" font-family="ui-monospace, monospace" font-size="10.2">Never copy {SSHA} hashes into PBKDF2/Fernet app databases!</text>
+
+  <!-- Dual arrows down to Dex and SCIM -->
+  <line x1="170" y1="188" x2="170" y2="220" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arrV)"/>
+  <line x1="422" y1="188" x2="422" y2="220" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arrC)"/>
+
+  <!-- Step 2A: Dex OIDC Bridge -->
+  <rect x="46" y="224" width="242" height="114" rx="9" fill="#1e1038" stroke="#a78bfa" stroke-width="1.4"/>
+  <text x="60" y="246" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="11" font-weight="700">2A. IN-CLUSTER DEX OIDC</text>
+  <text x="60" y="266" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="11.5">LDAP Connector (AuthN)</text>
+  <text x="60" y="285" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10">idAttr: uid &#8226; emailAttr: mail</text>
+  <text x="60" y="303" fill="#ddd6fe" font-family="ui-sans-serif, sans-serif" font-size="10.8">Mints OIDC ID token with</text>
+  <text x="60" y="321" fill="#ddd6fe" font-family="ui-monospace, monospace" font-size="10">sub = b64url(proto(uid,conn))</text>
+
+  <!-- Step 2B: SCIM 2.0 Coordinator -->
+  <rect x="304" y="224" width="242" height="114" rx="9" fill="#072230" stroke="#22d3ee" stroke-width="1.4"/>
+  <text x="318" y="246" fill="#22d3ee" font-family="ui-monospace, monospace" font-size="11" font-weight="700">2B. SCIM 2.0 SYNC ENGINE</text>
+  <text x="318" y="266" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="11.5">Deterministic Pre-Linking</text>
+  <text x="318" y="285" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10">externalId == Dex sub!</text>
+  <text x="318" y="303" fill="#a5f3fc" font-family="ui-sans-serif, sans-serif" font-size="10.8">500ms debounced mutations</text>
+  <text x="318" y="321" fill="#a5f3fc" font-family="ui-monospace, monospace" font-size="10">+ */2 CronJob + CLI/MCP</text>
+
+  <!-- Arrows into SOC -->
+  <line x1="170" y1="338" x2="170" y2="368" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrG)"/>
+  <line x1="422" y1="338" x2="422" y2="368" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrG)"/>
+
+  <!-- Step 3: Upstream SOC Platform -->
+  <rect x="46" y="372" width="500" height="122" rx="9" fill="#06281e" stroke="#34d399" stroke-width="1.5"/>
+  <text x="62" y="394" fill="#34d399" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">3. UNMODIFIED SOC PLATFORM (0 UPSTREAM PATCHES)</text>
+  <text x="62" y="415" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="11.5">First OIDC login matches SCIM externalId &#8594; zero duplicate accounts</text>
+  <g font-family="ui-monospace, monospace" font-size="10">
+    <rect x="62" y="430" width="144" height="24" rx="5" fill="#022c22" stroke="#10b981"/>
+    <text x="134" y="446" fill="#a7f3d0" text-anchor="middle">*-admin &#8594; Admin</text>
+    <rect x="218" y="430" width="152" height="24" rx="5" fill="#022c22" stroke="#10b981"/>
+    <text x="294" y="446" fill="#a7f3d0" text-anchor="middle">*-operator &#8594; Analyst</text>
+    <rect x="382" y="430" width="150" height="24" rx="5" fill="#022c22" stroke="#10b981"/>
+    <text x="457" y="446" fill="#a7f3d0" text-anchor="middle">*-readonly &#8594; Viewer</text>
+  </g>
+  <text x="62" y="478" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="11">Break-glass local admin preserved separately for IdP outage recovery</text>
+
+  <!-- RIGHT PANEL: EDGE UKI SHRINK & NON-DESTRUCTIVE CUTOVER -->
+  <rect x="596" y="80" width="536" height="432" rx="12" fill="#0b1222" stroke="#334155" stroke-width="1.5"/>
+  <text x="614" y="106" fill="#22d3ee" font-family="ui-monospace, monospace" font-size="12" font-weight="700">DECLARATIVE FIREWALL COMPILER &amp; SAFE CUTOVER</text>
+
+  <!-- Memory comparison bar chart -->
+  <rect x="614" y="122" width="500" height="122" rx="9" fill="#0d1629" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="630" y="144" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">DATA-PLANE FOOTPRINT (60&#215; MEMORY REDUCTION)</text>
+
+  <!-- Bar 1: Legacy Router VM -->
+  <text x="630" y="168" fill="#fda4af" font-family="ui-sans-serif, sans-serif" font-size="11.5">Legacy Full BSD Router VM (2 vCPU)</text>
+  <rect x="630" y="176" width="430" height="18" rx="4" fill="#4c0519" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="1068" y="189" fill="#fda4af" font-family="ui-monospace, monospace" font-size="11" font-weight="700">15 GiB</text>
+
+  <!-- Bar 2: Hosted Edge UKI -->
+  <text x="630" y="213" fill="#67e8f9" font-family="ui-sans-serif, sans-serif" font-size="11.5">Compiled Hosted Edge UKI (1 vCPU + fw_cfg)</text>
+  <rect x="630" y="221" width="10" height="18" rx="3" fill="#0891b2" stroke="#22d3ee" stroke-width="1.4"/>
+  <text x="650" y="234" fill="#22d3ee" font-family="ui-monospace, monospace" font-size="11" font-weight="700">256 MiB  (~1.7% of legacy footprint!)</text>
+
+  <!-- XML Importer Pipeline -->
+  <rect x="614" y="260" width="500" height="96" rx="9" fill="#0d1629" stroke="#60a5fa" stroke-width="1.3"/>
+  <text x="630" y="282" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">OPNSENSE XML &#8594; SCHEMA-VALIDATED ARTIFACTS (367 TESTS)</text>
+  <g font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">
+    <rect x="630" y="296" width="108" height="44" rx="6" fill="#172554" stroke="#60a5fa"/>
+    <text x="684" y="315" fill="#dbeafe">nftables</text>
+    <text x="684" y="331" fill="#93c5fd">IPv4 scoped</text>
+
+    <rect x="750" y="296" width="108" height="44" rx="6" fill="#172554" stroke="#60a5fa"/>
+    <text x="804" y="315" fill="#dbeafe">Kea DHCP4</text>
+    <text x="804" y="331" fill="#93c5fd">static leases</text>
+
+    <rect x="870" y="296" width="108" height="44" rx="6" fill="#172554" stroke="#60a5fa"/>
+    <text x="924" y="315" fill="#dbeafe">Unbound</text>
+    <text x="924" y="331" fill="#93c5fd">DNS merge</text>
+
+    <rect x="990" y="296" width="108" height="44" rx="6" fill="#172554" stroke="#60a5fa"/>
+    <text x="1044" y="315" fill="#dbeafe">HAProxy</text>
+    <text x="1044" y="331" fill="#93c5fd">HSTS + Auth</text>
+  </g>
+
+  <!-- Dual-Disk Rollback -->
+  <rect x="614" y="372" width="500" height="122" rx="9" fill="#06281e" stroke="#34d399" stroke-width="1.4"/>
+  <text x="630" y="394" fill="#34d399" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">THE GOLDEN CUTOVER RULE: ZERO-RISK DUAL-DISK ROLLBACK</text>
+  <rect x="630" y="408" width="222" height="52" rx="7" fill="#1e293b" stroke="#94a3b8"/>
+  <text x="642" y="427" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">DISK A (ORIGINAL NVMe)</text>
+  <text x="642" y="446" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="10.5">Untouched live router &#8226; Read-only</text>
+
+  <rect x="874" y="408" width="224" height="52" rx="7" fill="#083344" stroke="#22d3ee"/>
+  <text x="886" y="427" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">DISK B (SPARE TARGET SSD)</text>
+  <text x="886" y="446" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="10.5">Fresh declarative install + Edge UKI</text>
+
+  <text x="864" y="482" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">L2/L3 surprise? Flip BIOS boot order &#8594; Disk A restores network in ~60s</text>
+</svg>
