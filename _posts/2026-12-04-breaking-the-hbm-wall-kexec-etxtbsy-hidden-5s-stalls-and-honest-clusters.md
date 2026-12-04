@@ -1,6 +1,6 @@
 ---
 title: "Breaking the HBM Wall: 54x KV-Cache Restores, kexec ETXTBSY, 5-Second Hidden Tracing Stalls, and Killing Every Synthetic Cluster Lie"
-published: false
+published: true
 layout: post
 disqus: yes
 fbcomments: no
@@ -190,7 +190,7 @@ To close the last two monitoring blind spots, an open PR (`+1,704 / -33`) wires 
 - **Deprecated Helm Repo Migration:** Since `grafana/tempo` (`1.24.4`) is marked deprecated upstream, the new ArgoCD app pins the live continuation in `grafana-community/helm-charts` (**Tempo chart `3.2.1`, app `3.1.1`**), wired straight to the cluster `OpenTelemetryCollector` (`:4317` OTLP gRPC) and registered as a Grafana datasource—while keeping unmeasurable per-service p99 latencies honestly `null` where no ServiceMonitor exists.
 
 ### All 14/14 Operator Studios Wired to Real Cluster State *(2 Merged, 6 in Open PR)*
-Across two slices (`+2,761 / -251` merged for **eBPF + SLO**, plus `+8,624 / -830` across 29 files in an open PR for **Mesh, DR, Postmortem, KEDA, Wasm, and Rewind**), every fabricated flow, certificate serial, drill, ScaledObject, snapshot, and incident was ripped out:
+Across two slices (`+2,761 / -251` merged for **eBPF + SLO**, plus `+8,774 / -827` across 29 files in an open PR for **Mesh, DR, Postmortem, KEDA, Wasm, and Rewind**), every fabricated flow, certificate serial, drill, ScaledObject, snapshot, and incident was ripped out:
 
 - **eBPF Studio:** Streams real flows from Cilium **Hubble Relay** via a tightly argv-allowlisted read-only `hubble observe` wrapper (`--follow`, `--config`, `--tls-*`, and `unix://` rejected).
 - **SLO Studio:** Queries Sloth's live burn-rate and remaining-budget Prometheus recording rules (`EXHAUSTED` reachable only on real measured depletion, never extrapolated snapshots).
