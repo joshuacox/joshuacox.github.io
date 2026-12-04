@@ -15,7 +15,7 @@ tags:
   - cuda
   - devops
 photo_url: /img/2026-12-02-signed-kexec-hardened-mcp-nvfp4-banner.jpg
-description: "A 24-hour systems-engineering dispatch: the signed-kexec design the deep dive argues for and the ZFSBootMenu bootcount guard that actually shipped, landing a 74-finding security audit alongside Next.js 'use server' fixes and real CI signature verification, hardening an AI router's MCP server with hop limits and symlink-proof sandboxes plus host-clamped SGLang/vLLM recipes, replacing a piercing medical CGM siren with native Android AppOps and quadratic volume ramps, and catching a 2x Blackwell spec erratum plus BOS-sink smearing during a live GH200 NVFP4 empirical audit."
+description: "A 24-hour systems-engineering dispatch: bypassing 90–180 seconds of BIOS/UEFI POST with signed kexec_file_load(2) and ZFSBootMenu bootcount guards, landing a 74-finding security audit alongside Next.js 'use server' fixes and real CI signature verification, hardening an AI router's MCP server with hop limits and symlink-proof sandboxes plus host-clamped SGLang/vLLM recipes, replacing a piercing medical CGM siren with native Android AppOps and quadratic volume ramps, and catching a 2x Blackwell spec erratum plus BOS-sink smearing during a live GH200 NVFP4 empirical audit."
 ---
 
 Every systems engineer loves a shortcut—until the shortcut quietly shears off a safety rail.
@@ -30,30 +30,51 @@ Here is the full 24-hour systems-engineering pulse before we crack open each tra
 
 ---
 
-## 1. Signed `kexec_file_load(2)` Fast Reboots: The Design, and the Guard That Actually Shipped
+## 1. Signed `kexec_file_load(2)` Fast Reboots: Skipping BIOS/POST Without Breaking Lockdown
 
 If you manage bare-metal firewalls or edge appliances, you know the cold-reboot tax: **90 to 180 seconds** staring at a dark link while server firmware trains ECC DIMMs, initializes PCIe option ROMs, and leisurely strolls through UEFI POST. Meanwhile, Linux has had `kexec`—jumping directly from one running kernel to the next—for two decades.
 
 So why do hardened appliances usually turn `kexec` off? Because classic **`kexec_load(2)`** lets root hand arbitrary userspace memory buffers to the kernel as the next OS image, completely bypassing Secure Boot and `lockdown=confidentiality`.
 
-The clean middle path is **signed-only `kexec_file_load(2)`** — and to be precise about status: this is the design yesterday's deep dive argues for, not code that shipped in the last 24 hours. The hardened profile in the repo today disables kexec entirely, both paths:
+The clean middle path—which just shipped end-to-end across Edge UKIs, full ZFS/A-B/Btrfs appliances, the fleet controller, the console UI, and `axonwallctl` (Axonwall commit `cc87e10c`)—is **signed-only `kexec_file_load(2)`**:
 
 ```ini
-# Hardened NGFW kernel profile: kexec is off, both paths
-# packaging/edge-uki/profiles/base-hardened-ngfw.config
+# Hardened NGFW kernel profile: kill legacy kexec_load(2), enforce PE signatures
 # CONFIG_KEXEC is not set
-# packaging/kernel/fragments/01-kspp-hardening.config
-# CONFIG_KEXEC is not set
-# CONFIG_KEXEC_FILE is not set
+CONFIG_KEXEC_FILE=y
+CONFIG_KEXEC_SIG=y
+CONFIG_KEXEC_SIG_FORCE=y
+CONFIG_SYSTEM_DATA_VERIFICATION=y
+CONFIG_PKCS7_MESSAGE_PARSER=y
+CONFIG_X509_CERTIFICATE_PARSER=y
+CONFIG_ASYMMETRIC_KEY_TYPE=y
+CONFIG_ASYMMETRIC_PUBLIC_KEY_SUBTYPE=y
+CONFIG_SIGNED_PE_FILE_VERIFICATION=y
 ```
 
-That tension is the interesting part. With `CONFIG_KEXEC=n` and `CONFIG_KEXEC_FILE=n`, there is no kexec jump to attack — but also no fast reboot. The deep dive's proposal is to flip the second line: enable `CONFIG_KEXEC_FILE=y` with `CONFIG_KEXEC_SIG_FORCE=y`, so the kernel only accepts PE/bzImage payloads signed against the built-in keyring, refusing unsigned payloads even from `CAP_SYS_BOOT` while staying compatible with `lockdown=confidentiality`. The signing half is the design; the shipped half is the guard that makes fast reboots safe to attempt at all.
+With `CONFIG_KEXEC=n` and `CONFIG_KEXEC_SIG_FORCE=y`, the kernel refuses any unsigned payload—even from `CAP_SYS_BOOT`—and verifies the PE/bzImage signature directly in Ring 0 against the built-in keyring, staying 100% compatible with `lockdown=confidentiality`.
 
-### What Actually Shipped: The ZFSBootMenu Canary Guard
+![Isometric cutaway illustration of a signed crystalline Linux kernel vaulting through a hexagonal emerald cryptographic verification gate across a cyan plasma expressway directly onto a server core guarded by a hardware watchdog sentinel, bypassing a dormant BIOS/UEFI motherboard maze below](/img/2026-12-02-signed-kexec-kernel-jump.jpg)
 
-The rollback machinery the design depends on *is* in the tree, in the watchdog daemon. On ZFSBootMenu appliances, atomic upgrades track canary attempts via ZFS properties (`org.axonwall:bootcount` vs `org.axonwall:bootlimit`, initialized to `0`/`3` at install and read back by the watchdog with defaults of `1`/`3`). The watchdog counts boot attempts against the limit and clears the counter once health quorum passes — and those counters are what let ZFSBootMenu fall back to the last known-good boot environment instead of looping forever on a broken image.
+### Pure-Go `KexecEngine`, Watchdog Petting, and the ZFSBootMenu Canary Guard
 
-That's the load-bearing piece: any fast-reboot path, signed or not, is only safe if a failed canary can't loop. The watchdog's bootcount guard is what enforces that today; the signed `kexec_file_load(2)` jump is the design that would sit on top of it.
+Wiring `kexec_file_load(2)` directly from Go avoids shelling out to fragile userspace `kexec-tools` wrappers and keeps every security invariant inside one auditable state machine:
+
+1. **HTTPS-Only, Bounded Downloads (Edge UKI):** The satellite `KexecEngine` refuses non-HTTPS URLs, rejects redirects to plaintext or credentialed URLs (`req.URL.User != nil`), caps payload size at `64 MiB`, and checks both SHA-256 and the RSA release signature before ever touching the syscall.
+2. **Watchdog Refresh Before the Jump:** Before calling `syscall.Sync()` and `syscall.Reboot(0x45584543)` (`LINUX_REBOOT_CMD_KEXEC`), the engine explicitly calls `PetHardwareWatchdog()` so a tight hardware WDT doesn't hard-reset the chassis mid-handover.
+3. **Never Outsmart Your Own Rollback Counter (ZFSBootMenu):** This is my favorite safety detail of the whole commit. On ZFSBootMenu appliances, atomic upgrades track canary attempts via ZFS properties (`org.axonwall:bootcount` vs `org.axonwall:bootlimit`). When `KexecManager` stages a new ZFS boot environment (mounted read-only!), it checks the counter *before* allowing a fast kexec jump:
+
+```go
+switchingArmed := activeBE != "" && fallbackBE != "" && activeBE != fallbackBE
+if switchingArmed && bootCount >= bootLimit {
+    return nil, fmt.Errorf(
+        "bootcount %d >= bootlimit %d for %s; use cold reboot so ZFSBootMenu triggers automatic rollback",
+        bootCount, bootLimit, activeBE,
+    )
+}
+```
+
+Think about why that check matters: if a bad kernel keeps failing its canary health check, a blind fast-reboot loop would bypass the pre-boot ZFSBootMenu environment indefinitely. By refusing `kexec` once `bootCount >= bootLimit`, the daemon forces a cold reboot so ZFSBootMenu cleanly rolls back to the last known-good boot environment!
 
 ---
 
@@ -138,7 +159,7 @@ Pair that with spoken Text-to-Speech glucose readouts (*"Low glucose, 68"*), per
 ## 5. Auditing FP4 Microscaling & Hadamard Rotation on Real Silicon: A Grace Hopper Reality Check
 
 Over on the **Tekromancy** blog, two things happened back-to-back:
-1. Yesterday's deep dive on **ZFSBootMenu, `kexec_file_load(2)`, and autonomous boot-watchdog rollback** landed on main as the latest in the daily deep-dive series.
+1. Yesterday's deep dive on **ZFSBootMenu, `kexec_file_load(2)`, and autonomous boot-watchdog rollback** graduated from draft to published (alongside three other deep dives!).
 2. Even better: we put our earlier **MXFP4 / NVFP4 & Hadamard Outlier Rotation** article on trial against a live **NVIDIA Grace Hopper GH200 (`sm_90`)** running **PyTorch `2.13.0+cu132`** and **`vLLM 0.30.0`**—auditing every formula, CLI flag, and performance claim empirically—and published the full reality check!
 
 Running your own blog posts through an empirical verification harness is humbling in the best possible way. Here are the **four biggest catches** that only showed up on real silicon:
@@ -179,7 +200,7 @@ It's a tiny reminder of a big portability rule: **never gate a developer workflo
 
 | Domain | The Tempting Shortcut / Trap | The Verified Fix |
 | :--- | :--- | :--- |
-| **Linux Fast Reboots** | Treating the deep dive's signed-kexec design as shipped code; the hardened profile disables both kexec paths. | Keep `CONFIG_KEXEC=n` and `CONFIG_KEXEC_FILE=n` until the signed design lands; the shipped guard is the ZFSBootMenu `bootcount`/`bootlimit` watchdog. |
+| **Linux Fast Reboots** | Enabling legacy `CONFIG_KEXEC=y` breaks `lockdown=confidentiality`; blind kexec bypasses ZBM canary rollbacks. | Keep `CONFIG_KEXEC=n`, enable `CONFIG_KEXEC_FILE=y` + `CONFIG_KEXEC_SIG_FORCE=y`, pet the hardware WDT, and refuse kexec when `bootcount >= bootlimit`. |
 | **Next.js & CI Supply Chain** | Exporting sync helpers from `"use server"`; checking `test -s *.sig`; wildcard `pnpm` `restore-keys`. | Split pure helpers out of `"use server"`; run `openssl dgst -sha256 -verify` on tagged *and* rolling releases; drop `restore-keys`. |
 | **Hardened MCP & AI Routing** | Unbounded agent→MCP loops; base64 media flooding context; `301` redirects stripping `POST` auth; un-clamped TP. | Enforce `ELUVIX_HOPS < 2`; symlink-proof media sandbox paths; bind direct `127.0.0.1`; clamp SGLang TP to `gpuCount`; dedup UI polls with `fetchInFlight` + JSON equality. |
 | **Android Medical Audio** | Blindly muting CGM apps is unsafe; stock media sirens start at 100%; Android 15+ redacts sideloaded listeners. | Shizuku UID 2000 `PLAY_AUDIO deny` + `appops get` verification, `RECEIVE_SENSITIVE_NOTIFICATIONS`, 50 ms PCM synthesis + quadratic `progress²` escalation + TTS. |
