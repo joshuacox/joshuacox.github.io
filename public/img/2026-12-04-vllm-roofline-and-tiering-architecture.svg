@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" role="img" aria-label="Tiered LLM Inference Architecture showing Roofline Physics for 128K KV-Cache vs Weight Offloading on the left and vLLM V1 OffloadingConnector, LMCache O_DIRECT or GPUDirect Storage, and UVA vs Async Prefetch paths on the right">
+  <defs>
+    <linearGradient id="bgVllm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arrCyanV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrEmeraldV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrRoseV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arrAmberV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="540" rx="16" fill="url(#bgVllm)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="38" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">TIERED LLM INFERENCE: ROOFLINE PHYSICS VS. MEMORY HIERARCHY</text>
+  <text x="32" y="60" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">Why KV-cache tiering yields 25&#215;&#8211;54&#215; faster Time-To-First-Token while PCIe weight offloading hits a 60&#215; bandwidth wall</text>
+
+  <!-- LEFT PANEL: ROOFLINE REALITY CHECK -->
+  <rect x="28" y="80" width="536" height="432" rx="12" fill="#0b1222" stroke="#334155" stroke-width="1.5"/>
+  <text x="46" y="106" fill="#22d3ee" font-family="ui-monospace, monospace" font-size="12" font-weight="700">ROOFLINE CHECK &#8226; LLAMA-3.1-70B (128K CONTEXT = 40 GiB KV)</text>
+
+  <!-- KV Cache TTFT Bar Chart -->
+  <rect x="46" y="120" width="500" height="162" rx="9" fill="#07111e" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="60" y="140" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11" font-weight="700">PREFILL vs. KV RESTORE LATENCY (LOWER IS FASTER)</text>
+
+  <!-- Bar 1: Cold Prefill -->
+  <text x="60" y="164" fill="#fda4af" font-family="ui-sans-serif, sans-serif" font-size="11.5" font-weight="600">Cold Prefill Compute (H100 @ 45% MFU)</text>
+  <rect x="60" y="171" width="350" height="16" rx="4" fill="#4c0519" stroke="#fb7185" stroke-width="1"/>
+  <rect x="60" y="171" width="350" height="16" rx="4" fill="#fb7185" opacity="0.85"/>
+  <text x="418" y="183" fill="#fda4af" font-family="ui-monospace, monospace" font-size="11" font-weight="700">41.59 s (1.0&#215;)</text>
+
+  <!-- Bar 2: Gen5 NVMe RAID-0 -->
+  <text x="60" y="207" fill="#fde68a" font-family="ui-sans-serif, sans-serif" font-size="11.5" font-weight="600">Gen5 NVMe RAID-0 Restore (24 GB/s)</text>
+  <rect x="60" y="214" width="350" height="16" rx="4" fill="#1f1608" stroke="#334155" stroke-width="1"/>
+  <rect x="60" y="214" width="19" height="16" rx="4" fill="#fbbf24"/>
+  <text x="88" y="226" fill="#fde68a" font-family="ui-monospace, monospace" font-size="11" font-weight="700">1.67 s  (25.0&#215; faster TTFT)</text>
+
+  <!-- Bar 3: Pinned DDR5 DMA -->
+  <text x="60" y="249" fill="#a7f3d0" font-family="ui-sans-serif, sans-serif" font-size="11.5" font-weight="600">Pinned DDR5 DMA Restore (52 GB/s PCIe5)</text>
+  <rect x="60" y="256" width="350" height="16" rx="4" fill="#06281e" stroke="#334155" stroke-width="1"/>
+  <rect x="60" y="256" width="10" height="16" rx="3" fill="#34d399"/>
+  <text x="78" y="268" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="11" font-weight="700">0.77 s  (54.1&#215; faster TTFT)</text>
+
+  <!-- Weight Offload Wall Contrast Box -->
+  <rect x="46" y="294" width="500" height="110" rx="9" fill="#180d18" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="60" y="315" fill="#fda4af" font-family="ui-monospace, monospace" font-size="11" font-weight="700">CONTRAST &#8226; 50% WEIGHT OFFLOAD WALL (70.6 GB / 52 GB/s PCIe5)</text>
+  <text x="60" y="336" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="12">HBM3e (3,350 GB/s) &#8594; PCIe Gen5 x16 (~52 GB/s) = <tspan fill="#fb7185" font-weight="700">~64&#215; bandwidth cliff</tspan></text>
+  <text x="60" y="357" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">Batch=1 BF16 TPOT &#8805; 1,358 ms/tok (0.74 tok/s) &#8226; FP8 &#8805; 679 ms (1.47 tok/s)</text>
+  <text x="60" y="378" fill="#a5f3fc" font-family="ui-sans-serif, sans-serif" font-size="11">Rule: Offload KV aggressively; offload PCIe weights only at Batch 32+ or NVLink-C2C</text>
+  <text x="60" y="394" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10.5">(CXL 3.0 Type-3 kmem adds TB RAM; NVLink-C2C sustains ~450+ GB/s coherent)</text>
+
+  <!-- Linux Preflight Hazards Strip -->
+  <rect x="46" y="416" width="500" height="80" rx="9" fill="#091525" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="60" y="436" fill="#fde68a" font-family="ui-monospace, monospace" font-size="11" font-weight="700">FOUR LINUX KERNEL PREFLIGHT HAZARDS</text>
+  <g font-family="ui-monospace, monospace" font-size="10" font-weight="700" text-anchor="middle">
+    <rect x="60" y="448" width="114" height="36" rx="5" fill="#2a1215" stroke="#fb7185"/>
+    <text x="117" y="463" fill="#fda4af">Unevictable</text>
+    <text x="117" y="477" fill="#e2e8f0">RAM &gt; 85% OOM</text>
+
+    <rect x="182" y="448" width="114" height="36" rx="5" fill="#271d0b" stroke="#fbbf24"/>
+    <text x="239" y="463" fill="#fde68a">HBM + GDS</text>
+    <text x="239" y="477" fill="#e2e8f0">Util &gt; 0.96</text>
+
+    <rect x="304" y="448" width="114" height="36" rx="5" fill="#1e1633" stroke="#a78bfa"/>
+    <text x="361" y="463" fill="#ddd6fe">Cross-NUMA</text>
+    <text x="361" y="477" fill="#e2e8f0">QPI/xGMI Bounce</text>
+
+    <rect x="426" y="448" width="108" height="36" rx="5" fill="#082834" stroke="#22d3ee"/>
+    <text x="480" y="463" fill="#a5f3fc">PCIe Hybrid</text>
+    <text x="480" y="477" fill="#e2e8f0">KV + Wt Clash</text>
+  </g>
+
+  <!-- RIGHT PANEL: PRODUCTION TIERING PATHS -->
+  <rect x="584" y="80" width="548" height="432" rx="12" fill="#0b1222" stroke="#334155" stroke-width="1.5"/>
+  <text x="602" y="106" fill="#34d399" font-family="ui-monospace, monospace" font-size="12" font-weight="700">vLLM V1 DATA PATHS &#8226; KV CONNECTORS &amp; WEIGHT MODES</text>
+
+  <!-- Track A: Native OffloadingConnector -->
+  <rect x="602" y="120" width="512" height="118" rx="9" fill="#071923" stroke="#22d3ee" stroke-width="1.3"/>
+  <text x="616" y="141" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11" font-weight="700">1. NATIVE OffloadingConnector (TieringOffloadingSpec)</text>
+
+  <g font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" text-anchor="middle">
+    <rect x="618" y="154" width="124" height="44" rx="6" fill="#083344" stroke="#22d3ee"/>
+    <text x="680" y="172" fill="#a5f3fc">GPU HBM</text>
+    <text x="680" y="188" fill="#cbd5e1" font-size="9.5" font-weight="400">PagedAttention</text>
+
+    <line x1="742" y1="176" x2="778" y2="176" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arrCyanV)"/>
+    <text x="760" y="167" fill="#94a3b8" font-size="8.5" font-weight="400">DMA</text>
+
+    <rect x="782" y="154" width="150" height="44" rx="6" fill="#064e3b" stroke="#34d399"/>
+    <text x="857" y="172" fill="#a7f3d0">Pinned DDR5</text>
+    <text x="857" y="188" fill="#cbd5e1" font-size="9.5" font-weight="400">Mandatory (ARC/LRU)</text>
+
+    <line x1="932" y1="176" x2="968" y2="176" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrEmeraldV)"/>
+    <text x="950" y="167" fill="#94a3b8" font-size="8.5" font-weight="400">I/O</text>
+
+    <rect x="972" y="154" width="126" height="44" rx="6" fill="#1e1b4b" stroke="#a78bfa"/>
+    <text x="1035" y="172" fill="#ddd6fe">fs / NIXL obj</text>
+    <text x="1035" y="188" fill="#cbd5e1" font-size="9.5" font-weight="400">Shared Prefix Pool</text>
+  </g>
+  <text x="618" y="224" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="11">Zero extra Python deps; ARC eviction prevents RAG scans from thrashing chat cache.</text>
+
+  <!-- Track B: LMCacheConnectorV1 -->
+  <rect x="602" y="250" width="512" height="136" rx="9" fill="#151026" stroke="#a78bfa" stroke-width="1.3"/>
+  <text x="616" y="271" fill="#ddd6fe" font-family="ui-monospace, monospace" font-size="11" font-weight="700">2. LMCacheConnectorV1 &#8226; O_DIRECT vs. GPUDirect Storage</text>
+
+  <!-- Sub-row 1: O_DIRECT -->
+  <rect x="618" y="284" width="480" height="40" rx="6" fill="#1b1429" stroke="#fbbf24" stroke-width="1"/>
+  <text x="628" y="301" fill="#fde68a" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">Profile A (use_odirect):</text>
+  <text x="794" y="301" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="10.5">HBM &#8594; Pinned RAM &#8594; NVMe (bypasses OS Page Cache)</text>
+  <text x="628" y="316" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10">Eliminates Linux Cached double-buffering; save_decode_cache: false protects NVMe DWPD</text>
+
+  <!-- Sub-row 2: GDS -->
+  <rect x="618" y="332" width="480" height="40" rx="6" fill="#230c18" stroke="#fb7185" stroke-width="1"/>
+  <text x="628" y="349" fill="#fda4af" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">Profile B (cuFile GDS):</text>
+  <text x="794" y="349" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="10.5">HBM (gds_buffer_size) &#8596; NVMe Direct Peer DMA</text>
+  <text x="628" y="364" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10">local_cpu: false + nvidia-fs.ko bypasses host DDR5 bounce + gds_path_sharding: by_gpu</text>
+
+  <!-- Track C: Weight Modes Split -->
+  <rect x="602" y="398" width="248" height="98" rx="9" fill="#091a16" stroke="#34d399" stroke-width="1.2"/>
+  <text x="616" y="419" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">3A. ZERO-COPY UVA / CXL</text>
+  <text x="616" y="438" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10">--cpu-offload-gb</text>
+  <text x="616" y="456" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="10.5">Best for NVLink-C2C or CXL 3.0</text>
+  <text x="616" y="472" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10">daxctl kmem NUMA expansion</text>
+  <text x="616" y="486" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="9.5">Zero HBM weight staging copy</text>
+
+  <rect x="866" y="398" width="248" height="98" rx="9" fill="#0b182e" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="880" y="419" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">3B. ASYNC LAYER PREFETCH</text>
+  <text x="880" y="438" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10">--offload-backend prefetch</text>
+  <text x="880" y="456" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="10.5">Overlaps H2D DMA behind compute</text>
+  <text x="880" y="472" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10">group_size / num_in_group bounds</text>
+  <text x="880" y="486" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="9.5">Hidden only when compute &#8805; H2D</text>
+</svg>

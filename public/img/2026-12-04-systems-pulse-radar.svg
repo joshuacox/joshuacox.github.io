@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="24-Hour Systems Engineering Pulse for Dec 3 to Dec 4, 2026 covering Tiered vLLM Memory Offloading, Round 6 Kernel and Stream Fixes for v0.16.7, Zero Security Theater across 66 Audit Fixes, Local-First CrewAI Memory 5s Stall Removal, Sloth SLOs and Grafana Tempo, and 14 of 14 Live Cluster Studios">
+  <defs>
+    <linearGradient id="bg04" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#070d1b"/>
+    </linearGradient>
+    <linearGradient id="spine04" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="20%" stop-color="#a78bfa"/>
+      <stop offset="40%" stop-color="#fb7185"/>
+      <stop offset="60%" stop-color="#fbbf24"/>
+      <stop offset="80%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <filter id="glow04" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1160" height="560" rx="16" fill="url(#bg04)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Subtle background grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.4">
+    <line x1="32" y1="92" x2="1128" y2="92"/>
+    <line x1="32" y1="224" x2="1128" y2="224"/>
+    <line x1="32" y1="352" x2="1128" y2="352"/>
+    <line x1="32" y1="496" x2="1128" y2="496"/>
+  </g>
+
+  <!-- Title Header -->
+  <text x="34" y="40" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700">24-HOUR SYSTEMS ENGINEERING PULSE</text>
+  <text x="34" y="64" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">Dec 3 &#8594; Dec 4, 2026  &#8226;  6 Tracks &#8226; Tiered vLLM HBM, kexec ETXTBSY, 66 Audit Fixes, 5s Tracing Stalls &amp; 14/14 Live Studios</text>
+
+  <!-- Top KPI Pills -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">
+    <rect x="612" y="18" width="122" height="30" rx="8" fill="#083344" stroke="#22d3ee" stroke-width="1.2"/>
+    <text x="673" y="37" fill="#a5f3fc" text-anchor="middle">54.1&#215; KV TTFT</text>
+
+    <rect x="744" y="18" width="124" height="30" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.2"/>
+    <text x="806" y="37" fill="#ddd6fe" text-anchor="middle">v0.16.7 SHIPPED</text>
+
+    <rect x="878" y="18" width="118" height="30" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.2"/>
+    <text x="937" y="37" fill="#fda4af" text-anchor="middle">66/66 FIXED</text>
+
+    <rect x="1006" y="18" width="126" height="30" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="1069" y="37" fill="#a7f3d0" text-anchor="middle">14/14 LIVE</text>
+  </g>
+
+  <!-- Central Luminous Spine -->
+  <rect x="44" y="285.5" width="1072" height="5" rx="2.5" fill="url(#spine04)" filter="url(#glow04)"/>
+
+  <!-- Spine Track Labels -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94a3b8" text-anchor="middle">
+    <text x="140" y="313">TRACK 01</text>
+    <text x="265" y="273">TRACK 02</text>
+    <text x="520" y="313">TRACK 03</text>
+    <text x="645" y="273">TRACK 04</text>
+    <text x="900" y="313">TRACK 05</text>
+    <text x="1025" y="273">TRACK 06</text>
+  </g>
+
+  <!-- UPPER ROW (TRACKS 01, 03, 05) -->
+  <!-- Card 01 -->
+  <line x1="140" y1="288" x2="140" y2="226" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="140" cy="288" r="7.5" fill="#22d3ee" stroke="#050814" stroke-width="2.5"/>
+  <rect x="32" y="102" width="332" height="124" rx="11" fill="#0b1324" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="48" y="124" fill="#22d3ee" font-family="ui-monospace, monospace" font-size="11" font-weight="700">01 &#8226; TIERED vLLM MEMORY</text>
+  <text x="48" y="146" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700">Breaking the 60&#215; PCIe HBM Wall</text>
+  <text x="48" y="167" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">HBM &#8594; Pinned RAM &#8594; CXL &#8594; NVMe (O_DIRECT/GDS)</text>
+  <text x="48" y="185" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">5 router presets + roofline preflight auditor</text>
+  <text x="48" y="209" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="10.5">+2,894/-47 &#8226; 920-line deep dive drafted</text>
+
+  <!-- Card 03 -->
+  <line x1="520" y1="288" x2="520" y2="226" stroke="#fb7185" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="520" cy="288" r="7.5" fill="#fb7185" stroke="#050814" stroke-width="2.5"/>
+  <rect x="414" y="102" width="332" height="124" rx="11" fill="#0b1324" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="430" y="124" fill="#fb7185" font-family="ui-monospace, monospace" font-size="11" font-weight="700">03 &#8226; ZERO SECURITY THEATER</text>
+  <text x="430" y="146" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700">66 Audit Fixes &amp; Honest Failures</text>
+  <text x="430" y="167" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">Real SOAR state + 32 MCP confirm gates</text>
+  <text x="430" y="185" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">Helm required secrets + honeynet stop() cap</text>
+  <text x="430" y="209" fill="#fda4af" font-family="ui-monospace, monospace" font-size="10.5">+7,704/-1,155 across 203 files (PRs #94/#95)</text>
+
+  <!-- Card 05 -->
+  <line x1="900" y1="288" x2="900" y2="226" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="900" cy="288" r="7.5" fill="#60a5fa" stroke="#050814" stroke-width="2.5"/>
+  <rect x="796" y="102" width="332" height="124" rx="11" fill="#0b1324" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="812" y="124" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="11" font-weight="700">05 &#8226; SLOTH SLOS &amp; TEMPO</text>
+  <text x="812" y="146" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700">Closing 4 Monitoring Stack Gaps</text>
+  <text x="812" y="167" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">Fixed Grafana PVC + dropped 2nd Prometheus</text>
+  <text x="812" y="185" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">75 Sloth SLO rules + Tempo 3.2.1 OTLP (open PR)</text>
+  <text x="812" y="209" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="10.5">141 &#8594; 14 objects &#8226; 4 CRs / 5 SLOs</text>
+
+  <!-- LOWER ROW (TRACKS 02, 04, 06) -->
+  <!-- Card 02 -->
+  <line x1="265" y1="288" x2="265" y2="352" stroke="#a78bfa" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="265" cy="288" r="7.5" fill="#a78bfa" stroke="#050814" stroke-width="2.5"/>
+  <rect x="32" y="352" width="332" height="124" rx="11" fill="#0b1324" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="48" y="374" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="11" font-weight="700">02 &#8226; ROUND 6 HUNT &amp; v0.16.7</text>
+  <text x="48" y="396" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700">Kernel, Stream &amp; Overflow Traps</text>
+  <text x="48" y="417" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">kexec_file_load O_RDONLY + mipsle ENOSYS</text>
+  <text x="48" y="435" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">ReadableStream cancel guard + lockout loop cap</text>
+  <text x="48" y="459" fill="#ddd6fe" font-family="ui-monospace, monospace" font-size="10.5">793 JS tests + 4 Go suites green &#8226; v0.16.7</text>
+
+  <!-- Card 04 -->
+  <line x1="645" y1="288" x2="645" y2="352" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="645" cy="288" r="7.5" fill="#fbbf24" stroke="#050814" stroke-width="2.5"/>
+  <rect x="414" y="352" width="332" height="124" rx="11" fill="#0b1324" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="430" y="374" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11" font-weight="700">04 &#8226; LOCAL AGENT MEMORY</text>
+  <text x="430" y="396" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700">Killing the Hidden 5s Tracing Stall</text>
+  <text x="430" y="417" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">CrewAI Memory over SQLite FTS + ContextVar</text>
+  <text x="430" y="435" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">CREWAI_TRACING_ENABLED=0 + KeywordEmbedder</text>
+  <text x="430" y="459" fill="#fde68a" font-family="ui-monospace, monospace" font-size="10.5">5s &#8594; 133 ms remember() &#8226; 54 new tests pass</text>
+
+  <!-- Card 06 -->
+  <line x1="1025" y1="288" x2="1025" y2="352" stroke="#34d399" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="1025" cy="288" r="7.5" fill="#34d399" stroke="#050814" stroke-width="2.5"/>
+  <rect x="796" y="352" width="332" height="124" rx="11" fill="#0b1324" stroke="#34d399" stroke-width="1.5"/>
+  <text x="812" y="374" fill="#34d399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">06 &#8226; 14/14 LIVE K8S STUDIOS</text>
+  <text x="812" y="396" fill="#f8fafc" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700">Real Cluster State, Zero Mocks</text>
+  <text x="812" y="417" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">Hubble, SLO, Mesh, DR, Postmortem, KEDA, Wasm</text>
+  <text x="812" y="435" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">Cluster down &#8594; 503; unmeasurable &#8594; null</text>
+  <text x="812" y="459" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10.5">+11,385/-1,081 (2 merged, 6 in open PR)</text>
+
+  <!-- Bottom Footer Strip -->
+  <text x="34" y="528" fill="#64748b" font-family="ui-monospace, monospace" font-size="11">CORE INVARIANT: RESPECT THE HARDWARE ROOFLINE &#8226; CLOSE EVERY FD &amp; SOCKET &#8226; VERIFY RUNTIME BEHAVIOR &#8226; NEVER FABRICATE LIVE TELEMETRY</text>
+</svg>

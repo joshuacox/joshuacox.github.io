@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" role="img" aria-label="Systems and Security Seams Closed across Kernel kexec_file_load, Web Streams, Lockout Arithmetic, Local Agent Tracing, Security Defaults, and Live Kubernetes Studios">
+  <defs>
+    <linearGradient id="bgSeams" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arrMix" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="540" rx="16" fill="url(#bgSeams)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="38" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">CLOSING KERNEL, STREAM, MEMORY &amp; CLUSTER TRUTH SEAMS</text>
+  <text x="32" y="60" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">Four subtle low-level bugs resolved alongside five high-leverage security &amp; observability reality checks</text>
+
+  <!-- LEFT PANEL: FOUR LOW-LEVEL TRAPS -->
+  <rect x="28" y="80" width="528" height="432" rx="12" fill="#0b1222" stroke="#334155" stroke-width="1.5"/>
+  <text x="46" y="106" fill="#a78bfa" font-family="ui-monospace, monospace" font-size="12" font-weight="700">FOUR LOW-LEVEL TRAPS CAUGHT IN PRODUCTION CODE</text>
+
+  <!-- Card 1: kexec_file_load -->
+  <rect x="46" y="120" width="492" height="86" rx="8" fill="#131026" stroke="#a78bfa" stroke-width="1.2"/>
+  <text x="60" y="140" fill="#ddd6fe" font-family="ui-monospace, monospace" font-size="11" font-weight="700">1. kexec_file_load(2) ETXTBSY + mipsle ENOSYS</text>
+  <text x="60" y="160" fill="#fda4af" font-family="ui-sans-serif, sans-serif" font-size="11">Bug: Passing writable temp fd triggers kernel deny_write_access (-ETXTBSY)</text>
+  <text x="60" y="178" fill="#a7f3d0" font-family="ui-sans-serif, sans-serif" font-size="11">Fix: Close temp fd + reopen O_RDONLY; !amd64 &amp;&amp; !arm64 returns syscall.ENOSYS</text>
+  <text x="60" y="196" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Also blocks cmdline lockdown=none/integrity &amp; lsm= without lockdown</text>
+
+  <!-- Card 2: ReadableStream -->
+  <rect x="46" y="216" width="492" height="86" rx="8" fill="#081b28" stroke="#22d3ee" stroke-width="1.2"/>
+  <text x="60" y="236" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11" font-weight="700">2. ReadableStream Cancel / Abort Race (SSRF Client)</text>
+  <text x="60" y="256" fill="#fda4af" font-family="ui-sans-serif, sans-serif" font-size="11">Bug: Concurrent cancel() + Node 'data'/'end' events throw &amp; leak abort listeners</text>
+  <text x="60" y="274" fill="#a7f3d0" font-family="ui-sans-serif, sans-serif" font-size="11">Fix: Shared streamClosed latch + idempotent safeClose() / safeError() cleanup</text>
+  <text x="60" y="292" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">pull() checks !streamClosed; cancel() unhooks listener &amp; destroys nodeRes</text>
+
+  <!-- Card 3: Signed int64 Lockout Shift Overflow -->
+  <rect x="46" y="312" width="492" height="86" rx="8" fill="#1e1318" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="60" y="332" fill="#fda4af" font-family="ui-monospace, monospace" font-size="11" font-weight="700">3. Signed int64 Shift-Overflow in Lockout Backoff</text>
+  <text x="60" y="352" fill="#fda4af" font-family="ui-sans-serif, sans-serif" font-size="11">Bug: base &lt;&lt; uint(extra) overflows signed time.Duration negative on floods</text>
+  <text x="60" y="370" fill="#a7f3d0" font-family="ui-sans-serif, sans-serif" font-size="11">Fix: Bounded doubling loop short-circuits cleanly at consoleLockoutMax</text>
+  <text x="60" y="388" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Paired with UEFI RAID secondary ESP cloning &amp; pre-wipe umount/swapoff</text>
+
+  <!-- Card 4: Hidden 5s Tracing Stall -->
+  <rect x="46" y="408" width="492" height="86" rx="8" fill="#1b160a" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="60" y="428" fill="#fde68a" font-family="ui-monospace, monospace" font-size="11" font-weight="700">4. Hidden 5s Tracing Stall in Local Agent Memory</text>
+  <text x="60" y="448" fill="#fda4af" font-family="ui-sans-serif, sans-serif" font-size="11">Bug: Telemetry off != tracing off; Flow kickoff stalls ~5 s per remember()</text>
+  <text x="60" y="466" fill="#a7f3d0" font-family="ui-sans-serif, sans-serif" font-size="11">Fix: CREWAI_TRACING_ENABLED=0 (5s &#8594; 133 ms) + ContextVar FTS + naive UTC</text>
+  <text x="60" y="484" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Explicit KeywordEmbedder avoids OpenAI default; empty delete() fails closed</text>
+
+  <!-- RIGHT PANEL: KILLING SYNTHETIC LIES -->
+  <rect x="576" y="80" width="556" height="432" rx="12" fill="#0b1222" stroke="#334155" stroke-width="1.5"/>
+  <text x="594" y="106" fill="#34d399" font-family="ui-monospace, monospace" font-size="12" font-weight="700">BANNING SYNTHETIC LIES: SECURITY &amp; K8S TRUTH</text>
+
+  <!-- Column headers -->
+  <text x="600" y="128" fill="#fb7185" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">BEFORE (SILENT LIE / HANG)</text>
+  <text x="868" y="128" fill="#34d399" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">AFTER (FAIL-CLOSED / REAL STATE)</text>
+
+  <!-- Row 1 -->
+  <rect x="594" y="138" width="242" height="62" rx="7" fill="#1f0d14" stroke="#9f1239" stroke-width="1"/>
+  <text x="606" y="157" fill="#fecdd3" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">Published Helm Defaults</text>
+  <text x="606" y="174" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="10.5">Hardcoded passwords in chart values</text>
+  <text x="606" y="190" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10">plus CLI --set args exposed in ps</text>
+  <line x1="838" y1="169" x2="862" y2="169" stroke="#34d399" stroke-width="2" marker-end="url(#arrMix)"/>
+  <rect x="866" y="138" width="248" height="62" rx="7" fill="#06281e" stroke="#34d399" stroke-width="1"/>
+  <text x="878" y="157" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">Helm required + Ephemeral -f</text>
+  <text x="878" y="174" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="10.5">24-byte 0600 secrets generated once</text>
+  <text x="878" y="190" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10">Passed via mkdtemp -f; rm in finally</text>
+
+  <!-- Row 2 -->
+  <rect x="594" y="210" width="242" height="62" rx="7" fill="#1f0d14" stroke="#9f1239" stroke-width="1"/>
+  <text x="606" y="229" fill="#fecdd3" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">Hardcoded SOAR ACTIVE</text>
+  <text x="606" y="246" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="10.5">Reported CONTAINED / BLOCKED</text>
+  <text x="606" y="262" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10">and 32 MCP tools lacked gates</text>
+  <line x1="838" y1="241" x2="862" y2="241" stroke="#34d399" stroke-width="2" marker-end="url(#arrMix)"/>
+  <rect x="866" y="210" width="248" height="62" rx="7" fill="#06281e" stroke="#34d399" stroke-width="1"/>
+  <text x="878" y="229" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">STAGED &#8594; Real appliedToCluster</text>
+  <text x="878" y="246" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="10.5">ACTIVE only after kubectl apply</text>
+  <text x="878" y="262" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10">32 destructive MCP confirm gates</text>
+
+  <!-- Row 3 -->
+  <rect x="594" y="282" width="242" height="62" rx="7" fill="#1f0d14" stroke="#9f1239" stroke-width="1"/>
+  <text x="606" y="301" fill="#fecdd3" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">Synthetic Cluster &amp; CIS Lies</text>
+  <text x="606" y="318" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="10.5">Silent fallback to default context,</text>
+  <text x="606" y="334" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10">fake ready &amp; baseline 38/4/2 CIS</text>
+  <line x1="838" y1="313" x2="862" y2="313" stroke="#34d399" stroke-width="2" marker-end="url(#arrMix)"/>
+  <rect x="866" y="282" width="248" height="62" rx="7" fill="#06281e" stroke="#34d399" stroke-width="1"/>
+  <text x="878" y="301" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">not_ready, Loud Throw &amp; UNKNOWN</text>
+  <text x="878" y="318" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="10.5">Missing context throws; failed pods</text>
+  <text x="878" y="334" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10">return overallScore: null (UNKNOWN)</text>
+
+  <!-- Row 4 -->
+  <rect x="594" y="354" width="242" height="62" rx="7" fill="#1f0d14" stroke="#9f1239" stroke-width="1"/>
+  <text x="606" y="373" fill="#fecdd3" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">Hung Honeynet server.close()</text>
+  <text x="606" y="390" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="10.5">Silent SSH/Redis/HTTP sockets</text>
+  <text x="606" y="406" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10">wedged teardown indefinitely</text>
+  <line x1="838" y1="385" x2="862" y2="385" stroke="#34d399" stroke-width="2" marker-end="url(#arrMix)"/>
+  <rect x="866" y="354" width="248" height="62" rx="7" fill="#06281e" stroke="#34d399" stroke-width="1"/>
+  <text x="878" y="373" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">Socket Set + 5s Force Timer</text>
+  <text x="878" y="390" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="10.5">closeAllConnections() + destroy()</text>
+  <text x="878" y="406" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10">resolves cleanly under silent peers</text>
+
+  <!-- Row 5 -->
+  <rect x="594" y="426" width="242" height="68" rx="7" fill="#1f0d14" stroke="#9f1239" stroke-width="1"/>
+  <text x="606" y="445" fill="#fecdd3" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">Mock Studios &amp; Dead Grafana</text>
+  <text x="606" y="462" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="10.5">Seeded studio metrics, duplicate Prom,</text>
+  <text x="606" y="478" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10">mis-indented PVC &amp; missing tracing</text>
+  <line x1="838" y1="460" x2="862" y2="460" stroke="#34d399" stroke-width="2" marker-end="url(#arrMix)"/>
+  <rect x="866" y="426" width="248" height="68" rx="7" fill="#06281e" stroke="#34d399" stroke-width="1"/>
+  <text x="878" y="445" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">14/14 Live Studios + Sloth/Tempo</text>
+  <text x="878" y="462" fill="#e2e8f0" font-family="ui-sans-serif, sans-serif" font-size="10.5">Hubble/Velero/KEDA/ArgoCD real data,</text>
+  <text x="878" y="478" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10">503 on outage, null when unobservable</text>
+</svg>
