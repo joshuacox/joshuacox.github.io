@@ -1,6 +1,6 @@
 ---
 title: "Zero-Server Signed APT, AF_PACKET DHCPv4, Failover Self-Blackhole Guards, 46 Adapter Seams, and Post-Resize Magenta Despill"
-published: false
+published: true
 layout: post
 disqus: yes
 fbcomments: no
@@ -153,6 +153,7 @@ While hardening the adapter downstream, **11 pull requests** landed upstream in 
 | **Quotas, Pagination & Docs Honesty** | `#18110`, `#15671`, `#15669`, `#16533`, `#15936` | Match hyphenated `5-hour` provider quota wording in `claude-local`; parse retry timestamps from `codex-local` usage limits; honor `offset` when listing company heartbeat runs; warn in the CLI when `run list` hits the server page cap; document the enforced `1800s` `timeoutSec` default. |
 
 Meanwhile, two sibling ecosystem milestones clicked into place:
+- **`DeployCoop/vigilant-octo-waffle` (PR #161 merged, `+1,704 / -33` across 17 files, merge `6eba5d0`):** The Sloth-SLOs-as-code + Grafana Tempo PR that yesterday's post covered as open is now on main with CI all green — four PrometheusServiceLevel CRs (five SLOs, 30-day windows), a live Prometheus API client feeding real burn rates into the SLO studio, and Tempo 3.2.1 wired to the OpenTelemetry collector with a Grafana datasource.
 - **`DeployCoop/vigilant-octo-waffle` (PR #162 merged, `+8,774 / -827`):** Landed the final six Kubernetes operator studios (**Mesh, DR, Postmortem, KEDA, Wasm, and Rewind**) wired to real cluster CRDs, x509 certificates, Velero backups, and ArgoCD history—completing live telemetry parity across the control plane.
 - **`CrewsAIdarr/CrewsAIdarr` (PR #9 opened, `+316 / -1`):** Followed up Phase 2's local-first SQLite FTS memory bridge with Phase 3 documentation, configuration schemas, and operator runbooks for the **Eluvix MCP consumer**.
 
