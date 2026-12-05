@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="Dual-panel engineering diagram comparing six bare-metal edge failover traps on the left with 46 Paperclip adapter security seams and 11 upstream runtime fixes on the right">
+  <defs>
+    <linearGradient id="bgSeam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0b1326"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="560" rx="16" fill="url(#bgSeam)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="38" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18.5" font-weight="700">BARE-METAL FAILOVER TRAPS &amp; SANDBOXED AGENT SEAMS</text>
+  <text x="32" y="60" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">Closing silent packet/VRRP/timer bugs in Linux edge routing alongside 46 adapter audit findings and 11 runtime fixes</text>
+
+  <!-- LEFT PANEL: 6 Edge Traps -->
+  <g transform="translate(28, 78)">
+    <rect width="542" height="456" rx="12" fill="#080f20" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">6 LINUX EDGE &amp; FAILOVER TRAPS CLOSED</text>
+
+    <!-- 1 -->
+    <rect x="16" y="44" width="510" height="60" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="65" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">1. AF_PACKET DHCPv4 + SO_RCVTIMEO {0,0} Infinite Block</text>
+    <text x="28" y="88" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Breaks out when rem &lt; 1&#181;s instead of passing {0,0}; pure-Go IP/UDP checksums.</text>
+
+    <!-- 2 -->
+    <rect x="16" y="112" width="510" height="60" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="133" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">2. RFC 2131 T1/T2 Lease Loop + Staggered GARP</text>
+    <text x="28" y="156" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Background unicast renewal at T1 (LeaseTime/2) + staggered +0s/+3s/+8s GARP.</text>
+
+    <!-- 3 -->
+    <rect x="16" y="180" width="510" height="60" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="201" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">3. VRRP Self-Blackhole Guard + netns Confirm Gate</text>
+    <text x="28" y="224" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Auto-emits edge health checks, flushes ARP, and gates Confirm on netns probes.</text>
+
+    <!-- 4 -->
+    <rect x="16" y="248" width="510" height="60" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="269" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">4. Rosenpass Empty-Peers PostUp Lockout Bomb</text>
+    <text x="28" y="292" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Removed empty-peers random PSK fallback; scopes PostUp strictly to enabled peers.</text>
+
+    <!-- 5 -->
+    <rect x="16" y="316" width="510" height="60" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="337" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">5. nftables ft_fastpath Virtual Interface Scoping</text>
+    <text x="28" y="360" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Excludes br-/vmbr/vxlan/cni/tap/veth/wg/tailscale; pins edge to {wanDev, lanDev}.</text>
+
+    <!-- 6 -->
+    <rect x="16" y="384" width="510" height="60" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="405" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">6. Unconfigured UPS Guard, ESP Slots &amp; mTLS Heal</text>
+    <text x="28" y="428" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Skips nut services when MODE=none; adds A/B EFI slots &amp; DIAGNOSE/REPAIR_EDGE.</text>
+  </g>
+
+  <!-- RIGHT PANEL: 46 Audit Seams + 11 Upstream PRs -->
+  <g transform="translate(590, 78)">
+    <rect width="542" height="456" rx="12" fill="#080f20" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">46 ADAPTER SEAMS + 11 UPSTREAM RUNTIME PRS</text>
+
+    <!-- Security Seams -->
+    <rect x="16" y="44" width="510" height="68" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="65" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">H3 / H4 / L8: Strict Loopback Boundary (No .local)</text>
+    <text x="28" y="86" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Only 127.0.0.1, localhost, and ::1 pass for Eluvix, Paperclip API, and runtimeMcp.url;</text>
+    <text x="28" y="102" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">dropped mDNS .local hostnames so bearer JWTs and API keys never leak across LAN.</text>
+
+    <rect x="16" y="120" width="510" height="68" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="141" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">H5: Process Spawn Hardening &amp; Workspace Confinement</text>
+    <text x="28" y="162" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Strips PATH, LD_PRELOAD, LD_LIBRARY_PATH, NODE_OPTIONS, DYLD_*, OPENCODE_*;</text>
+    <text x="28" y="178" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">enforces opencode binary allowlist and confines cwd under workspace root.</text>
+
+    <rect x="16" y="196" width="510" height="68" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="217" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">M4&#8211;M6 &amp; L7/L10: Tenant Checks, Redaction &amp; Secret Caps</text>
+    <text x="28" y="238" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Verifies recommended agentIds belong to the company; redacts HMAC + tool-call logs;</text>
+    <text x="28" y="254" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">caps file: secrets to 4096 B regular files in allowlisted dirs; clamps plugin inputs.</text>
+
+    <!-- 11 Upstream PRs -->
+    <rect x="16" y="276" width="510" height="168" rx="10" fill="#17122b" stroke="#fbbf24" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="28" y="299" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">11 MERGED PRS IN paperclipai/paperclip</text>
+    <text x="28" y="322" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; Cancel safety: don't restart cancelled Cursor runs (#22506); stamp attribution (#15922)</text>
+    <text x="28" y="344" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; Plumbing: per-key override env merge (#22595); grant scope (#18116); socket err (#22501)</text>
+    <text x="28" y="366" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; Quotas &amp; recovery: 5-hour hyphen regex (#18110); Codex retry (#15671); cap fix (#15923)</text>
+    <text x="28" y="388" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; Pagination &amp; docs: run offset (#15669); page-cap warn (#16533); timeoutSec docs (#15936)</text>
+    <text x="28" y="420" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Plus: vigilant-octo-waffle PR #162 (+8,774/-827) &amp; CrewsAIdarr PR #9</text>
+  </g>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 500" width="1160" height="500" role="img" aria-label="Dual-panel technical diagram showing the Zero-Server Signed APT Repository split plane on the left and four Firstboot and Packaging race fixes for v0.16.8 and v0.16.9 on the right">
+  <defs>
+    <linearGradient id="bgApt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0b1326"/>
+    </linearGradient>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="500" rx="16" fill="url(#bgApt)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="38" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18.5" font-weight="700">ZERO-SERVER SIGNED APT SPLIT PLANE &amp; FIRSTBOOT RACE FIXES</text>
+  <text x="32" y="60" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">Cryptographic package distribution under 200 KiB on GitHub Pages + deterministic boot ordering in v0.16.8&#8211;v0.16.9</text>
+
+  <!-- LEFT PANEL: Zero-Server Signed APT -->
+  <g transform="translate(28, 78)">
+    <rect width="540" height="398" rx="12" fill="#080f20" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">1. ZERO-SERVER SIGNED APT (apt.axonwall.com)</text>
+
+    <!-- Box A: GitHub Releases -->
+    <rect x="20" y="48" width="225" height="90" rx="10" fill="#0f172a" stroke="#22d3ee" stroke-width="1.3"/>
+    <text x="34" y="70" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">GitHub Releases (Payload)</text>
+    <text x="34" y="90" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; .deb packages (4 editions)</text>
+    <text x="34" y="108" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; .deb.sha256 + .sha256.sig</text>
+    <text x="34" y="126" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; Bundled archive keyring</text>
+
+    <!-- Box B: CI Verifier -->
+    <rect x="295" y="48" width="225" height="90" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.3"/>
+    <text x="309" y="70" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">CI Indexer (build-apt-repo)</text>
+    <text x="309" y="90" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; Verifies release-signing.pub</text>
+    <text x="309" y="108" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; Top 5 stable + rolling-latest</text>
+    <text x="309" y="126" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; GPG-signs InRelease + Packages</text>
+
+    <!-- Arrow A -> B -->
+    <line x1="245" y1="93" x2="291" y2="93" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+    <!-- Box C: GitHub Pages Metadata -->
+    <rect x="295" y="170" width="225" height="92" rx="10" fill="#064e3b" fill-opacity="0.45" stroke="#34d399" stroke-width="1.3"/>
+    <text x="309" y="192" fill="#a7f3d0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">GitHub Pages (&lt;200 KiB)</text>
+    <text x="309" y="212" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; dists/trixie, stable, rolling</text>
+    <text x="309" y="230" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; axonwall-archive-keyring.gpg</text>
+    <text x="309" y="248" fill="#6ee7b7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; Zero .deb binaries hosted here</text>
+
+    <!-- Arrow B -> C -->
+    <line x1="407" y1="138" x2="407" y2="166" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+    <!-- Box D: Cloudflare Redirect Rule -->
+    <rect x="20" y="170" width="225" height="92" rx="10" fill="#451a03" fill-opacity="0.45" stroke="#fbbf24" stroke-width="1.3"/>
+    <text x="34" y="192" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">Cloudflare Edge Proxy</text>
+    <text x="34" y="212" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; Serves /dists/* from Pages</text>
+    <text x="34" y="230" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">302 /pool/*/* &#8594; GH Release</text>
+    <text x="34" y="248" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; apt follows HTTPS 302 natively</text>
+
+    <!-- Arrow C -> D (metadata fetch) & D -> A (redirect) -->
+    <line x1="295" y1="216" x2="249" y2="216" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrowCyan)"/>
+    <line x1="132" y1="170" x2="132" y2="142" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowAmber)"/>
+
+    <!-- Box E: Debian/Ubuntu Client Verification -->
+    <rect x="20" y="294" width="500" height="86" rx="10" fill="#0f172a" stroke="#60a5fa" stroke-width="1.3"/>
+    <text x="34" y="317" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">Debian 13 / Ubuntu 24.04 Client (apt update &amp;&amp; apt install)</text>
+    <text x="34" y="339" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">1. Verifies GPG InRelease against /usr/share/keyrings/axonwall-archive-keyring.gpg</text>
+    <text x="34" y="359" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">2. Follows 302 to GitHub CDN &amp; verifies SHA-256 before invoking dpkg</text>
+  </g>
+
+  <!-- RIGHT PANEL: Firstboot & Packaging Fixes -->
+  <g transform="translate(592, 78)">
+    <rect width="540" height="398" rx="12" fill="#080f20" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">2. FIRSTBOOT &amp; PACKAGING RACES SQUASHED (v0.16.8&#8211;0.16.9)</text>
+
+    <!-- Fix 1 -->
+    <rect x="20" y="48" width="500" height="74" rx="9" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+    <rect x="32" y="60" width="106" height="20" rx="5" fill="#083344"/>
+    <text x="85" y="74" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle">SSHD RACE</text>
+    <text x="148" y="74" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Drop-in 10-axonwall-hostkeys.conf</text>
+    <text x="32" y="102" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">ExecStartPre=ssh-keygen -A guarantees host keys exist before sshd starts.</text>
+
+    <!-- Fix 2 -->
+    <rect x="20" y="134" width="500" height="74" rx="9" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+    <rect x="32" y="146" width="106" height="20" rx="5" fill="#2e1065"/>
+    <text x="85" y="160" fill="#ddd6fe" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle">PROTOJSON</text>
+    <text x="148" y="160" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">req.Reset() + camelCase /v1/apply Fallback</text>
+    <text x="32" y="188" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Clears partial protojson fields on fallback to encoding/json; keeps fileMode &amp; IDs.</text>
+
+    <!-- Fix 3 -->
+    <rect x="20" y="220" width="500" height="74" rx="9" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+    <rect x="32" y="232" width="106" height="20" rx="5" fill="#064e3b"/>
+    <text x="85" y="246" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle">BOOT ENABLE</text>
+    <text x="148" y="246" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">agent.token 0640 &amp; DHCP/DNS Boot Units</text>
+    <text x="32" y="274" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Enables kea-dhcp4-server &amp; unbound across reboots; fixes token perms check.</text>
+
+    <!-- Fix 4 -->
+    <rect x="20" y="306" width="500" height="74" rx="9" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+    <rect x="32" y="318" width="106" height="20" rx="5" fill="#451a03"/>
+    <text x="85" y="332" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle">DEBIAN 13</text>
+    <text x="148" y="332" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Trixie crowdsec-firewall-bouncer Alignment</text>
+    <text x="32" y="360" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Aligned plugin package manifest to Debian 13 upstream package naming.</text>
+  </g>
+</svg>
