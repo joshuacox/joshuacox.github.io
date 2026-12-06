@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="Dual-panel engineering diagram comparing six Linux kernel and daemon collisions resolved on the left with honest Kubernetes operator plumbing and RFC 4890 IPv6 XDP invariants on the right">
+  <defs>
+    <linearGradient id="bgLx" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0b1326"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="560" rx="16" fill="url(#bgLx)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="38" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18.5" font-weight="700">LINUX KERNEL COLLISIONS, HONEST K8S PLUMBING &amp; IPv6 XDP</text>
+  <text x="32" y="60" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">Closing six bare-metal OS/LSM traps alongside verified Kubernetes CRDs/BSLs and RFC 4890 edge invariants</text>
+
+  <!-- LEFT PANEL: 6 Linux Edge & Kernel Collisions -->
+  <g transform="translate(28, 78)">
+    <rect width="542" height="456" rx="12" fill="#080f20" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">6 LINUX KERNEL &amp; DAEMON COLLISIONS FIXED (v0.17.0&#8211;v0.17.2)</text>
+
+    <!-- 1 -->
+    <rect x="16" y="44" width="510" height="60" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="65" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">1. lxc-net 0.0.0.0:67 Clash &amp; Kea Wildcard Watcher Illusion</text>
+    <text x="28" y="88" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Optional LXC plugin serves 10.0.3.0/24 via Kea; requires slices.Contains(ifaces, "*").</text>
+
+    <!-- 2 -->
+    <rect x="16" y="112" width="510" height="60" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="133" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">2. BPF-LSM Blocking K3s runc &amp; Missing LimitMEMLOCK</text>
+    <text x="28" y="156" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Dynamic k3s/data/*/bin/runc discovery + live map refresh + LimitMEMLOCK=infinity.</text>
+
+    <!-- 3 -->
+    <rect x="16" y="180" width="510" height="60" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="201" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">3. Debian 13 SSSD Exit Status 17 (Socket Responder Clash)</text>
+    <text x="28" y="224" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Disables &amp; resets sssd-*.socket before restarting sssd when sssd.conf lists services.</text>
+
+    <!-- 4 -->
+    <rect x="16" y="248" width="510" height="60" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="269" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">4. 0-Byte Unbound root.key &amp; Btrfs @var_lib_rancher Split</text>
+    <text x="28" y="292" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Heals truncated trust anchors from seed; isolates container layers from Snapper @.</text>
+
+    <!-- 5 -->
+    <rect x="16" y="316" width="510" height="60" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="337" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">5. UpdateUser Pre-Existing System Group Rejection</text>
+    <text x="28" y="360" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Preserves allowedExisting groups during edits while blocking new privilege escalation.</text>
+
+    <!-- 6 -->
+    <rect x="16" y="384" width="510" height="60" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="405" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">6. Audit Close-Out PR #258 (58/66 Issues Closed)</text>
+    <text x="28" y="428" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Fail-closed audit logs, mTLS+token /metrics, 2-call cap &amp; DNS-pinned telemetry.</text>
+  </g>
+
+  <!-- RIGHT PANEL: Honest K8s Plumbing & IPv6 XDP -->
+  <g transform="translate(590, 78)">
+    <rect width="542" height="456" rx="12" fill="#080f20" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">HONEST K8S PLUMBING (PR #163) &amp; IPv6 XDP</text>
+
+    <!-- Top Box: Honest K8s Plumbing -->
+    <rect x="16" y="44" width="510" height="202" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-opacity="0.4"/>
+    <text x="28" y="67" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">4 PLATFORM FOLLOW-UPS (6 HELM RENDERS + 1,170 TESTS)</text>
+
+    <text x="28" y="92" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; KEDA 2.21.1: 6 CRDs live under templates/crds/ so ArgoCD syncs without skipCrds.</text>
+    <text x="28" y="116" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; Velero MinIO BSL: Pre-created velero-backups bucket; EnableCSI kept false</text>
+    <text x="40" y="133" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">because hostpath + OpenEBS snapshots are disabled (no fake CSI claims).</text>
+    <text x="28" y="157" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; Prometheus 10d &#8594; 30d: Feeds Sloth 30d burn windows (notes 3&#215; TSDB use on 50Gi PVC).</text>
+    <text x="28" y="181" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; Spin 0.6.1 + runtime-class-manager: wasmtime-spin-v2 + localhost:5001 fix;</text>
+    <text x="40" y="198" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">deliberately skips conflicting spin RuntimeClass and refuses fake demo images.</text>
+    <text x="28" y="228" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">+ axonwall/docs PR #1: @next/mdx static export with canonical URL hygiene</text>
+
+    <!-- Bottom Box: IPv6 Edge & XDP -->
+    <rect x="16" y="258" width="510" height="184" rx="10" fill="#170c1c" stroke="#fb7185" stroke-opacity="0.55"/>
+    <text x="28" y="281" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">RFC 4890 IPv6 &amp; XDP BOUNDED PARSING INVARIANTS</text>
+
+    <text x="28" y="306" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; Split ICMPv6 hop limits: NDP (133&#8211;136) = hoplimit 255 vs MLD (130&#8211;132,143) = 1.</text>
+    <text x="28" y="330" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; Permit PMTUD errors (1, 2, 3, 4) BEFORE ct state invalid drop (protect tunnels).</text>
+    <text x="28" y="354" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; Block fe80::/10 in chain forward ONLY; prerouting drops kill RAs &amp; DHCPv6-PD.</text>
+    <text x="28" y="378" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; IPPROTO_AH (51) header stride is (hdrlen+2)*4, NOT (hdrlen+1)*8 like std exthdrs.</text>
+    <text x="28" y="402" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; Sysctl trap: enabling net.ipv6.conf.&lt;wan&gt;.forwarding=1 requires accept_ra=2.</text>
+    <text x="28" y="428" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">XDP unrolled parser drops RH0, dup Hop-by-Hop &amp; atomic fragments at RX ring</text>
+  </g>
+</svg>

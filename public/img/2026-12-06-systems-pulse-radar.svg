@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="24-Hour Systems Engineering Pulse for Dec 5 to Dec 6, 2026 covering Grace Hopper GH200 64 KiB pages and FP8 checks, Eluvix 46 audit seams plus 9 router upgrades, six Linux edge kernel and daemon collisions, honest Kubernetes platform plumbing, and RFC 4890 IPv6 XDP invariants">
+  <defs>
+    <linearGradient id="bg06" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#070d1b"/>
+    </linearGradient>
+    <linearGradient id="spine06" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="25%" stop-color="#a78bfa"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="75%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <filter id="glow06" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1160" height="560" rx="16" fill="url(#bg06)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Subtle background horizontal grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.38">
+    <line x1="28" y1="88" x2="1132" y2="88"/>
+    <line x1="28" y1="304" x2="1132" y2="304"/>
+    <line x1="28" y1="524" x2="1132" y2="524"/>
+  </g>
+
+  <!-- Title Header -->
+  <text x="32" y="38" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700">24-HOUR SYSTEMS ENGINEERING PULSE</text>
+  <text x="32" y="62" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Dec 5 &#8594; Dec 6, 2026  &#8226;  5 Tracks &#8226; GH200 64K &amp; GUP Pins, 46 Audit Seams + 9 Upgrades, Kernel Collisions, Honest K8s &amp; IPv6 XDP</text>
+
+  <!-- Top KPI Pills -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">
+    <rect x="646" y="18" width="118" height="28" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="705" y="36" fill="#a7f3d0" text-anchor="middle">64 KiB ARM64</text>
+
+    <rect x="772" y="18" width="126" height="28" rx="7" fill="#083344" stroke="#22d3ee" stroke-width="1.2"/>
+    <text x="835" y="36" fill="#a5f3fc" text-anchor="middle">2,996 tok/s FP8</text>
+
+    <rect x="906" y="18" width="114" height="28" rx="7" fill="#2e1065" stroke="#a78bfa" stroke-width="1.2"/>
+    <text x="963" y="36" fill="#ddd6fe" text-anchor="middle">46+58 AUDITS</text>
+
+    <rect x="1028" y="18" width="104" height="28" rx="7" fill="#451a03" stroke="#fbbf24" stroke-width="1.2"/>
+    <text x="1080" y="36" fill="#fde68a" text-anchor="middle">6 KERNEL FIXES</text>
+  </g>
+
+  <!-- Gradient spine -->
+  <rect x="32" y="78" width="1096" height="4" rx="2" fill="url(#spine06)" filter="url(#glow06)"/>
+
+  <!-- ROW 1: 3 Cards (356px wide, 14px gap) -->
+  <!-- Card 1: Grace Hopper GH200 Empirical Audit -->
+  <g transform="translate(32, 102)">
+    <rect width="356" height="190" rx="12" fill="#0b1326" stroke="#22d3ee" stroke-width="1.4"/>
+    <rect x="14" y="14" width="114" height="22" rx="6" fill="#083344"/>
+    <text x="71" y="29" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" text-anchor="middle">TRACK 01 &#8226; GH200</text>
+    <text x="342" y="29" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="end">5 ERRATA CAUGHT</text>
+
+    <text x="14" y="58" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15.5" font-weight="700">Grace Hopper 64K &amp; FP8 Audit</text>
+    <text x="14" y="80" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; GUP pins bypass Unevictable (Shmem +580 MiB)</text>
+    <text x="14" y="100" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; ARM64 64 KiB pages: block_size 16 &#8594; 64 (100%)</text>
+    <text x="14" y="120" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; overlayfs 1,422 vs XFS 2,707 MiB/s O_DIRECT</text>
+    <text x="14" y="140" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; 88K prefix TTFT: 1,941 ms &#8594; 113.5 ms (17.1&#215;)</text>
+    <text x="14" y="160" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; FP8 2,996 tok/s vs NVFP4+C2C 17.2 GiB HBM</text>
+    <text x="14" y="179" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Tekromancy/blog (636-line live silicon draft)</text>
+  </g>
+
+  <!-- Card 2: Eluvix Audit Merge & 9 Router Upgrades -->
+  <g transform="translate(402, 102)">
+    <rect width="356" height="190" rx="12" fill="#0b1326" stroke="#a78bfa" stroke-width="1.4"/>
+    <rect x="14" y="14" width="118" height="22" rx="6" fill="#2e1065"/>
+    <text x="73" y="29" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" text-anchor="middle">TRACK 02 &#8226; ELUVIX</text>
+    <text x="342" y="29" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="end">PR #59 + 9 UPGRADES</text>
+
+    <text x="14" y="58" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15.5" font-weight="700">46 Audit Seams &amp; Silicon Router</text>
+    <text x="14" y="80" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; PR #59 merged (+2,057/-373 across 86 files)</text>
+    <text x="14" y="100" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; ETTC latency + &lt;think&gt; toggle normalization</text>
+    <text x="14" y="120" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; llama.cpp /slots + block-radix prefix router</text>
+    <text x="14" y="140" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; Zero-VRAM .safetensors inspector + GDS spec</text>
+    <text x="14" y="160" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; Socket-pinned DNS fetch + MCP sampling</text>
+    <text x="14" y="179" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">688 router-core + 272 web tests green</text>
+  </g>
+
+  <!-- Card 3: Linux Edge Kernel & Daemon Collisions -->
+  <g transform="translate(772, 102)">
+    <rect width="356" height="190" rx="12" fill="#0b1326" stroke="#34d399" stroke-width="1.4"/>
+    <rect x="14" y="14" width="112" height="22" rx="6" fill="#064e3b"/>
+    <text x="70" y="29" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" text-anchor="middle">TRACK 03 &#8226; EDGE</text>
+    <text x="342" y="29" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="end">v0.17.0 &#8594; v0.17.2</text>
+
+    <text x="14" y="58" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15.5" font-weight="700">6 Linux Kernel &amp; Service Clashes</text>
+    <text x="14" y="80" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; lxc-net 0.0.0.0:67 Kea clash &#8594; LXC plugin</text>
+    <text x="14" y="100" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; BPF-LSM dynamic runc allowlist + MEMLOCK</text>
+    <text x="14" y="120" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; Debian 13 SSSD status 17 socket deactivation</text>
+    <text x="14" y="140" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; 0-byte root.key heal + Btrfs @var_lib_rancher</text>
+    <text x="14" y="160" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">&#8226; PR #258 closes remaining 8 audit items (58/66)</text>
+    <text x="14" y="179" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">699 TS + Go daemon/eBPF suites passing</text>
+  </g>
+
+  <!-- ROW 2: 2 Wide Cards (541px wide, 14px gap) -->
+  <!-- Card 4: Honest K8s Plumbing & MDX Docs -->
+  <g transform="translate(32, 314)">
+    <rect width="541" height="196" rx="12" fill="#0b1326" stroke="#fbbf24" stroke-width="1.4"/>
+    <rect x="16" y="14" width="138" height="22" rx="6" fill="#451a03"/>
+    <text x="85" y="29" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" text-anchor="middle">TRACK 04 &#8226; K8S OPS</text>
+    <text x="525" y="29" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="end">PR #163 + DOCS #1</text>
+
+    <text x="16" y="58" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">Honest Kubernetes Plumbing &amp; Static MDX Documentation</text>
+    <text x="16" y="82" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">&#8226; KEDA 2.21.1 catalog app: 6 CRDs under templates/crds/ sync natively in ArgoCD</text>
+    <text x="16" y="104" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">&#8226; Velero real MinIO BSL + pre-created bucket; EnableCSI kept false on hostpath</text>
+    <text x="16" y="126" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">&#8226; Prometheus 10d &#8594; 30d retention for Sloth (3&#215; TSDB disk inside fixed 50Gi PVC)</text>
+    <text x="16" y="148" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">&#8226; Spin 0.6.1 + runtime-class-manager wasmtime-spin-v2 + localhost:5001 fix</text>
+    <text x="16" y="178" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">vigilant-octo-waffle (780+390 tests) + axonwall/docs PR #1 (+2,690/-2)</text>
+  </g>
+
+  <!-- Card 5: IPv6 Edge Firewall & Bounded XDP Parsing -->
+  <g transform="translate(587, 314)">
+    <rect width="541" height="196" rx="12" fill="#0b1326" stroke="#fb7185" stroke-width="1.4"/>
+    <rect x="16" y="14" width="138" height="22" rx="6" fill="#4c0519"/>
+    <text x="85" y="29" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" text-anchor="middle">TRACK 05 &#8226; IPv6 XDP</text>
+    <text x="525" y="29" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="end">1,169-LINE DEEP DIVE</text>
+
+    <text x="16" y="58" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">RFC 4890 IPv6 Edge Firewall &amp; Verifier-Safe XDP Guard</text>
+    <text x="16" y="82" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">&#8226; Separate NDP (hoplimit 255) from MLD (hoplimit 1) to defeat off-link spoofing</text>
+    <text x="16" y="104" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">&#8226; Allow PMTUD ICMPv6 (1&#8211;4) BEFORE ct state invalid drop so tunnels never blackhole</text>
+    <text x="16" y="126" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">&#8226; Drop fe80::/10 in forward (never prerouting raw) + enforce accept_ra = 2</text>
+    <text x="16" y="148" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">&#8226; XDP unrolled exthdr loop drops RH0/atomic frags &amp; handles AH (hdrlen+2)*4 math</text>
+    <text x="16" y="178" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Tekromancy/blog: RFC 4890, NPTv6, DHCPv6-PD IA_PD &amp; XDP bounded parsing</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="32" y="544" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">WHEN THE KERNEL CALLS YOUR BLUFF: GUP ACCOUNTING &#8226; 64K ALIGNMENT &#8226; PINNED DNS &#8226; BPF-LSM ALLOWLISTS &#8226; RFC 4890 INVARIANTS</text>
+</svg>

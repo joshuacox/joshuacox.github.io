@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580" role="img" aria-label="Dual-panel empirical chart showing measured NVIDIA Grace Hopper GH200 vLLM V1 memory alignment, O_DIRECT storage throughput, prefix cache TTFT, and FP8 vs NVFP4 scaling on the left, alongside 56.03 GiB safetensors anatomy and 9 Eluvix router upgrades on the right">
+  <defs>
+    <linearGradient id="bgGh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0b1326"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="580" rx="16" fill="url(#bgGh)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="38" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18.5" font-weight="700">GRACE HOPPER GH200 REALITY CHECK &amp; 9 ROUTER UPGRADES</text>
+  <text x="32" y="60" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">Measured 64 KiB page efficiency, overlayfs vs. XFS O_DIRECT, FP8/NVFP4 crossover, safetensors anatomy &amp; router telemetry</text>
+
+  <!-- LEFT PANEL: Empirical Benchmarks -->
+  <g transform="translate(28, 78)">
+    <rect width="542" height="476" rx="12" fill="#080f20" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">MEASURED GH200 SILICON BENCHMARKS</text>
+
+    <!-- Block 1: ARM64 64 KiB Page Alignment -->
+    <rect x="16" y="42" width="510" height="96" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="62" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">1. ARM64 64 KiB /dev/shm Efficiency (TP=4, 3 KiB/tok NVFP4 KV)</text>
+
+    <text x="28" y="84" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">block_size=16 (49 KiB/64 KiB)</text>
+    <rect x="252" y="73" width="186" height="14" rx="3" fill="#1e293b"/>
+    <rect x="252" y="73" width="139.5" height="14" rx="3" fill="#fbbf24"/>
+    <rect x="391.5" y="73" width="46.5" height="14" rx="2" fill="#fb7185" opacity="0.55"/>
+    <text x="446" y="84" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">75.0%</text>
+
+    <text x="28" y="108" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">block_size=64 (192 KiB/192 KiB)</text>
+    <rect x="252" y="97" width="186" height="14" rx="3" fill="#1e293b"/>
+    <rect x="252" y="97" width="186" height="14" rx="3" fill="#34d399"/>
+    <text x="446" y="108" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">100.0%</text>
+    <text x="28" y="128" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">cudaHostRegister pins tmpfs via GUP pin_user_pages (&#916;Unevictable = 0 kB, &#916;Shmem = +580 MiB).</text>
+
+    <!-- Block 2: O_DIRECT XFS vs overlayfs -->
+    <rect x="16" y="148" width="510" height="104" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="168" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">2. vllm.fs_io_C O_DIRECT (16 Threads, 256 MiB KV Batch)</text>
+
+    <text x="28" y="190" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">overlayfs Write (flat 1&#8594;16t)</text>
+    <rect x="252" y="179" width="186" height="13" rx="3" fill="#1e293b"/>
+    <rect x="252" y="179" width="43" height="13" rx="3" fill="#fb7185"/>
+    <text x="446" y="190" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">1,422 MiB/s</text>
+
+    <text x="28" y="211" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Bind-Mount Host XFS Write</text>
+    <rect x="252" y="200" width="186" height="13" rx="3" fill="#1e293b"/>
+    <rect x="252" y="200" width="83" height="13" rx="3" fill="#22d3ee"/>
+    <text x="446" y="211" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">2,707 MiB/s</text>
+
+    <text x="28" y="232" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Bind-Mount Host XFS Read</text>
+    <rect x="252" y="221" width="186" height="13" rx="3" fill="#1e293b"/>
+    <rect x="252" y="221" width="186" height="13" rx="3" fill="#34d399"/>
+    <text x="446" y="232" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">6,099 MiB/s</text>
+    <text x="28" y="246" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">overlayfs passes probe_o_direct()==True silently yet loses 1.90&#215; write speed on upperdir.</text>
+
+    <!-- Block 3: 88K Prefix TTFT & Precision Crossover -->
+    <rect x="16" y="262" width="510" height="100" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="282" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">3. 88,380-Token Prefix Cache TTFT (Switchyard End-to-End)</text>
+
+    <text x="28" y="306" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Cold 88K Prefill (45.5K tok/s)</text>
+    <rect x="252" y="295" width="186" height="14" rx="3" fill="#1e293b"/>
+    <rect x="252" y="295" width="186" height="14" rx="3" fill="#fbbf24"/>
+    <text x="446" y="306" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">1,941.4 ms</text>
+
+    <text x="28" y="330" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Warm Prefix (kvPrefixAffinity)</text>
+    <rect x="252" y="319" width="186" height="14" rx="3" fill="#1e293b"/>
+    <rect x="252" y="319" width="11" height="14" rx="3" fill="#34d399"/>
+    <text x="446" y="330" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">113.5 ms</text>
+    <text x="28" y="352" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">17.1&#215; faster TTFT  &#8226;  520K tok/s NVMe KV restore (NVFP4 hybrid 12 KiB/tok)</text>
+
+    <!-- Block 4: SM90 FP8 vs NVFP4+C2C vs PCIe -->
+    <rect x="16" y="372" width="510" height="90" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="392" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">4. Decode &amp; HBM Residency Crossover (Co-Resident Engines)</text>
+    <text x="28" y="414" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">&#8226; SM90 128&#215;128 FP8 (C=16): 2,996.3 tok/s | 7.22 tok/J | 59.6 GiB HBM</text>
+    <text x="28" y="434" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">&#8226; NVFP4 + 900 GB/s C2C:   58.0&#8211;71.9 tok/s | 17.2 GiB HBM (3.46&#215; smaller)</text>
+    <text x="28" y="454" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">&#8226; Dense PCIe Gen5 UVA:    0.74&#8211;1.47 tok/s | 40&#8211;78&#215; slower than C2C MoE</text>
+  </g>
+
+  <!-- RIGHT PANEL: Safetensors Anatomy & 9 Eluvix Upgrades -->
+  <g transform="translate(590, 78)">
+    <rect width="542" height="476" rx="12" fill="#080f20" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">SAFETENSORS REALITY &amp; 9 ROUTER ENHANCEMENTS</text>
+
+    <!-- Safetensors Stacked Bar -->
+    <rect x="16" y="42" width="510" height="122" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="62" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">Why a "35B FP8" Checkpoint Takes 56.03 GiB (Not ~33 GiB)</text>
+
+    <!-- Stacked bar total width 486px -->
+    <!-- 30.00/56.03 = 53.5% -> 260px; 19.07/56.03 = 34.0% -> 165px; 6.19/56.03 = 11.0% -> 54px; 0.77 -> 7px -->
+    <rect x="28" y="74" width="260" height="24" rx="3" fill="#0891b2" stroke="#22d3ee" stroke-width="1"/>
+    <text x="158" y="90" fill="#ecfeff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" text-anchor="middle">30.0 GiB FP8 Experts</text>
+
+    <rect x="290" y="74" width="165" height="24" rx="2" fill="#6d28d9" stroke="#a78bfa" stroke-width="1"/>
+    <text x="372" y="90" fill="#f5f3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" text-anchor="middle">19.1 GiB ple_ngram</text>
+
+    <rect x="457" y="74" width="50" height="24" rx="2" fill="#b45309" stroke="#fbbf24" stroke-width="1"/>
+    <text x="482" y="90" fill="#fef3c7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" text-anchor="middle">6.2G</text>
+
+    <rect x="509" y="74" width="7" height="24" rx="1" fill="#475569"/>
+
+    <text x="28" y="118" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; 809 sensitive modules (attn, gate, embed, vision) stay full BF16 (6.19 GiB); +11.0 dB vs NVFP4</text>
+    <text x="28" y="136" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; 1&#215;128 group dynamic FP8 isolates 1,144&#215; BOS spikes (0.0% zero-flushed vs 6.6% per-tensor)</text>
+    <text x="28" y="154" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">&#8226; Larger hybrid FP8/MXFP8+FP4 checkpoints reach 305.8 GiB &amp; 475.3 GiB (22.0 GiB E8M0 scales)</text>
+
+    <!-- 3x3 Grid of 9 Eluvix Router Upgrades -->
+    <text x="18" y="186" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">9 SILICON-DRIVEN ROUTER UPGRADES SHIPPED (ELUVIX)</text>
+
+    <!-- Row 1 -->
+    <rect x="16" y="198" width="162" height="82" rx="7" fill="#0f172a" stroke="#334155"/>
+    <text x="25" y="218" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">1. ETTC &amp; &lt;think&gt;</text>
+    <text x="25" y="238" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">EWMA TTFT + reasoning</text>
+    <text x="25" y="254" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">amp; x-eluvix-ettc-ms;</text>
+    <text x="25" y="270" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">enable_thinking=false.</text>
+
+    <rect x="190" y="198" width="162" height="82" rx="7" fill="#0f172a" stroke="#334155"/>
+    <text x="199" y="218" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">2. llama.cpp Node</text>
+    <text x="199" y="238" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">First-class UI node, CLI</text>
+    <text x="199" y="254" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">compiler, /slots queue &amp;</text>
+    <text x="199" y="270" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">/props model discovery.</text>
+
+    <rect x="364" y="198" width="162" height="82" rx="7" fill="#0f172a" stroke="#334155"/>
+    <text x="373" y="218" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">3. Prefix Radix</text>
+    <text x="373" y="238" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">256-char (~64 tok) chunk</text>
+    <text x="373" y="254" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">radix tree promotes warm</text>
+    <text x="373" y="270" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">hits (hitRatio &#8805; 0.25).</text>
+
+    <!-- Row 2 -->
+    <rect x="16" y="290" width="162" height="82" rx="7" fill="#0f172a" stroke="#334155"/>
+    <text x="25" y="310" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">4. 0-VRAM Inspect</text>
+    <text x="25" y="330" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">Parses .safetensors</text>
+    <text x="25" y="346" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">headers via admin API;</text>
+    <text x="25" y="362" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">flags BF16/PLE bytes.</text>
+
+    <rect x="190" y="290" width="162" height="82" rx="7" fill="#0f172a" stroke="#334155"/>
+    <text x="199" y="310" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">5. 64K &amp; Shmem</text>
+    <text x="199" y="330" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">block_size:64, GDS spec,</text>
+    <text x="199" y="346" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">overlayfs lint &amp; Shmem</text>
+    <text x="199" y="362" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">/ GPU Watts gauges.</text>
+
+    <rect x="364" y="290" width="162" height="82" rx="7" fill="#0f172a" stroke="#334155"/>
+    <text x="373" y="310" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">6. Neural Guard</text>
+    <text x="373" y="330" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">Sidecar Qwen3Guard /</text>
+    <text x="373" y="346" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">Llama-Guard in+out</text>
+    <text x="373" y="362" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">checks + failClosed.</text>
+
+    <!-- Row 3 -->
+    <rect x="16" y="382" width="162" height="80" rx="7" fill="#0f172a" stroke="#334155"/>
+    <text x="25" y="402" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">7. Pinned DNS Fetch</text>
+    <text x="25" y="422" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">Closes H2/M7 TOCTOU:</text>
+    <text x="25" y="438" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">single dns.lookup &#8594;</text>
+    <text x="25" y="454" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">IP-pinned createConn.</text>
+
+    <rect x="190" y="382" width="162" height="80" rx="7" fill="#0f172a" stroke="#334155"/>
+    <text x="199" y="402" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">8. Clean CI &amp; Docs</text>
+    <text x="199" y="422" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">0 Turbopack warnings;</text>
+    <text x="199" y="438" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">doc-claims-check verifies</text>
+    <text x="199" y="454" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">55 routes &amp; headers.</text>
+
+    <rect x="364" y="382" width="162" height="80" rx="7" fill="#0f172a" stroke="#334155"/>
+    <text x="373" y="402" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">9. MCP 2025-06-18</text>
+    <text x="373" y="422" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">Resource templates,</text>
+    <text x="373" y="438" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">live telemetry/spend,</text>
+    <text x="373" y="454" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">sampling/createMessage.</text>
+  </g>
+</svg>
