@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="Dual-panel diagram showing the multi-repo MDX docs supply chain with SHA-1/SHA-256 submodule hygiene and zero-trust checksum re-signing on the left, and honest Velero CSI snapshots, Spin OCI entrypoints, beyond-boot Docker fixes, and 19 auth-before-parse API handlers on the right">
+  <defs>
+    <linearGradient id="bgSc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0b1326"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="560" rx="16" fill="url(#bgSc)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="38" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18.5" font-weight="700">RE-SIGNED DOCS SUPPLY CHAIN &amp; HONEST K8S / DOCKER / AUTH</text>
+  <text x="32" y="60" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">Separating single-source MDX authoring from RSA release signing alongside verified CSI, Spin OCI, Compose &amp; auth pipelines</text>
+
+  <!-- LEFT PANEL: Multi-Repo Docs Supply Chain -->
+  <g transform="translate(28, 78)">
+    <rect width="542" height="456" rx="12" fill="#080f20" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">ZERO-TRUST DOCS SUPPLY CHAIN (3 REPOS)</text>
+
+    <!-- Stage 1 -->
+    <rect x="16" y="44" width="510" height="82" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="65" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">1. axonwall/docs (SHA-1 MDX Source — PR #1)</text>
+    <text x="28" y="86" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Builds offline portal tarball (axonwall-docs-latest.tar.gz + .sha256) in CI.</text>
+    <text x="28" y="104" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">Converted from SHA-256 to SHA-1 so older git/submodule tooling interacts cleanly.</text>
+
+    <text x="271" y="140" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" text-anchor="middle">&#8595;</text>
+
+    <!-- Stage 2 -->
+    <rect x="16" y="148" width="510" height="84" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="169" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">2. axonwall/axonwall.com (Thin Renderer — PRs #2&#8211;#4)</text>
+    <text x="28" y="190" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Replaces 30 TSX guides (-11,426 lines) with 33 thin MDX routes + nav.yaml sidebar.</text>
+    <text x="28" y="208" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">Excludes docs/ from root tsconfig.json and pins submodule pointer to depth-1 main tip.</text>
+
+    <text x="271" y="246" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" text-anchor="middle">&#8595;</text>
+
+    <!-- Stage 3 -->
+    <rect x="16" y="254" width="510" height="92" rx="8" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.45"/>
+    <text x="28" y="275" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">3. axonwall/axonwall Release CI (PRs #259&#8211;#261 + 3c0bff20)</text>
+    <text x="28" y="296" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Removes 1,511 duplicated Markdown lines; consumes prebuilt tarball fail-closed.</text>
+    <text x="28" y="314" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Recomputes .sha256 locally before RSA signing (never trusts upstream hash blindly).</text>
+    <text x="28" y="332" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">release-tagger.sh passes ':!docs' pathspec to skip nested cross-hash submodule error.</text>
+
+    <text x="271" y="360" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" text-anchor="middle">&#8595;</text>
+
+    <!-- Stage 4 -->
+    <rect x="16" y="368" width="510" height="72" rx="8" fill="#064e3b" fill-opacity="0.35" stroke="#34d399" stroke-opacity="0.55"/>
+    <text x="28" y="389" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">4. Appliance Daemon Fail-Closed Gate (plugins_docs.go)</text>
+    <text x="28" y="410" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Verifies detached .sha256.sig against /etc/axonwall/release-signing.pub and</text>
+    <text x="28" y="427" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">checks docs/index.html inside tarball before serving offline documentation.</text>
+  </g>
+
+  <!-- RIGHT PANEL: Honest K8s, Wasm, Docker & Auth -->
+  <g transform="translate(590, 78)">
+    <rect width="542" height="456" rx="12" fill="#080f20" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">VIGILANT-OCTO-WAFFLE PRS #164&#8211;#167</text>
+
+    <!-- 1 -->
+    <rect x="16" y="44" width="510" height="90" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="65" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">PR #164: Real Velero CSI Snapshots &amp; WasmEdge</text>
+    <text x="28" y="86" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; NFS CSI externalSnapshotter enabled; CRDs=false lets OpenEBS own snapshot CRDs.</text>
+    <text x="28" y="104" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; csi-nfs-snapclass uses is-default-class annotation + built-in Velero 1.18 CSI.</text>
+    <text x="28" y="122" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">&#8226; Honest scope: protects nfs-csi PVCs only (no fake hostpath backup claims).</text>
+
+    <!-- 2 -->
+    <rect x="16" y="144" width="510" height="84" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="165" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">PR #165: Spin OCI Entrypoints (["/"] vs. /&lt;id&gt;.wasm)</text>
+    <text x="28" y="186" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; Images from spin registry push embed the module inside OCI wasm layers.</text>
+    <text x="28" y="204" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; Switched manifest command from inert ["/&lt;id&gt;.wasm"] to ["/"] across all 3 shims</text>
+    <text x="28" y="219" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">(wasmtime-spin-v2, wasmedge, crun-wasm); orchestrator suite: 796/0/17.</text>
+
+    <!-- 3 -->
+    <rect x="16" y="238" width="510" height="98" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="259" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">PR #166 (Batch E): Docker Deployment Works Beyond Boot</text>
+    <text x="28" y="280" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; COPY argo/ charts/ init/ flux/ into standalone CI image; short override mounts.</text>
+    <text x="28" y="298" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; Stops fresh-checkout .env EISDIR via create_host_path: false + readRegularFile().</text>
+    <text x="28" y="316" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; Skips unrunnable 78 MB k3s binary; CI smoke checks compose GET /api/apps</text>
+    <text x="28" y="330" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">for HTTP 200 + at least one app with deployable: true.</text>
+
+    <!-- 4 -->
+    <rect x="16" y="346" width="510" height="96" rx="8" fill="#1c0d18" stroke="#fb7185" stroke-opacity="0.5"/>
+    <text x="28" y="367" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">PR #167 (Batch F): 19 Auth-Before-Parse Handlers &amp; Anti-Flag</text>
+    <text x="28" y="388" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; Reordered 19 routes so authorizeRequest runs before request body parsing.</text>
+    <text x="28" y="406" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; assertNotFlag blocks dash-led args; session re-exchange revokes prior cookie.</text>
+    <text x="28" y="424" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#8226; Comment-stripping coverage test snapshots full 72-route permission matrix.</text>
+  </g>
+</svg>
