@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580" role="img" aria-label="Dual-panel diagram showing Eluvix 4-tier live edge wire heat and the 3 missing await fixes on the left, and Axonwall's single-source plugin.json registry architecture across TypeScript symlinks and Go codegen on the right">
+  <defs>
+    <linearGradient id="bgWh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0b1326"/>
+    </linearGradient>
+    <filter id="heatGlow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1160" height="580" rx="16" fill="url(#bgWh)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="38" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18.5" font-weight="700">LIVE WIRE HEAT, 3 MISSING AWAITS &amp; CANONICAL PLUGIN.JSON</text>
+  <text x="32" y="60" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">Real-time routing edge heat + async SSRF repair alongside zero-drift TS/Go plugin compilation</text>
+
+  <!-- LEFT PANEL: Live Wire Heat + 3 Missing Awaits -->
+  <g transform="translate(28, 78)">
+    <rect width="542" height="476" rx="12" fill="#080f20" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">ELUVIX LIVE WIRE HEAT (PR #60) &amp; PROMISE FIX (PR #61)</text>
+
+    <!-- Heat Ramp Card -->
+    <rect x="16" y="42" width="510" height="220" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="63" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">4-Tier Thermal Wire Ramp (edge-heat.ts &#8212; 24/24 tests)</text>
+
+    <!-- Level 1 -->
+    <text x="28" y="88" fill="#fca5a5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">L1 Warm Red (&#8805;1 req)</text>
+    <rect x="204" y="79" width="176" height="9" rx="4.5" fill="#ef4444" opacity="0.22"/>
+    <rect x="204" y="82" width="176" height="3" rx="1.5" fill="#ef4444"/>
+    <text x="394" y="88" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">2.5px / 4px glow</text>
+
+    <!-- Level 2 -->
+    <text x="28" y="116" fill="#fdba74" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">L2 Orange (&#8805;4 req)</text>
+    <rect x="204" y="106" width="176" height="12" rx="6" fill="#f97316" opacity="0.28"/>
+    <rect x="204" y="110" width="176" height="4" rx="2" fill="#f97316"/>
+    <text x="394" y="116" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">3.5px / 8px glow</text>
+
+    <!-- Level 3 -->
+    <text x="28" y="144" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">L3 Amber (&#8805;10 req)</text>
+    <rect x="204" y="133" width="176" height="14" rx="7" fill="#fbbf24" opacity="0.34"/>
+    <rect x="204" y="137.5" width="176" height="5" rx="2.5" fill="#fbbf24"/>
+    <text x="394" y="144" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">4.5px / 12px glow</text>
+
+    <!-- Level 4 -->
+    <text x="28" y="172" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">L4 White-Hot (&#8805;20 req)</text>
+    <rect x="204" y="159" width="176" height="18" rx="9" fill="#38bdf8" opacity="0.42"/>
+    <rect x="204" y="162" width="176" height="12" rx="6" fill="#e0f2fe" opacity="0.45"/>
+    <rect x="204" y="165" width="176" height="6" rx="3" fill="#ffffff"/>
+    <text x="394" y="172" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">6.0px / 16px glow</text>
+
+    <text x="28" y="200" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">&#8226; Hit-share boost requires req &#8805; 4 so 1-log bursts cannot spike to white-hot.</text>
+    <text x="28" y="218" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">&#8226; Upstream edge heats full; 1-hop-back wire glows 1 level cooler; simulation wins.</text>
+    <text x="28" y="236" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">&#8226; Age decay: &gt;30s sheds 1 level, &gt;60s resets cold; stored edges stay unmutated.</text>
+    <text x="28" y="252" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">&#8226; Progressive-disclosure skill bundled into plugins/eluvix/skills/eluvix/ (8555d58).</text>
+
+    <!-- PR #61 Missing Await Card -->
+    <rect x="16" y="274" width="510" height="188" rx="8" fill="#1c0d18" stroke="#fb7185" stroke-opacity="0.55"/>
+    <text x="28" y="295" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">PR #61: Repairing 41 + 5 Failing Tests After Audit #59</text>
+    <text x="28" y="317" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700">1. Three Missing awaits (Testing Promise.ok === undefined!):</text>
+    <text x="36" y="335" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">&#8226; /api/v1/evals/run &amp; /api/v1/paperclip/health called async SSRF guard</text>
+    <text x="36" y="351" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">  synchronously, blocking every eval override &amp; valid loopback health probe (403).</text>
+    <text x="36" y="368" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">&#8226; multica-harness.test.ts passed Promise&lt;MulticaResolvedConfig&gt; unawaited.</text>
+    <text x="28" y="391" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700">2. ~25 Hostname Mocks vs. CGNAT (198.18.0.0/15) DNS Guard:</text>
+    <text x="36" y="409" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">&#8226; Sandbox DNS resolves example hostnames into CGNAT, triggering SSRF refusal;</text>
+    <text x="36" y="426" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">  replaced mock endpoints with explicit IPs (93.184.216.34 &amp; 127.0.0.1).</text>
+    <text x="28" y="448" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Zero weakened assertions; TypeScript build + full test suites green.</text>
+  </g>
+
+  <!-- RIGHT PANEL: Canonical plugin.json Registry -->
+  <g transform="translate(590, 78)">
+    <rect width="542" height="476" rx="12" fill="#080f20" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">SINGLE-SOURCE PLUGIN.JSON REGISTRY (PR #263&#8211;#268)</text>
+
+    <!-- Source Repo Box -->
+    <rect x="16" y="42" width="510" height="84" rx="8" fill="#0f172a" stroke="#22d3ee" stroke-opacity="0.45"/>
+    <text x="28" y="63" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">Canonical Submodule: axonwall/plugins (SHA-1, 4 Migrated Plugins)</text>
+    <text x="28" y="84" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Holds reverse-proxy-waf, caching-proxy, netboot-pxe, and mail-gateway</text>
+    <text x="28" y="102" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">compilers + plugin.json manifests. Monorepo literals &amp; drift scripts deleted in M5.</text>
+
+    <!-- Arrows Split -->
+    <text x="144" y="142" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" text-anchor="middle">&#8595;</text>
+    <text x="398" y="142" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" text-anchor="middle">&#8595;</text>
+
+    <!-- TS & Go Side-by-Side Boxes -->
+    <rect x="16" y="148" width="248" height="148" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="28" y="169" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">TypeScript (@axonwall/lib)</text>
+    <text x="28" y="190" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">&#8226; catalog/&lt;id&gt;.json + compile/&lt;id&gt;/</text>
+    <text x="36" y="206" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">symlinks preserve preserveSymlinks</text>
+    <text x="36" y="221" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">rootDir type resolution.</text>
+    <text x="28" y="242" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">&#8226; PluginManifestSchema parses at</text>
+    <text x="36" y="258" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">module load; tsc --build emits JSON.</text>
+    <text x="28" y="280" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Source-agnostic hook registry</text>
+
+    <rect x="278" y="148" width="248" height="148" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <text x="290" y="169" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">Go Daemon (axonwalld)</text>
+    <text x="290" y="190" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">&#8226; Binary ships without repo checkout.</text>
+    <text x="290" y="210" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">&#8226; go generate embeds manifests into</text>
+    <text x="298" y="226" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">plugin_manifests_generated.go.</text>
+    <text x="290" y="247" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">&#8226; Startup parsePluginManifest() +</text>
+    <text x="298" y="263" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">fail-closed sha256 verification.</text>
+    <text x="290" y="280" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">dm9-sim.yml recursive checkout</text>
+
+    <!-- Ecosystem & Audit Fixes Box -->
+    <rect x="16" y="308" width="510" height="154" rx="8" fill="#0f172a" stroke="#34d399" stroke-opacity="0.4"/>
+    <text x="28" y="329" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">Ecosystem Spec, v0.18.2 Audit Follow-Ups &amp; CI Fixes</text>
+    <text x="28" y="350" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">&#8226; axonwall/example_plugins: 925-line SPEC.md + 568-line validate-catalog.mjs.</text>
+    <text x="28" y="370" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">&#8226; PR #262 (v0.18.2): password history (#192), v1 backup re-encrypt (#196),</text>
+    <text x="36" y="386" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">keyed audit chain, Noble apt pins (#226) &amp; multi-DC Headscale UI.</text>
+    <text x="28" y="406" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">&#8226; Runtime polish (f9bb8576 / d054d7c6): K3s MEMLOCK, NAS targetctl guard,</text>
+    <text x="36" y="422" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">frr-pythontools, Rosenpass sha256, and Unbound resolv.conf hardening.</text>
+    <text x="28" y="444" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">CI fix (9ac0f791): unindented YAML heredoc replaced with indented printf.</text>
+  </g>
+</svg>
