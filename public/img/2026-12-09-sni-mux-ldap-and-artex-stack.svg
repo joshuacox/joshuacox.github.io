@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a13"/>
+      <stop offset="100%" stop-color="#0e1526"/>
+    </linearGradient>
+    <pattern id="grid3" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#162135" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="1160" height="580" fill="url(#bg3)"/>
+  <rect width="1160" height="580" fill="url(#grid3)" opacity="0.5"/>
+  <rect x="12" y="12" width="1136" height="556" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Left Panel: SNI Mux + Mesh LDAPS -->
+  <rect x="24" y="24" width="544" height="532" rx="12" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="24" y="24" width="544" height="5" rx="2.5" fill="#f59e0b"/>
+  <text x="44" y="56" fill="#fffbeb" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700">PORT-443 SNI MULTIPLEXER + MESH LDAPS</text>
+  <text x="44" y="75" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="11.5">HAProxy TCP req.ssl_sni · WireGuard-only olcSyncrepl :636</text>
+
+  <!-- Inbound Box -->
+  <rect x="106" y="92" width="380" height="50" rx="8" fill="#111827" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="296" y="114" text-anchor="middle" fill="#f0f9ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">Inbound TLS ClientHello (:443)</text>
+  <text x="296" y="132" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10.5">Edge Interface · Encrypted TLS Payload Untouched</text>
+
+  <rect x="294" y="142" width="4" height="14" fill="#f59e0b"/>
+  <polygon points="296,162 289,153 303,153" fill="#f59e0b"/>
+
+  <!-- HAProxy Box -->
+  <rect x="44" y="162" width="504" height="62" rx="8" fill="#451a03" fill-opacity="0.45" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="296" y="186" text-anchor="middle" fill="#fef3c7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">HAProxy :443 (mode tcp · tcp-request inspect-delay 5s)</text>
+  <text x="296" y="208" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="10.5">Routes strictly on req.ssl_sni — zero re-termination &amp; zero svclb hijack</text>
+
+  <!-- Split Connectors -->
+  <rect x="164" y="224" width="4" height="18" fill="#10b981"/>
+  <polygon points="166,248 159,239 173,239" fill="#10b981"/>
+  <rect x="424" y="224" width="4" height="18" fill="#06b6d4"/>
+  <polygon points="426,248 419,239 433,239" fill="#06b6d4"/>
+
+  <!-- Lane A: Caddy -->
+  <rect x="44" y="248" width="244" height="76" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.3"/>
+  <text x="166" y="272" text-anchor="middle" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Web Proxy / Gateway SNI</text>
+  <text x="166" y="292" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11">Caddy 127.0.0.1:8443</text>
+  <text x="166" y="310" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">auto_https disable_redirects</text>
+
+  <!-- Lane B: K3s -->
+  <rect x="304" y="248" width="244" height="76" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.3"/>
+  <text x="426" y="272" text-anchor="middle" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Cluster Ingress SNI</text>
+  <text x="426" y="292" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11">K3s ingress-nginx NodePort</text>
+  <text x="426" y="310" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Stops Fake Cert on port 443</text>
+
+  <!-- Divider rule -->
+  <rect x="44" y="344" width="504" height="2" rx="1" fill="#334155"/>
+
+  <!-- Bottom Box: Mesh LDAPS -->
+  <text x="44" y="370" fill="#fde68a" font-family="ui-monospace, monospace" font-size="13" font-weight="700">ENCRYPTED MESH DIRECTORY REPLICATION (ldaps://636)</text>
+
+  <rect x="44" y="388" width="168" height="82" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="128" y="414" text-anchor="middle" fill="#fffbeb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Primary slapd</text>
+  <text x="128" y="435" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="11">olcServerID: 1</text>
+  <text x="128" y="454" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">HA PKI + ldaps:636</text>
+
+  <!-- WireGuard tunnel between Primary and Replica -->
+  <rect x="212" y="415" width="144" height="28" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="284" y="433" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">WireGuard Tunnel</text>
+  <polygon points="366,429 354,421 354,437" fill="#10b981"/>
+
+  <rect x="368" y="388" width="180" height="82" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.3"/>
+  <text x="458" y="414" text-anchor="middle" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Bootstrapped Replica</text>
+  <text x="458" y="435" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11">olcServerID: 3</text>
+  <text x="458" y="454" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">refreshAndPersist</text>
+
+  <rect x="44" y="486" width="504" height="50" rx="8" fill="#450a0a" fill-opacity="0.55" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="296" y="507" text-anchor="middle" fill="#fecaca" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">nftables Guard: WAN/LAN TCP 636 DROP — WireGuard iface ACCEPT</text>
+  <text x="296" y="524" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Isolated bootstrap: clone config + HA PKI cleanly even when slapd.d is empty</text>
+
+  <!-- Right Panel: vigil-sync + ARTEX -->
+  <rect x="592" y="24" width="544" height="532" rx="12" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="592" y="24" width="544" height="5" rx="2.5" fill="#06b6d4"/>
+  <text x="612" y="56" fill="#ecfeff" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700">VIGIL-SYNC IDENTITY + ARTEX PENTEST STACK</text>
+  <text x="612" y="75" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11.5">DeployCoop/vigilante · vigil-sync.js · modules/artex</text>
+
+  <!-- Top Section: vigil-sync -->
+  <text x="612" y="104" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">VIGIL-SYNC FEDERATION ENGINE (+3,669 LOC)</text>
+
+  <rect x="612" y="116" width="150" height="74" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+  <text x="687" y="142" text-anchor="middle" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">LDAP Directory</text>
+  <text x="687" y="162" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Users &amp; Groups</text>
+  <text x="687" y="178" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">admin/op/ro</text>
+
+  <rect x="762" y="151" width="18" height="4" fill="#06b6d4"/>
+  <polygon points="786,153 776,147 776,159" fill="#06b6d4"/>
+
+  <rect x="786" y="116" width="160" height="74" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.3"/>
+  <text x="866" y="140" text-anchor="middle" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Dex v2.41.1 OIDC</text>
+  <text x="866" y="159" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="10.5">+ SCIM 2.0 Cron</text>
+  <text x="866" y="177" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">User/Group/PatchOp</text>
+
+  <rect x="946" y="151" width="18" height="4" fill="#06b6d4"/>
+  <polygon points="970,153 960,147 960,159" fill="#06b6d4"/>
+
+  <rect x="970" y="116" width="146" height="74" rx="8" fill="#164e63" fill-opacity="0.4" stroke="#06b6d4" stroke-width="1.3"/>
+  <text x="1043" y="140" text-anchor="middle" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">RBAC Target</text>
+  <text x="1043" y="159" text-anchor="middle" fill="#a5f3fc" font-family="ui-monospace, monospace" font-size="10.5">role-admin/analyst</text>
+  <text x="1043" y="177" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="10">+ Break-Glass</text>
+
+  <rect x="612" y="202" width="504" height="36" rx="6" fill="#111827" stroke="#1e293b" stroke-width="1"/>
+  <text x="864" y="224" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">5×2s OIDC discovery retries · idempotent unit-of-work DB claim</text>
+
+  <!-- Divider rule -->
+  <rect x="612" y="256" width="504" height="2" rx="1" fill="#334155"/>
+
+  <!-- Bottom Section: ARTEX -->
+  <text x="612" y="284" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">ARTEX AUTONOMOUS PENTEST INTEGRATION (BaaRai/ARTEX)</text>
+
+  <rect x="612" y="298" width="504" height="58" rx="8" fill="#111827" stroke="#a855f7" stroke-width="1.3"/>
+  <text x="864" y="321" text-anchor="middle" fill="#faf5ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">Vigilante Surfaces: CLI · MCP Server · Next.js Web Portal</text>
+  <text x="864" y="341" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="11">Timeout-bounded artexFetch() · local cache artex_findings.json</text>
+
+  <rect x="862" y="356" width="4" height="14" fill="#a855f7"/>
+  <polygon points="864,376 857,367 871,367" fill="#a855f7"/>
+
+  <rect x="612" y="376" width="504" height="58" rx="8" fill="#450a0a" fill-opacity="0.45" stroke="#ef4444" stroke-width="1.3"/>
+  <text x="864" y="399" text-anchor="middle" fill="#fecaca" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">Transport Security Gate: validateArtexUrl()</text>
+  <text x="864" y="419" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="11">Refuses plaintext http:// + Bearer token on ANY non-loopback host</text>
+
+  <rect x="862" y="434" width="4" height="14" fill="#10b981"/>
+  <polygon points="864,454 857,445 871,445" fill="#10b981"/>
+
+  <rect x="612" y="454" width="504" height="84" rx="8" fill="#064e3b" fill-opacity="0.3" stroke="#10b981" stroke-width="1.4"/>
+  <text x="864" y="478" text-anchor="middle" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">k3d/k3s Module + resolveArtexCredentials() Fail-Closed Policy</text>
+  <text x="864" y="500" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="11">Complete Secret → reuse silently | Missing → 24-byte base64url</text>
+  <text x="864" y="520" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="11">Partial Secret (missing POSTGRES_PASSWORD or RUNNER_TOKEN) → FAIL</text>
+</svg>

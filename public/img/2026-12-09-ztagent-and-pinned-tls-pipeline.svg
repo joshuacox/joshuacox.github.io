@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060911"/>
+      <stop offset="100%" stop-color="#0c1322"/>
+    </linearGradient>
+    <pattern id="grid2" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#152033" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="1160" height="580" fill="url(#bg2)"/>
+  <rect width="1160" height="580" fill="url(#grid2)" opacity="0.5"/>
+  <rect x="12" y="12" width="1136" height="556" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Left Panel: Pinned TLS -->
+  <rect x="24" y="24" width="544" height="532" rx="12" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="24" y="24" width="544" height="5" rx="2.5" fill="#10b981"/>
+  <text x="44" y="56" fill="#ecfdf5" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700">SOCKET-PINNED DNS + PRE-HEADER SHA-256 TLS</text>
+  <text x="44" y="75" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5">packages/router-core/src/pinned-fetch.ts · eluvix-peer.ts</text>
+
+  <!-- Stage 1 -->
+  <rect x="44" y="92" width="504" height="62" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+  <text x="60" y="116" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">1. Lexical URL Validation</text>
+  <text x="60" y="138" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">http:/https: only · blocks embedded userinfo &amp; malformed schemes</text>
+  <!-- Connector 1->2 -->
+  <rect x="294" y="154" width="4" height="12" fill="#10b981"/>
+  <polygon points="296,172 289,163 303,163" fill="#10b981"/>
+
+  <!-- Stage 2 -->
+  <rect x="44" y="172" width="504" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+  <text x="60" y="196" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">2. Single dns.lookup({ all: true }) + SSRF Gate</text>
+  <text x="60" y="216" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Validates ALL resolved IPs once · LAN/Tailscale allowlist</text>
+  <text x="60" y="231" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11">Explicitly excludes 100.100.100.200 &amp; fd00:ec2::254</text>
+  <!-- Connector 2->3 -->
+  <rect x="294" y="240" width="4" height="12" fill="#10b981"/>
+  <polygon points="296,258 289,249 303,249" fill="#10b981"/>
+
+  <!-- Stage 3 -->
+  <rect x="44" y="258" width="504" height="62" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+  <text x="60" y="282" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">3. Direct Socket Connect via createConnection</text>
+  <text x="60" y="304" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">tls.connect(pinnedIp, servername) → zero DNS-rebinding TOCTOU</text>
+  <!-- Connector 3->4 -->
+  <rect x="294" y="320" width="4" height="12" fill="#10b981"/>
+  <polygon points="296,338 289,329 303,329" fill="#10b981"/>
+
+  <!-- Stage 4 -->
+  <rect x="44" y="338" width="332" height="114" rx="8" fill="#064e3b" fill-opacity="0.35" stroke="#10b981" stroke-width="1.5"/>
+  <text x="60" y="362" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">4. Constant-Time SHA-256 Pin Check</text>
+  <text x="60" y="384" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="11">Inspects leaf X.509 or SPKI SHA-256</text>
+  <text x="60" y="402" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="11">AND caCertPem / allowSelfSignedLan</text>
+  <text x="60" y="424" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11" font-weight="700">Runs BEFORE HTTP request writes</text>
+  <text x="60" y="440" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10.5">Authorization: Bearer stays un-sent on mismatch</text>
+
+  <!-- Abort Branch 4 -> Right -->
+  <rect x="376" y="384" width="22" height="4" fill="#ef4444"/>
+  <polygon points="404,386 394,380 394,392" fill="#ef4444"/>
+  <rect x="404" y="346" width="144" height="106" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1.4"/>
+  <text x="416" y="370" fill="#fecaca" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">MISMATCH ABORT</text>
+  <text x="416" y="390" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10.5">TlsPinMismatchError</text>
+  <text x="416" y="410" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Socket destroyed.</text>
+  <text x="416" y="427" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">0 HTTP bytes sent.</text>
+  <text x="416" y="443" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10">Bearer token safe!</text>
+
+  <!-- Connector 4->5 -->
+  <rect x="208" y="452" width="4" height="14" fill="#10b981"/>
+  <polygon points="210,472 203,463 217,463" fill="#10b981"/>
+
+  <!-- Stage 5 -->
+  <rect x="44" y="472" width="504" height="66" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.3"/>
+  <text x="60" y="496" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">5. Encrypted GPU Peer Hop + Chain Guard</text>
+  <text x="60" y="518" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11.5">MAX_ELUVIX_PEER_CHAIN_HOPS = 3 → vLLM / Ollama / llama.cpp</text>
+
+  <!-- Right Panel: ZTAgent -->
+  <rect x="592" y="24" width="544" height="532" rx="12" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="592" y="24" width="544" height="5" rx="2.5" fill="#06b6d4"/>
+  <text x="612" y="56" fill="#ecfeff" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700">HYBRID ZTAGENT ZERO-TRUST PIPELINE</text>
+  <text x="612" y="75" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11.5">packages/router-core/src/ztagent-types.ts &amp; ztagent.ts</text>
+
+  <!-- ZT Stage 1 -->
+  <rect x="612" y="92" width="504" height="62" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+  <text x="628" y="116" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">1. Prompt, Tool-Call &amp; Tool-Output Intake</text>
+  <text x="628" y="138" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">Browser-safe scanners in ztagent-types.ts (zero node:* imports)</text>
+  <rect x="862" y="154" width="4" height="12" fill="#06b6d4"/>
+  <polygon points="864,172 857,163 871,163" fill="#06b6d4"/>
+
+  <!-- ZT Stage 2 -->
+  <rect x="612" y="172" width="504" height="62" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+  <text x="628" y="196" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">2. SQLite Contained-Identity Fast Reject</text>
+  <text x="628" y="218" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">Blocks contained subjects before touching OPA, sidecar, or GPUs</text>
+  <rect x="862" y="234" width="4" height="12" fill="#06b6d4"/>
+  <polygon points="864,252 857,243 871,243" fill="#06b6d4"/>
+
+  <!-- ZT Stage 3 -->
+  <rect x="612" y="252" width="504" height="72" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="628" y="276" fill="#fffbeb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">3. SignatureScanner (6 Destructive &amp; Secret Rules)</text>
+  <text x="628" y="297" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="11">CONTAIN: rm -rf · mkfs/dd · curl|sh · /dev/tcp or nc -e shell</text>
+  <text x="628" y="314" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">BLOCK: /etc/shadow &amp; SSH keys · chmod +s / sudoers tampering</text>
+  <rect x="862" y="324" width="4" height="12" fill="#06b6d4"/>
+  <polygon points="864,342 857,333 871,333" fill="#06b6d4"/>
+
+  <!-- ZT Stage 4 -->
+  <rect x="612" y="342" width="504" height="72" rx="8" fill="#111827" stroke="#a855f7" stroke-width="1.3"/>
+  <text x="628" y="366" fill="#faf5ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">4. Optional OPA Rego + External Sidecar Bridge</text>
+  <text x="628" y="387" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="11">OPA Data API (default 1500ms timeout · failClosed toggle)</text>
+  <text x="628" y="404" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">Sidecar sync + SSRF guard + x-eluvix-hops recursion cap</text>
+  <rect x="862" y="414" width="4" height="12" fill="#06b6d4"/>
+  <polygon points="864,432 857,423 871,423" fill="#06b6d4"/>
+
+  <!-- ZT Stage 5 -->
+  <rect x="612" y="432" width="504" height="106" rx="8" fill="#164e63" fill-opacity="0.32" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="628" y="458" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">5. Policy Mode Decision &amp; Auto-Containment</text>
+  <text x="628" y="481" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">Modes: observe (warn) | inline (block+log) | enforced (contain)</text>
+  <text x="628" y="501" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11.5">Trigger: &gt;= 3 blocks/24h OR critical rule → SQLite freeze</text>
+  <text x="628" y="521" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="11.5">Audit chain + HMAC-SHA256 webhook (x-eluvix-signature)</text>
+</svg>
