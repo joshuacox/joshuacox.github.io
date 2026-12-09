@@ -16,7 +16,7 @@
 
   <!-- Header -->
   <text x="42" y="54" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="20" font-weight="700" letter-spacing="0.8">24-HOUR SYSTEMS ENGINEERING PULSE — DEC 8 → DEC 9, 2026</text>
-  <text x="42" y="78" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5">Pinned Sockets · Zero-Trust Containment · Autonomous Pentesting · Port-443 SNI Mux · Wrist &amp; RF Silicon</text>
+  <text x="42" y="78" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5">Pinned Sockets · OIDC Federation · Port-443 SNI Mux · Wrist &amp; RF Silicon</text>
 
   <!-- Crisp halo rule using rects (no filtered line) -->
   <rect x="42" y="92" width="1076" height="4" rx="2" fill="#0ea5e9" opacity="0.18"/>
@@ -26,46 +26,46 @@
   <g transform="translate(42, 114)">
     <rect width="522" height="196" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
     <rect x="0" y="0" width="522" height="6" rx="3" fill="#10b981"/>
-    <text x="22" y="38" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700">1. Eluvix Zero-Trust + Pinned TLS</text>
+    <text x="22" y="38" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700">1. Eluvix Pinned TLS Federation</text>
     <rect x="348" y="18" width="154" height="26" rx="13" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
     <text x="425" y="35" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">Eluvixrouter/eluvix</text>
 
     <circle cx="28" cy="70" r="3.5" fill="#10b981"/>
-    <text x="42" y="74" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5">+5,214 LOC across 73 files (SHA-256 TLS + ZTAgent)</text>
+    <text x="42" y="74" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5">+2,928 LOC across 46 files (SHA-256 TLS pinning)</text>
 
     <circle cx="28" cy="98" r="3.5" fill="#10b981"/>
     <text x="42" y="102" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5">Pre-header SHA-256 leaf/SPKI pin check (0 bytes leaked)</text>
 
     <circle cx="28" cy="126" r="3.5" fill="#10b981"/>
-    <text x="42" y="130" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5">ZTAgent + OPA Rego bridge (697 core + 300 Next tests)</text>
+    <text x="42" y="130" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5">CI: 691 of 693 router-core tests green</text>
 
     <text x="22" y="168" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">SECURITY DEPTH</text>
     <rect x="148" y="157" width="180" height="12" rx="6" fill="#1e293b"/>
-    <rect x="148" y="157" width="172" height="12" rx="6" fill="#10b981"/>
-    <text x="342" y="168" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="12" font-weight="700">997 PASS / 95%</text>
+    <rect x="148" y="157" width="179" height="12" rx="6" fill="#10b981"/>
+    <text x="342" y="168" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="12" font-weight="700">691 / 693 PASS</text>
   </g>
 
   <!-- Top-Right Card: Vigilante -->
   <g transform="translate(596, 114)">
     <rect width="522" height="196" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
     <rect x="0" y="0" width="522" height="6" rx="3" fill="#06b6d4"/>
-    <text x="22" y="38" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700">2. Vigilante vigil-sync + ARTEX</text>
+    <text x="22" y="38" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700">2. Vigilante vigil-sync</text>
     <rect x="344" y="18" width="158" height="26" rx="13" fill="#164e63" stroke="#06b6d4" stroke-width="1"/>
     <text x="423" y="35" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">DeployCoop/vigilante</text>
 
     <circle cx="28" cy="70" r="3.5" fill="#06b6d4"/>
-    <text x="42" y="74" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5">+3,669 LOC Dex v2.41.1 OIDC + SCIM 2.0 cron sync</text>
+    <text x="42" y="74" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5">+3,668 LOC Dex v2.41.1 OIDC + SCIM 2.0 cron sync</text>
 
     <circle cx="28" cy="98" r="3.5" fill="#06b6d4"/>
-    <text x="42" y="102" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5">Full ARTEX stack: K8s/k3d module, CLI, MCP &amp; Web UI</text>
+    <text x="42" y="102" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5">OIDC discovery retry + break-glass bootstrap</text>
 
     <circle cx="28" cy="126" r="3.5" fill="#06b6d4"/>
-    <text x="42" y="130" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5">Fail-closed Secrets + HTTP non-loopback token block</text>
+    <text x="42" y="130" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5">CLI, MCP server &amp; Next.js API wired</text>
 
     <text x="22" y="168" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">CONTROL SURFACE</text>
     <rect x="148" y="157" width="180" height="12" rx="6" fill="#1e293b"/>
     <rect x="148" y="157" width="166" height="12" rx="6" fill="#06b6d4"/>
-    <text x="342" y="168" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="12" font-weight="700">FULL STACK / 92%</text>
+    <text x="342" y="168" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="12" font-weight="700">FEDERATED / 11 FILES</text>
   </g>
 
   <!-- Bottom-Left Card: Edge SNI + LDAP -->
