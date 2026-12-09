@@ -1,6 +1,6 @@
 ---
 title: "Swapping Engines Mid-Flight: 4-Phase libvirt UKI Migration, Linux udp_lib_get_port() Collisions, Re-Signed Multi-Repo Docs, and Containers That Work Beyond Boot"
-published: false
+published: true
 layout: post
 disqus: yes
 fbcomments: no
@@ -40,7 +40,7 @@ Over in **`axonwall/axonwall`**, a four-phase virtualization rollout carried the
 | **Phase 2: Opt-In `libvirt` Backend (`39d3d2d7`)** | `+1,726 / -73` | Adds `virt_libvirt.go` (`BuildLibvirtDomainXML`) with deterministic RFC 4122 v5 UUIDs, OVMF firmware discovery, and fail-closed `validateLibvirtSupportedSpec()` rejecting unsupported flags. |
 | **Phase 3: Live Runtime Migrator (`1e6adae2`)** | `+843 / -6` | Implements `MigrateVMRuntime()` across daemon, API, CLI, and UI (`native ↔ libvirt`), intentionally keeping `VM 100` fenced on native runtime until UKI `fw_cfg` support landed. |
 | **Phase 4: Hosted Edge UKI on `libvirt` (`2447f576`)** | `+509 / -105` | Lifts the `VM 100` fence: translates direct `<kernel>`/`<initrd>`/`<cmdline>`, emits `<sysinfo type="fwcfg">` entries, stages private boot blobs inside per-VM `/run/libvirt/qemu/axonwall-edge-<vmid>/`, and wires multi-queue `vhost` NICs. |
-| **Console & `v0.18.1` Polish (`2d1a84b2`–`7b046a81`)** | `+1,940+` | Dedicated `/compute/hosted-edge` console (`+1,769`), proxy-drop apply recovery, Tailwind v4 light-mode tokens (`43206fc9`), browser-safe NUT hashing (`78a0ab1f`), and Node 22 `node:test --test-concurrency=1` serialization (`7b046a81`). |
+| **Console & `v0.18.1` Polish (`2d1a84b2`–`7b046a81`)** | `+1,939` | Dedicated `/compute/hosted-edge` console (`+1,769`), proxy-drop apply recovery, Tailwind v4 light-mode tokens (`43206fc9`), browser-safe NUT hashing (`78a0ab1f`), and Node 22 `node:test --test-concurrency=1` serialization (`7b046a81`). |
 
 ### Four Subtle Real-World Bugs Caught Along the Way
 
@@ -53,7 +53,7 @@ Over in **`axonwall/axonwall`**, a four-phase virtualization rollout carried the
 
 ## 2. Inside `net/ipv4/udp.c`: Asymmetric `sk_bound_dev_if`, `AF_PACKET` cBPF & `NETLINK_SOCK_DIAG`
 
-Yesterday we spotted the symptom—`dnsmasq` from `lxc-net.service` grabbing `0.0.0.0:67` and breaking `kea-dhcp4-server` while `/proc/net/udp` hid the interface binding. Over in **`Tekromancy/blog`** (`e2b504d`, **636 lines**), a kernel-level deep dive verified every single conflict combination inside an isolated `unshare -r -n` network namespace on Linux `7.2`, while **`axonwall/axonwall`** (`3c0bff20`) permanently masked `lxc-net.service` (`systemctl mask --now lxc-net.service` + `USE_LXC_BRIDGE="false"`).
+The symptom was easy to state and hard to see: `dnsmasq` from `lxc-net.service` grabbing `0.0.0.0:67` and breaking `kea-dhcp4-server` while `/proc/net/udp` hid the interface binding. A draft kernel-level deep dive over in **`Tekromancy/blog`** (`e2b504d`, **636 lines**) verified every conflict combination inside an isolated `unshare -r -n` network namespace, with the conflict clause confirmed identical in the Linux `7.2` source, while **`axonwall/axonwall`** (`3c0bff20`) permanently masked `lxc-net.service` (`systemctl mask --now lxc-net.service` + `USE_LXC_BRIDGE="false"`).
 
 ![Dual-panel engineering diagram showing the 4-phase libvirt and Hosted Edge UKI rollout on the left and the verified Linux kernel udp_lib_get_port bind matrix, RX hook stack, and NETLINK_SOCK_DIAG wire layout on the right](/img/2026-12-07-libvirt-phases-and-udp-matrix.svg)
 
@@ -84,7 +84,7 @@ And why does `dnsmasq` bind `0.0.0.0:67` in the first place instead of `192.0.2.
 
 ## 3. Multi-Repo Docs Supply Chain: Thin MDX, SHA-1 vs. SHA-256 Submodules & Zero-Trust Re-Signing
 
-Refactoring documentation out of a monorepo sounds trivial until git hash algorithms, Next.js `tsconfig` globs, and cryptographic release signing enter the chat. Over the past 24 hours, **`axonwall/docs`**, **`axonwall/axonwall.com`**, and **`axonwall/axonwall`** executed a coordinated four-PR migration:
+Refactoring documentation out of a monorepo sounds trivial until git hash algorithms, Next.js `tsconfig` globs, and cryptographic release signing enter the chat. Over the past 24 hours, **`axonwall/docs`**, **`axonwall/axonwall.com`**, and **`axonwall/axonwall`** executed a coordinated four-part migration:
 
 1. **Thin MDX Renderer (`axonwall.com` PRs #2–#4, `-11,426` TSX lines):** Replaced 30 duplicated TSX doc pages with **33 thin route wrappers** importing `@docs/content/docs/*.mdx` from the `axonwall/docs` submodule (plus `nav.yaml`-driven sidebars), added `docs` to `tsconfig.json` `exclude` so root type-checking doesn't choke on submodule `mdx/types`, and pinned the submodule pointer to the tip of `docs` `main` so shallow `depth=1` CI clones never fail with `couldn't find remote ref`.
 2. **Pruning Duplicated Monorepo Guides (`axonwall/axonwall` PR #259, `-1,511` lines):** Removed the four legacy Markdown operational guides from the monorepo and repointed links to the canonical MDX portal.
@@ -101,7 +101,7 @@ if [ -n "$(git -C "${REPO_ROOT}/axonwall.com" status --porcelain -- ':!docs')" ]
 fi
 ```
 
-4. **Zero-Trust Offline Docs Bundle Re-Signing (`axonwall/docs` PR #1, `axonwall/axonwall` PR #260 & PR #261):** `axonwall/docs` CI now builds `axonwall-docs-latest.tar.gz` + `.sha256` on a rolling release. Rather than trusting the upstream `.sha256` blindly when repackaging appliance releases, the monorepo CI downloads the tarball, verifies it fail-closed, **recomputes `.sha256` locally**, and signs it with `AXONWALL_RELEASE_SIGNING_KEY` (`openssl dgst -sha256 -sign`)—so the appliance daemon (`plugins_docs.go`) continues verifying detached `.sha256.sig` files against `/etc/axonwall/release-signing.pub` with zero trust dilution.
+4. **Zero-Trust Offline Docs Bundle Re-Signing (`axonwall/docs` PR #1, `axonwall/axonwall` PR #260 — and PR #261, closed as superseded):** `axonwall/docs` CI now builds `axonwall-docs-latest.tar.gz` + `.sha256` on a rolling release, and monorepo PR #260 makes release signing trust no checksum it didn't compute itself: the CI drops any `.sha256` the bundle artifact carries, **recomputes `.sha256` locally** from the tarball it holds, verifies it fail-closed, and signs it with `AXONWALL_RELEASE_SIGNING_KEY` (`openssl dgst -sha256 -sign`)—so the appliance daemon (`plugins_docs.go`) keeps verifying detached `.sha256.sig` files against `/etc/axonwall/release-signing.pub` with zero trust dilution. The twist came the same morning: PR #261, which would have switched the monorepo to *downloading* the prebuilt bundle instead of building it, was closed unmerged — main had already fixed the local bundle build in place (`020de73a`, `d07725bc`), so the monorepo keeps building the bundle locally. The docs bundle CI still publishes its rolling release, but nothing consumes it yet; keeping or removing that workflow is an open call.
 
 ![Dual-panel diagram showing the 3-repo zero-trust MDX docs supply chain and RSA re-signing pipeline on the left, and honest Velero CSI snapshots, Spin OCI entrypoints, beyond-boot Docker fixes, and 19 auth-before-parse API routes on the right](/img/2026-12-07-docs-supply-chain-and-honest-ops.svg)
 
@@ -136,6 +136,6 @@ A container passing `docker run` health checks means nothing if it explodes on a
 
 1. **Stage private boot assets cleanly when abstracting hypervisors:** Translating raw QEMU flags into `libvirt` XML works smoothly even for `fw_cfg` UKI gateways once boot blobs live inside a per-VM airlock directory—and UI applies need polling recovery when network reloads drop proxy connections.
 2. **Respect symmetric `sk_bound_dev_if` rules in `udp_lib_get_port()`:** A `0.0.0.0%br0:67` helper socket still collides with unbound unicast sockets on other bridges; mask unused bridge helpers, keep `udp_l3mdev_accept = 0`, audit bindings via `NETLINK_SOCK_DIAG` (`idiag_if`), and never trust `nftables` `input` alone to firewall `AF_PACKET` taps.
-3. **Recompute checksums at the signing boundary:** Splitting MDX docs into an independent repo cleans up monorepo bloat, provided CI excludes cross-hash submodules cleanly (`:!docs`), pins shallow checkout tips, and recomputes `.sha256` before RSA release signing.
+3. **Recompute checksums at the signing boundary:** Splitting MDX docs into an independent repo cleans up monorepo bloat, provided CI excludes cross-hash submodules cleanly (`:!docs`), pins shallow checkout tips, and recomputes `.sha256` before RSA release signing — and when the local build wins over the download, say so and close the losing PR instead of letting both approaches linger.
 4. **Verify runtime entrypoints and CRD ownership, not just YAML syntax:** OCI Wasm layers from `spin registry push` execute via `command: ["/"]`, and Velero CSI snapshots require aligning `externalSnapshotter` with existing OpenEBS snapshot CRDs rather than duplicating them.
 5. **Test containers on fresh checkouts and authorize before `req.json()`:** Smoke-test `docker compose up` against `GET /api/apps` (`deployable: true`), guard `.env` against Docker's silent `EISDIR` directories, and put `authorizeRequest()` ahead of every body parser.

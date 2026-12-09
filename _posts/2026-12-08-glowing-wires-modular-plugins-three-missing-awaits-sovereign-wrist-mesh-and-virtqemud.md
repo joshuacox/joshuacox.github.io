@@ -1,6 +1,6 @@
 ---
 title: "Glowing Wires, Canonical Plugins, Three Missing Awaits, Sovereign Wrist-to-Mesh Voice, and the Silent ESP32S3 USB Trap"
-published: false
+published: true
 layout: post
 disqus: yes
 fbcomments: no
@@ -30,7 +30,7 @@ Over the past 24 hours across five systems-engineering tracks, the recurring the
 
 ## 1. Single-Source `plugin.json` Registry, `v0.18.2` Hardening & the YAML Heredoc Trap
 
-Over in **`axonwall/axonwall`**, **`axonwall/plugins`**, and **`axonwall/example_plugins`**, Batch 0 (`PR #263`) and Batch 1 (`PRs #264–#268`) turned hardcoded TypeScript and Go plugin definitions into a **single-source `plugin.json` registry**—alongside cutting **`v0.18.2` (`99a13ea8`)**, landing `PR #262` security audit follow-ups, and publishing a **925-line custom plugin `SPEC.md`** paired with a **568-line catalog validator (`validate-catalog.mjs`)**.
+Over in **`axonwall/axonwall`**, **`axonwall/plugins`**, and **`axonwall/example_plugins`**, Batch 0 (`PR #263`) and Batch 1 (`PRs #264–#268`) turned hardcoded TypeScript and Go plugin definitions into a **single-source `plugin.json` registry**—alongside cutting **`v0.18.2` (`991a3ea8`)**, landing `PR #262`'s security audit follow-ups minutes after the tag, and publishing a **925-line custom plugin `SPEC.md`** paired with a **568-line catalog validator (`validate-catalog.mjs`)**.
 
 ![Isometric cutaway illustration of dark obsidian network conduits glowing from crimson and amber to white-hot energy converging into a core router node surrounded by interlocking modular glowing plugin cubes docking onto a ring bus](/img/2026-12-08-live-wire-heat-plugin-forge.jpg)
 
@@ -40,7 +40,8 @@ Previously, adding or updating a plugin meant duplicating metadata across TS reg
 
 - **TypeScript (`@axonwall/lib`):** `catalog/<id>.json` and `compile/<id>/` are checked-in symlinks pointing into the `plugins` submodule. Because `tsc` resolves types with `preserveSymlinks`, `../../schemas/index.js` imports inside plugin compilers keep resolving against the parent workspace while `PluginManifestSchema` validates every manifest at module load and `tsc --build` emits the JSON cleanly into `dist/`.
 - **Go Daemon (`axonwalld`):** A compiled appliance daemon ships without a git checkout on disk, so reading submodule paths at runtime wasn't an option. Instead, `go generate ./engine/` runs `generate-plugin-manifests` to embed the canonical `plugin.json` payloads into `plugin_manifests_generated.go`, where startup code still runs `parsePluginManifest()` + fail-closed SHA-256 verification.
-- **CI Cross-Repo Safety:** Because `plugins` is a submodule checkout, missing `submodules: recursive` in `dm9-sim.yml` immediately tripped `TS2307` until both checkout steps pulled submodules recursively. Meanwhile, in `build-iso.yml` (`9ac0f791`), an unindented `cat <<EOF` heredoc sitting inside a YAML `run: |` block scalar broke YAML indentation until swapped for an indented `printf '%s\n'` pipeline:
+- **CI Cross-Repo Safety:** Because `plugins` is a submodule checkout, missing `submodules: recursive` in `dm9-sim.yml` (`5e4e3647`) immediately tripped `TS2307` until both checkout steps pulled submodules recursively. But that fix only made CI *attempt* the fetch: the SHA-256 `plugins` head, truncated to 40 characters in the SHA-1 monorepo's gitlink, still isn't a fetchable ref — so `PR #268` merged with both CI jobs red on the checkout step. The same evening, the submodule was re-pointed at the SHA-1 `plugins` main (`17f3097c`, `5ed916e`); that commit's ISO run failed at startup, but the next commit's full ISO build (`9ac0f791`) went green in 48m57s. The D-M9 updater sims haven't re-run since the re-point, so their state on current `main` is still unverified — and whether to keep the submodule now that it points at a SHA-1 ref, or vendor the plugins instead, remains the open call.
+- **The Heredoc Trap:** Meanwhile, in `build-iso.yml` (`9ac0f791`), an unindented `cat <<EOF` heredoc sitting inside a YAML `run: |` block scalar broke YAML indentation until swapped for an indented `printf '%s\n'` pipeline:
 
 ```yaml
 # Inside a YAML block scalar (`run: |`), an unindented EOF delimiter breaks parsing;
@@ -51,7 +52,7 @@ printf '%s\n' \
   > "$SNAP_SOURCES"
 ```
 
-Rounding out the release: **`PR #262` (`v0.18.2`)** landed password-history enforcement (`#192`), v1 backup re-encryption (`#196`), Noble `snapshot.ubuntu.com` exact apt pinning (`#226`), a keyed audit chain + `SECURITY.md`, multi-DC Headscale UI enhancements, K3s `MEMLOCK` + ZFS runtime offload (`f9bb8576`), and NAS `targetctl`, `frr-pythontools`, Rosenpass `sha256`, and Unbound `resolv.conf` hardening (`d054d7c6`).
+Rounding out the release: **`v0.18.2` (`991a3ea8`)** actually shipped the offline docs-bundle fixes (`020de73a`, `d07725bc`), the multi-DC Headscale mesh UI (`a42538e2`), the `node:test` serialization fix (`7b046a81`), and an `axonwall.com` submodule bump — while **`PR #262`** merged minutes *after* the tag was cut, landing password-history enforcement (`#192`), v1 backup re-encryption (`#196`), and Noble `snapshot.ubuntu.com` exact apt pinning (`#226`). Two more same-evening `main` commits sit outside both the release and the PR: K3s `MEMLOCK` + ZFS runtime offload (`f9bb8576`) and NAS `targetctl`, `frr-pythontools`, Rosenpass `sha256`, and Unbound `resolv.conf` hardening (`d054d7c6`, which also touched `SECURITY.md`).
 
 ---
 
@@ -86,16 +87,16 @@ A major cross-repo sprint connected **`Tekromancy/watchtalk`** (`server v0.7.0` 
 ![Isometric cutaway illustration of a dark glass sovereign voice relay where a glowing watch disc beams turquoise acoustic rings through a geometric mesh sphere into a multi-chamber obsidian server core beside a golden cryptographic key and copper radio coil](/img/2026-12-08-wrist-to-mesh-sovereign-voice.jpg)
 
 - **Standalone Wear OS (`wearos v0.2.0`) & Full-Duplex Barge-In:** Built in Kotlin for direct watch-to-server streaming over `pcm_s16le` and `20 ms opus` with hardware Acoustic Echo Cancellation (`VOICE_COMMUNICATION`), instant `playback.clear` barge-in, Android Keystore credential storage, an on-watch Switchyard routing tier selector (`auto`, `fast-local`, `code-specialist`, `heavy-reasoning`, `frontier-verified`), and live `Local · $0.00` vs. `Cloud · <model>` status badges driven by `agent.route` wire events.
-- **Multi-Tenant Server + Sovereign Eluvix Pipeline (`server v0.7.0`, `430` integration tests):** `watchtalk_server/tenants.py` isolates each LDAP user's SQLite chat logs, voicemails, recordings, settings, and scoped `elx_` keys behind SHA-256 hashed Watch device tokens, while `watchtalk_server/eluvix.py` pipes STT, `soxr` `24 kHz` TTS, and streaming LangChain completions through Eluvix Switchyard (`x-eluvix-session` `PrefixRadixTree` KV affinity + `/api/v1/memory` episodic sync).
+- **Multi-Tenant Server + Sovereign Eluvix Pipeline (`server v0.7.0`):** `watchtalk_server/tenants.py` isolates each user's settings, Eluvix keys, chats, voicemails, recordings, and check-ins behind SHA-256 hashed Watch device tokens, while `watchtalk_server/eluvix.py` pipes STT, `soxr` `24 kHz` TTS, and streaming LangChain completions through Eluvix Switchyard (`x-eluvix-session` `PrefixRadixTree` KV affinity + `/api/v1/memory` episodic sync).
 - **1-Step Mesh Pairing & Headscale `v0.29` Route Fixes (`VoxNexus` + `DeckNexus`):** `VoxNexus` adds a 6-character one-time pairing portal (`POST /pair`) that provisions both Headscale mesh (`100.64.0.0/10`) and split-horizon WAN routes onto the watch in a single tap. Meanwhile, **`DeckNexus/decknexus`** (`32181ee`, `4d2c7d7`) added per-device quarantine/block controls, an admin fleet view, and updated Headscale route inspection to read from `/api/v1/node` for **Headscale `v0.29`** compatibility with strict `403` and empty-user guards.
 
 ![Dual-panel diagram showing the 4-layer WatchTalk, VoxNexus, DeckNexus, and Eluvix Switchyard voice mesh stack on the left, and modular virtqemud Q35/sVirt invariants plus the XIAO_ESP32S3 CDCOnBoot LoRa RF bench fix on the right](/img/2026-12-08-voice-mesh-virtqemud-lora.svg)
 
 ---
 
-## 4. Modular `virtqemud` Migration Deep Dive (`Tekromancy/blog` `5b0038a`)
+## 4. Modular `virtqemud` Migration Deep Dive (`Tekromancy/blog` `21784d3`)
 
-Following up on Axonwall's four-phase `libvirt` migration, a new deep-dive draft in **`Tekromancy/blog` (`5b0038a`)** validated every edge case of migrating raw KVM/QEMU fleets onto split modular **`virtqemud`** against `libvirt 12.8.0`'s RelaxNG `domain.rng` schema (`virt-xml-validate`):
+Following up on Axonwall's four-phase `libvirt` migration, a deep-dive in **`Tekromancy/blog`** that went live Dec 7 (`21784d3`) validated every edge case of migrating raw KVM/QEMU fleets onto split modular **`virtqemud`** against `libvirt 12.8.0`'s RelaxNG `domain.rng` schema (`virt-xml-validate`):
 
 1. **Never Inject `-fw_cfg` via `<qemu:commandline>`:** Custom argv taints the domain (`VIR_DOMAIN_TAINT_CUSTOM_ARGV`) and blinds `virSecurityManagerSetAllLabel()`, causing AppArmor (`virt-aa-helper`) and SELinux (`svirt_t`) to block QEMU with **`EACCES`**. Native **`<sysinfo type='fwcfg'>`** passes schema validation cleanly so `sVirt` labels the staged bootstrap files automatically:
 
@@ -107,7 +108,7 @@ Following up on Axonwall's four-phase `libvirt` migration, a new deep-dive draft
 ```
 
 2. **Freeze `pc-q35` PCIe Root-Port Buses:** Auto-allocated PCIe slots shift when you later add `virtio-rng` or a serial port, causing guest `udev` `net_id` to rename `enp1s0` to `enp2s0` and break interface-pinned `nftables` rules. Pinning explicit root-port bus addresses keeps guest NIC names invariant.
-3. **Router Data-Plane & Quiesce Rules:** Clamp `vhost` `queues <= vcpu` (exceeding `vcpu` aborts QEMU startup), bind `io_uring` + dedicated `iothreads` with `cache='none'`, disable `<memballoon model='none'/>` so host pressure never reclaims `nf_conntrack` pages, preserve `VARS.fd`, and poll `/proc/<pid>` until the legacy QEMU PID exits before `virsh start` touches `virtlockd` locks.
+3. **Router Data-Plane & Quiesce Rules:** Clamp `vhost` `queues <= vcpu` as a rule — extra queue pairs sit idle (the guest activates one pair per online CPU) while burning MSI-X vectors and host tap queues — bind `io_uring` + dedicated `iothreads` with `cache='none'`, disable `<memballoon model='none'/>` so host pressure never reclaims `nf_conntrack` pages, preserve `VARS.fd`, and poll `/proc/<pid>` until the legacy QEMU PID exits before `virsh start` touches `virtlockd` locks.
 
 ---
 

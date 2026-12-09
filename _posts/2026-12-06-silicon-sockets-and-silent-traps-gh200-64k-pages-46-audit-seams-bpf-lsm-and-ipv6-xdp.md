@@ -1,6 +1,6 @@
 ---
 title: "When the Kernel Calls Your Bluff: GH200 64 KiB Pages, Invisible GUP Pins, 46 Audit Seams, BPF-LSM Container Locks, and IPv6 XDP Invariants"
-published: false
+published: true
 layout: post
 disqus: yes
 fbcomments: no
@@ -15,7 +15,7 @@ tags:
   - kubernetes
   - ipv6
 photo_url: /img/2026-12-06-silicon-sockets-silent-traps-banner.jpg
-description: "A 24-hour systems-engineering dispatch: auditing vLLM V1 tiered offloading on live NVIDIA Grace Hopper GH200 silicon (catching invisible pin_user_pages GUP accounting, 25% ARM64 64 KiB /dev/shm padding waste, flat overlayfs O_DIRECT writes, and 2,996 tok/s FP8 vs. 17.2 GiB NVFP4+C2C tradeoffs); merging all 46 Eluvix security audit fixes and shipping 9 silicon-driven AI router upgrades; resolving six Linux edge kernel and daemon collisions including lxcbr0 wildcard DHCP, BPF-LSM blocking runc, Debian 13 SSSD status 17, and 0-byte DNSSEC trust anchors; landing honest Kubernetes KEDA/Velero/Prometheus/Spin Wasm plumbing; and codifying RFC 4890 IPv6 and XDP extension-header invariants."
+description: "A 24-hour systems-engineering dispatch: auditing vLLM V1 tiered offloading on live NVIDIA Grace Hopper GH200 silicon (catching invisible pin_user_pages GUP accounting, 25% ARM64 64 KiB /dev/shm padding waste, flat overlayfs O_DIRECT writes, and 2,996 tok/s FP8 vs. 16.8 GiB NVFP4+C2C tradeoffs); merging the 46-finding Eluvix security audit batch (45 fixed, one left open); resolving six Linux edge kernel and daemon collisions including lxcbr0 wildcard DHCP, BPF-LSM blocking runc, Debian 13 SSSD status 17, and 0-byte DNSSEC trust anchors; landing honest Kubernetes KEDA/Velero/Prometheus/Spin Wasm plumbing; and codifying RFC 4890 IPv6 and XDP extension-header invariants."
 ---
 
 Abstractions sound spotless in architecture slides. **Then the Linux kernel calls your bluff.**
@@ -56,41 +56,31 @@ aligned_chunk = ((raw_chunk + BLOCK_SIZE_ALIGNMENT - 1) // BLOCK_SIZE_ALIGNMENT)
 ### Safetensors Dissection, `1,144×` Activation Spikes & `FP8` vs. `NVFP4`
 
 Inspecting raw `.safetensors` binary headers across cached frontier checkpoints also dismantled the `"35B FP8 ≈ 33 GiB"` rule of thumb:
-- A `35B` `"FP8"` MoE checkpoint actually spans **`56.03 GiB`** on disk (`59.56 GiB` HBM3 resident): **`30.00 GiB`** of `128×128` `F8_E4M3` routed experts, **`19.07 GiB`** of `FP8` Per-Layer Embedding n-gram lookup tables (`ple_ngram`), and **`6.19 GiB` across `809` modules kept in full `BF16`** (`self_attn`, `linear_attn`, router gates, vision, and embeddings). Larger hybrid MoEs scale up to **`305.79 GiB`** (`290.25 GiB` `FP8` experts + `12.90 GiB` `BF16`) and **`475.25 GiB`** (mixing `32×32` `UE8M0` `MXFP8` attention with `253.13 GiB` `FP4` routed experts and `21.95 GiB` of `F8_E8M0` scale overhead).
+- A `35B` `"FP8"` MoE checkpoint actually spans **`56.03 GiB`** on disk (`58.17 GiB` HBM3 resident): **`30.75 GiB`** of `128×128` `F8_E4M3` routed experts, **`19.07 GiB`** of `FP8` Per-Layer Embedding n-gram lookup tables (`ple_ngram`), and **`6.19 GiB` across `809` modules kept in full `BF16`** (`self_attn`, `linear_attn`, router gates, vision, and embeddings). Larger hybrid MoEs scale up to **`305.79 GiB`** (`290.25 GiB` `FP8` experts + `12.90 GiB` `BF16`) and **`475.25 GiB`** (mixing `32×32` `UE8M0` `MXFP8` attention with `253.13 GiB` `FP4` routed experts and `21.95 GiB` of `F8_E8M0` scale overhead).
 - Quantizing real `BF16` attention and shared-expert matrices directly on Grace cores confirmed **`128×128` `FP8` holds a `+11.0 dB` SQNR lead (`12.5×` lower MSE)** over `NVFP4` (`31.57–31.61 dB` vs. `20.54–20.62 dB`). Even more telling, injecting a real **`1,144×` Token-0 BOS `SiLU_and_Mul` activation sink** into a `64 × 4096` batch caused per-tensor dynamic `FP8` to drop `5.49 dB` and **flush `6.6%` of non-zero activations to `0.0`**, whereas **`1×128` token-group dynamic `FP8`** quarantined the outlier to one tile and preserved **`31.80 dB` (`0.0%` zeroed)** across tokens `1..63`.
 
-![Dual-panel empirical chart contrasting measured GH200 benchmarks on the left (64K padding efficiency, XFS vs overlayfs O_DIRECT scaling, 17.1x 88K prefix TTFT speedup, and 2,996 tok/s FP8 vs NVFP4+C2C crossover) against 56.03 GiB safetensors anatomy and 9 silicon-driven router upgrades on the right](/img/2026-12-06-gh200-benchmarks-and-alignment.svg)
+![Dual-panel empirical chart contrasting measured GH200 benchmarks on the left (64K padding efficiency, XFS vs overlayfs O_DIRECT scaling, 17.1x 88K prefix TTFT speedup, and 2,996 tok/s FP8 vs NVFP4+C2C crossover) against 56.03 GiB safetensors anatomy on the right](/img/2026-12-06-gh200-benchmarks-and-alignment.svg)
 
-End-to-end through **Eluvix** across four co-resident engines occupying **`96.68 / 97.87 GiB` (`98.8%`)** of HBM3, two complementary sweet spots emerged:
+End-to-end through **Eluvix** across four co-resident engines occupying **`94.41 / 95.58 GiB` (`98.8%`)** of HBM3, two complementary sweet spots emerged:
 1. **Native Hopper `SM90` `128×128` `FP8` (`W8A8` + `NVFP4` KV, `MTP=3`):** Delivers **`45.5–47.5K` prefill tok/s**, slashes an **`88,380`-token** prompt TTFT from **`1,941.4 ms` cold to `113.5 ms` warm (`17.1×` faster)**, scales to **`2,996.3 tok/s` aggregate (`7.22 tok/J` at `415.3 W`)** at `C = 16`, and sweeps a 5-task deterministic engineering suite (`5/5`) in **`6.98 s`** total.
-2. **`NVFP4` (`W4A16`) + `900 GB/s` NVLink-C2C MoE Expert Spill (`17.22 GiB` HBM):** Cuts HBM3 footprint **`3.46×`** and streams **`58.0–71.9 tok/s`** (`40–78×` faster than `0.74–1.47 tok/s` dense PCIe Gen5 UVA!). Yet because lower precision lengthens `<think>` verification chains while `W4A16` + C2C runs slower per token, the 5-task reasoning suite slowed **`15.3×` (`107.08 s`)**—proving why L7 complexity routing belongs in front of heterogeneous GPUs.
+2. **`NVFP4` (`W4A16`) + `900 GB/s` NVLink-C2C MoE Expert Spill (`16.82 GiB` HBM):** Cuts HBM3 footprint **`3.46×`** and streams **`58.0–71.9 tok/s`** (`40–97×` faster than `0.74–1.47 tok/s` dense PCIe Gen5 UVA!). Yet because lower precision lengthens `<think>` verification chains while `W4A16` + C2C runs slower per token, the 5-task reasoning suite slowed **`15.3×` (`107.08 s`)**—proving why L7 complexity routing belongs in front of heterogeneous GPUs.
 
 ---
 
-## 2. Merging All 46 Audit Fixes & Nine Silicon-Driven Upgrades in `Eluvixrouter/eluvix`
+## 2. Merging the 46-Finding Audit Batch in `Eluvixrouter/eluvix`
 
-Yesterday we highlighted the Paperclip adapter fixes (`fac5a4c`); over the past 24 hours, **`Eluvixrouter/eluvix`** merged the full **`fix/all-46-audit-findings` PR #59 (`+2,057 / -373` across 86 files, 4 commits)**—covering Deployment/Helm/Sandbox (`f3364b9`), Web Apps (`b23a9ae`), and Router-Core (`2256327`):
+Yesterday we highlighted the Paperclip adapter fixes (`fac5a4c`); over the past 24 hours, **`Eluvixrouter/eluvix`** merged **`fix/all-46-audit-findings` PR #59 (`+2,057 / -373` across 86 files, 4 fix commits plus a merge-back from main)**—covering Deployment/Helm/Sandbox (`f3364b9`), Web Apps (`b23a9ae`), and Router-Core (`2256327`). The honest score is **45 of 46 fixed or partially fixed**: L9, an OpenCode port race with no auth flag on stock `opencode serve`, was explicitly left open:
 
 - **Deployment & Sandbox Hardening (`H1`, `M12–M16`, `L20–L25`):** Fail-closed sandbox boundary, non-root `USER node` across simulation containers, fail-closed production ingress, chart-managed Secrets, pinned Ollama `0.40.16`, Compose resource limits, `runAsNonRoot` + `NetworkPolicy` Helm defaults, tightened `k3d` NodePorts (`30000–32767`), `.env*` `.dockerignore` hygiene, and `timingSafeEqual` checks in simulation servers.
 - **Web Apps & Router-Core (`H2`, `M1–M3`, `M7–M11`, `L1–L6`, `L11–L19`):** In-handler tool auth, strict readonly blocks, `requiredScope` enforcement on chat/memory/export/eval routes, DNS-aware chat SSRF validation, `10 MB` upstream body caps, resolved `SecretRef`s across all harness forwarders, `CLAUDE_MEM_LOCAL_API_TOKEN` added to the child-env denylist, and strict `identity.ok` checks.
 
-Even better: PR #59 explicitly documented its remaining **`H2`/`M7` connect-time DNS pinning caveat**—and an immediate **9-enhancement architectural sprint** (verified across **688 passing `@eluvix/router-core` tests** across 63 active files + **272/272 `nextjs` tests** + clean `nextjs` and `githubio` production builds with **zero Turbopack warnings**) closed that caveat while turning every GH200 empirical finding into first-class router infrastructure:
-
-1. **Socket-Pinned DNS Fetch (`pinned-fetch.ts`):** Resolves `dns.lookup(hostname, { all: true })` once per hop, rejects any blocked/IMDS/link-local IP, and connects TCP/TLS sockets directly to the validated IP via `createConnection` (preserving TLS `servername` SNI) with same-origin-only redirect traversal—eliminating DNS-rebinding TOCTOU completely.
-2. **ETTC Latency Prediction & `<think>` Normalization (`ettc.ts`):** Tracks per-upstream EWMA TTFT, decode `tok/s`, and reasoning-token amplification, emits `x-eluvix-ettc-ms`, and normalizes `reasoning_effort: 'none'` to `chat_template_kwargs.enable_thinking = false` on vLLM/SGLang (so reasoning tokens don't stall simple turns).
-3. **Block-Boundary Prefix-Cache Radix Router (`prefix-radix.ts`):** Replaces whole-prompt string matching with a `256`-character (~64-token) chunk radix tree under `switchyard.kvPrefixAffinity`, promoting warm upstreams (`hitRatio >= 0.25`) and emitting `x-eluvix-kv-radix-hit-ratio`.
-4. **First-Class `llama.cpp` Engine & Node (`llamacpp.ts` + `LlamaCppNode.tsx`):** Adds `/slots` KV/queue telemetry polling, `/props` model fallback discovery, launch-script compilation, and `LLAMACPP_CONTEXT_SQUEEZE` diagnostics across Next.js, Desktop, and static docs.
-5. **Zero-VRAM `.safetensors` Header Inspector (`safetensors-inspector.ts`):** Exposes admin-gated `POST /api/v1/vllm/inspect-checkpoint` so operators see exact `FP8`, `BF16`, `PLE`, and scale footprints before allocating HBM.
-6. **ARM64 `64K` `block_size: 64`, `FSOffloadingSpec` & Host `Shmem`/Power Gauges:** Wires `blockSize: 64`, native `FSOffloadingSpec` (`gds` vs. `posix`), `overlayfs` mount warnings, and Prometheus gauges (`eluvix_host_shmem_mib`, `eluvix_host_mem_available_mib`, `eluvix_gpu_power_watts`) straight into `/api/v1/metrics`.
-7. **Neural Classifier Sidecar (`guard.ts`):** Supports external `Qwen3Guard` / `Llama-Guard` input + output checks with `failClosed` semantics and hop-loop protection (`x-eluvix-hops`).
-8. **Zero Turbopack File-Tracing Warnings & CI Doc Guard:** Annotates dynamic runtime paths with `/*turbopackIgnore: true*/` and enforces `node scripts/doc-claims-check.mjs` in CI (**`55` routes, `55` `X-Eluvix-*` headers verified**).
-9. **Bidirectional MCP `2025-06-18` Extensions (`mcp-server.ts`):** Adds `resources/templates/list` (`eluvix://route-explain/{prompt}`), live telemetry/spend/redacted-topology resources, and `sampling/createMessage`.
+PR #59 was also explicit about what it did *not* do: the **`H2`/`M7` connect-time DNS pinning caveat** remains open — validation is DNS-aware, but the fetch still doesn't dial the validated IP, so the TOCTOU follow-up is outstanding — and no build or test run was done on the fixes before merge, leaving CI as the real gate.
 
 ---
 
-## 3. Six Linux Edge & Kernel Collisions (`v0.17.0`–`v0.17.2` + `58/66` Audit Close-Out)
+## 3. Six Linux Edge & Kernel Collisions (`v0.17.0`–`v0.17.3` + `58/66` Audit Close-Out)
 
-While Eluvix hardened the AI routing layer, **`axonwall/axonwall`** cut **`v0.17.0` (`cba8d0df`), `v0.17.1` (`00b4607a`), and `v0.17.2` (`41d7e10c`)**, closed the final 8 verified issues from its November security audit in **PR #258 (`58/66` closed, `docs/audit-closeout.md`)**, and cleared a deep-dive multi-subsystem bug hunt (**386 `@axonwall/lib` tests, 140 controller tests, 173 UI tests, and full Go `axonwalld` / `ebpf` / `engine` suites green**).
+While Eluvix hardened the AI routing layer, **`axonwall/axonwall`** cut **`v0.17.0` (`f7c6a621`), `v0.17.1` (`00b4607a`), `v0.17.2` (`41d7e10c`), and `v0.17.3` (`608309f1`, tagged 08:05 CST — just inside this devlog's window)**, closed the final 8 verified issues from its November security audit in **PR #258 (`58/66` closed, `docs/audit-closeout.md`)**, and cleared a deep-dive multi-subsystem bug hunt (**386 `@axonwall/lib` tests, 140 controller tests, 173 UI tests, and full Go `axonwalld` / `ebpf` / `engine` suites green**). `v0.17.3` also carried a small NUT UPS compiler fix, swapping `node:crypto` for a browser-safe deterministic hash (`78a0ab1f`).
 
 ![Isometric cutaway illustration of a hardened Linux kernel network and storage citadel showing a neon-cyan circular BPF-LSM security ring inspecting emerald container runtime capsules, a brass-and-turquoise switchboard deflecting an amber wildcard wave away from braided cyan DHCP lanes, and a sapphire Btrfs storage vault shielding a golden cryptographic key away from churning purple container gears](/img/2026-12-06-kernel-sockets-lsm-citadel.jpg)
 
@@ -98,11 +88,11 @@ Six kernel, socket, and daemon collisions from the past 24 hours illustrate how 
 
 1. **The `lxcbr0` `0.0.0.0:67` Hijack & `/proc/net/udp` Socket-Watcher Illusion (`16b0e574`):**
    Enabling stock `lxc-net.service` launches `dnsmasq` listening on wildcard `0.0.0.0:67`, stealing UDP `:67` before `kea-dhcp4-server` can bind physical LAN/OPT interfaces. Worse, the daemon's socket healer (`keaMissingRunningInterfaceSockets`) parsed `/proc/net/udp` for `:0043` (`67`), saw `00000000:0043`, and assumed *Kea* was listening on `*`! Fix: move LXC behind an optional `lxc` plugin (`lxc.service` without `lxc-net.service`) with Kea natively serving `10.0.3.0/24` on `lxcbr0`, and gate the wildcard check strictly on `slices.Contains(ifaces, "*")`.
-2. **BPF-LSM `restrict_bpf_load` Blocking K3s `runc` (`lsm_guard.go`, `k3s.go`):**
+2. **BPF-LSM `restrict_bpf_load` Blocking K3s `runc` (`lsm_guard.go`, `k3s.go`, `v0.17.3` `2d010f3f`):**
    On hardened nodes enforcing `lsm/bpf (BPF_PROG_LOAD)`, K3s extracts its embedded `runc` binary dynamically under `/var/lib/rancher/k3s/data/<hash>/bin/runc`. Because the inode wasn't in the static allowlist—and `k3s.service` / `k3s-agent.service` lacked `LimitMEMLOCK=infinity`—every pod stalled in `CreatePodSandbox`. Dynamic `k3s/data/*/bin/runc` + runtime path discovery (`runc`, `crun`, `lxc-start`, `tc`) paired with live `RefreshAllowlist()` around `k3s` restarts and `LimitMEMLOCK=infinity` unblocked pod sandboxes cleanly while keeping BPF enforcement active (`attached: true, degraded: false`).
 3. **Debian 13 SSSD Exit Status `17` (`sssd.go`):**
    When `sssd.conf` declares explicit `services = nss, pam, ssh`, leaving Debian 13's systemd socket-activated units (`sssd-nss.socket`, `sssd-pam.socket`, `sssd-ssh.socket`, `sssd-sudo.socket`, `sssd-autofs.socket`, `sssd-pac.socket`) enabled triggers `sssd_check_socket_activated_responders` to abort with **status `17`**. Disabling and resetting those socket units inside `disableConflictingSSSDSockets()` before restarting `sssd` eliminates the boot-time collision.
-4. **0-Byte Unbound `root.key` Recovery & Btrfs `@var_lib_rancher` Isolation (`service_ctl.go`, installers):**
+4. **0-Byte Unbound `root.key` Recovery & Btrfs `@var_lib_rancher` Isolation (`service_ctl.go`, installers, `v0.17.3` `2d010f3f`):**
    If a node hits 100% disk exhaustion during DNSSEC anchor updates, `/var/lib/unbound/root.key` can truncate to **0 bytes**—preventing `unbound` from starting even after space is reclaimed. Meanwhile, keeping `/var/lib/rancher` inside the root Btrfs `@` subvolume meant Snapper snapshots pinned stale container layers across upgrades. The daemon now runs `ensureUnboundRootKeyAt("/var/lib/unbound/root.key", "/usr/share/dns/root.key")` before `unbound` starts, while Debian/Alpine installers isolate `@var_lib_rancher` onto its own subvolume and tighten Snapper retention limits.
 5. **`UpdateUser` Pre-Existing System Group Trap (`users.go` + Users UI):**
    Editing an existing user's secondary groups failed with `cannot assign privileged or system group` whenever the account *already* belonged to a system group—and the edit UI rendered system groups as selectable options. Passing an `allowedExisting` map into `validateRequestedUserGroups` preserves legitimate pre-existing memberships while still blocking new privilege escalation, and hides system groups from the UI picker:
@@ -122,7 +112,7 @@ if (privilegedSystemGroups[g] || sysGroups[g]) && !allowedExisting[g] {
 6. **Security Audit Close-Out (`axonwall/axonwall` PR #258):**
    Closed the remaining 8 verified findings (`58/66` closed): mutating MCP tools fail closed if the audit trail isn't writable (`#211`), K3s BPF `profileId` validates against a strict allowlist before YAML rendering (`#227`), `/metrics` demands both fleet mTLS and admin token (`#228`), daemon tools cap concurrency at `2` (`#230`), dev-mode and system-socket fallback require explicit env opt-in (`#233`), telemetry DNS guards pin the validated IP without TOCTOU (`#234`), and firewall ruleset/audit trails require operator scopes rather than `mcp:telemetry:read` (`#235`) with redacted `auditMetadata` (`#236`).
 
-![Dual-panel engineering diagram comparing six Linux kernel and daemon collisions fixed in v0.17.0 to v0.17.2 on the left with honest Kubernetes operator plumbing (PR #163) and RFC 4890 IPv6 XDP invariants on the right](/img/2026-12-06-linux-edge-k8s-ipv6-matrix.svg)
+![Dual-panel engineering diagram comparing six Linux kernel and daemon collisions fixed in v0.17.0 to v0.17.3 on the left with honest Kubernetes operator plumbing (PR #163) and RFC 4890 IPv6 XDP invariants on the right](/img/2026-12-06-linux-edge-k8s-ipv6-matrix.svg)
 
 ---
 
@@ -165,7 +155,7 @@ __u32 hdr_bytes = (nexthdr == IPPROTO_AH)
 ## The Takeaway: Five Rules for When the Kernel Calls Your Bluff
 
 1. **Audit `/proc/meminfo` and OS page sizes on actual silicon:** `cudaHostRegister` hides GUP-pinned `/dev/shm` pages under `Shmem` rather than `Unevictable`, `64 KiB` ARM64 pages turn `block_size=16` into `25%` memory waste, and `overlayfs` passes `probe_o_direct()` silently while cutting store speed nearly in half.
-2. **Pin DNS to the socket, not just the validator:** Validate once, open the TCP/TLS socket straight to the resolved IP, and normalize `<think>` controls alongside ETTC latency so reasoning models don't bottleneck lightweight turns.
+2. **Validate, then pin — and name what's still open:** DNS-aware SSRF validation landed in the router, but connect-time pinning is still an explicit follow-up — a validator that never dials the validated IP leaves the TOCTOU window open, so ship the guard and say the gap out loud.
 3. **Never infer daemon health from a wildcard port alone:** Check `/proc/net/udp` `00000000:0043` against the daemon's *actual* configured interfaces, keep dynamic container runtimes (`k3s/data/*/bin/runc`) refreshed in BPF-LSM allowlists, disable conflicting socket units (`sssd-*.socket`), and separate container subvolumes from root snapshots.
 4. **Refuse synthetic green lights in cluster ops:** Leave `EnableCSI: false` when snapshots aren't backed by a real CSI `VolumeSnapshotClass`, state `3×` TSDB growth plainly when tripling Prometheus retention, and never fake `.wasm` demo images.
 5. **Respect IPv6 link-local and header-chain physics:** Separate `hoplimit 255` NDP from `hoplimit 1` MLD, guard `PMTUD` above `invalid` drops, isolate `fe80::/10` drops to `forward`, and double-check `IPPROTO_AH` stride math at XDP.
