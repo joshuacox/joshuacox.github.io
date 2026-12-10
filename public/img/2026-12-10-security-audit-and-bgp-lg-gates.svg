@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580">
+  <defs>
+    <linearGradient id="bgGate10" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060911"/>
+      <stop offset="100%" stop-color="#0c1322"/>
+    </linearGradient>
+    <pattern id="gridGate10" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#152033" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="1160" height="580" fill="url(#bgGate10)"/>
+  <rect width="1160" height="580" fill="url(#gridGate10)" opacity="0.5"/>
+  <rect x="12" y="12" width="1136" height="556" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Left Panel: DeckNexus Security Gates -->
+  <rect x="24" y="24" width="544" height="532" rx="12" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="24" y="24" width="544" height="5" rx="2.5" fill="#10b981"/>
+  <text x="44" y="56" fill="#ecfdf5" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700">DECKNEXUS HARDENED PIPELINE (F-01 → F-09)</text>
+  <text x="44" y="75" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11">DeckNexus/decknexus · commit 9e383ec · 292L security.test.ts</text>
+
+  <!-- Gate 1 -->
+  <rect x="44" y="92" width="504" height="68" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.2"/>
+  <text x="60" y="116" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">1. Edge CSRF &amp; Content-Type Gate (F-01)</text>
+  <text x="60" y="138" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Sec-Fetch-Site=same-origin · Origin match · application/json (0 node:*)</text>
+  <rect x="294" y="160" width="4" height="14" fill="#10b981"/>
+  <polygon points="296,180 289,171 303,171" fill="#10b981"/>
+
+  <!-- Gate 2 -->
+  <rect x="44" y="180" width="504" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+  <text x="60" y="204" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">2. Bounded Sliding-Window Limiter (F-07)</text>
+  <text x="60" y="226" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">SlidingWindowRateLimiter (maxKeys: 10,000) + lowercase LDAP uid</text>
+  <rect x="294" y="248" width="4" height="14" fill="#10b981"/>
+  <polygon points="296,268 289,259 303,259" fill="#10b981"/>
+
+  <!-- Gate 3 -->
+  <rect x="44" y="268" width="504" height="68" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="60" y="292" fill="#fffbeb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">3. Strict Session &amp; Live Revocation (F-03)</text>
+  <text x="60" y="314" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="10.5">SameSite=Strict · revokedJtis (10K cap) · userRevokedBeforeMs + 30s LDAP TTL</text>
+  <rect x="294" y="336" width="4" height="14" fill="#10b981"/>
+  <polygon points="296,356 289,347 303,347" fill="#10b981"/>
+
+  <!-- Gate 4 -->
+  <rect x="44" y="356" width="504" height="72" rx="8" fill="#111827" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="60" y="380" fill="#faf5ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">4. Serialized Quarantine &amp; Enrollment Quotas (F-04 / F-05)</text>
+  <text x="60" y="401" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="10.5">withDeviceStateLock() atomic rename · blocks self-delete re-enroll</text>
+  <text x="60" y="417" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10.5">Counts unused pre-auth keys toward maxDevicesPerUser; reusable forced off</text>
+  <rect x="294" y="428" width="4" height="14" fill="#10b981"/>
+  <polygon points="296,448 289,439 303,439" fill="#10b981"/>
+
+  <!-- Gate 5 -->
+  <rect x="44" y="448" width="504" height="88" rx="8" fill="#064e3b" fill-opacity="0.32" stroke="#10b981" stroke-width="1.4"/>
+  <text x="60" y="472" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">5. Least-Privilege &amp; Systemd Sandbox (F-02/F-06/F-08/F-09)</text>
+  <text x="60" y="494" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10.5">ldaps:// enforced off-loopback · SSH keys flag default false + ANSI strip</text>
+  <text x="60" y="514" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10">Masked AI key · NoNewPrivileges=true · ProtectSystem=strict · UMask 0077</text>
+
+  <!-- Right Panel: BGP Looking Glass -->
+  <rect x="592" y="24" width="544" height="532" rx="12" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="592" y="24" width="544" height="5" rx="2.5" fill="#06b6d4"/>
+  <text x="612" y="56" fill="#ecfeff" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700">BGP LOOKING GLASS ARGV-ONLY ENGINE</text>
+  <text x="612" y="75" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11">axonwalld/engine/looking_glass.go · Zero Shell Invocation</text>
+
+  <!-- LG Step 1 -->
+  <rect x="612" y="92" width="504" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+  <text x="628" y="116" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">1. Dual Access Surface (Operator + Public /lg)</text>
+  <text x="628" y="138" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Authenticated Console Workbench + optional rate-limited /api/v1/public/lg</text>
+  <rect x="862" y="160" width="4" height="14" fill="#06b6d4"/>
+  <polygon points="864,180 857,171 871,171" fill="#06b6d4"/>
+
+  <!-- LG Step 2 -->
+  <rect x="612" y="180" width="504" height="72" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.2"/>
+  <text x="628" y="204" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">2. Strict netip + Family Match + Flag Injection Guard</text>
+  <text x="628" y="225" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="10.5">netip.ParsePrefix / ParseAddr enforces strict IPv4 or IPv6 parity</text>
+  <text x="628" y="241" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10.5">Rejects any target starting with "-" before argv assembly</text>
+  <rect x="862" y="252" width="4" height="14" fill="#06b6d4"/>
+  <polygon points="864,272 857,263 871,263" fill="#06b6d4"/>
+
+  <!-- LG Step 3 -->
+  <rect x="612" y="272" width="504" height="72" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="628" y="296" fill="#fffbeb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">3. Bounded AS-Path &amp; BGP Community Regexes</text>
+  <text x="628" y="317" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="10.5">AS-Path: ^[0-9_^$*()|+?.\[\] -]{1,64}$ (no shell metachars)</text>
+  <text x="628" y="333" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10">Communities: ASN:VAL | no-export | no-advertise | local-AS | graceful-shutdown</text>
+  <rect x="862" y="344" width="4" height="14" fill="#06b6d4"/>
+  <polygon points="864,364 857,355 871,355" fill="#06b6d4"/>
+
+  <!-- LG Step 4 -->
+  <rect x="612" y="364" width="504" height="82" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+  <text x="628" y="388" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">4. Zero-Shell exec.CommandContext() Argv Allowlist</text>
+  <text x="628" y="409" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="10.5">vtysh -c "show bgp ipv4/ipv6 unicast ..." | "show rpki ..."</text>
+  <text x="628" y="429" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10.5">ping -n -c 4 -W 2 -- &lt;target&gt; · traceroute -n -m 20 · mtr -n -r -c 5</text>
+  <rect x="862" y="446" width="4" height="14" fill="#06b6d4"/>
+  <polygon points="864,466 857,457 871,457" fill="#06b6d4"/>
+
+  <!-- LG Step 5 -->
+  <rect x="612" y="466" width="504" height="70" rx="8" fill="#164e63" fill-opacity="0.35" stroke="#06b6d4" stroke-width="1.4"/>
+  <text x="628" y="492" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">5. Hard Read-Only Execution Resource Caps</text>
+  <text x="628" y="516" fill="#a5f3fc" font-family="ui-monospace, monospace" font-size="11">15s context deadline · 512 KiB stdout/stderr cap · JSON-safe response</text>
+</svg>

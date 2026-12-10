@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580">
+  <defs>
+    <linearGradient id="bgMux10" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a13"/>
+      <stop offset="100%" stop-color="#0e1526"/>
+    </linearGradient>
+    <pattern id="gridMux10" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#162135" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="1160" height="580" fill="url(#bgMux10)"/>
+  <rect width="1160" height="580" fill="url(#gridMux10)" opacity="0.5"/>
+  <rect x="12" y="12" width="1136" height="556" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Left Panel: Single-Binary tsnet Multi-Tailnet Muxer -->
+  <rect x="24" y="24" width="544" height="532" rx="12" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="24" y="24" width="544" height="5" rx="2.5" fill="#a855f7"/>
+  <text x="44" y="56" fill="#faf5ff" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700">SINGLE-BINARY GO TSNET MULTI-TAILNET MUXER</text>
+  <text x="44" y="75" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="11">Longest-prefix CIDR routing · PAC isInNet() · Zero kernel TUN conflict</text>
+
+  <!-- Client Row -->
+  <rect x="44" y="92" width="504" height="58" rx="8" fill="#111827" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="296" y="116" text-anchor="middle" fill="#f0f9ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">Workstation Clients: Browser (PAC) · SSH ProxyCommand · CLI</text>
+  <text x="296" y="136" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10.5">GeneratePAC emits isInNet(host, net, mask) for private subnets</text>
+
+  <rect x="294" y="150" width="4" height="16" fill="#a855f7"/>
+  <polygon points="296,172 289,163 303,163" fill="#a855f7"/>
+
+  <!-- Router / Unified Proxy -->
+  <rect x="44" y="172" width="504" height="90" rx="8" fill="#3b0764" fill-opacity="0.45" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="296" y="198" text-anchor="middle" fill="#faf5ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Unified Local Proxy + Router.Resolve()</text>
+  <text x="296" y="220" text-anchor="middle" fill="#e9d5ff" font-family="ui-monospace, monospace" font-size="11">1. Match hostname suffix → 2. netip.ParsePrefix longest-prefix CIDR</text>
+  <text x="296" y="242" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10.5">0600 atomic TOML persistence · duplicate-CIDR conflict rejection</text>
+
+  <!-- Fan out to 3 tsnet instances -->
+  <rect x="120" y="262" width="4" height="22" fill="#10b981"/>
+  <polygon points="122,290 115,281 129,281" fill="#10b981"/>
+  <rect x="294" y="262" width="4" height="22" fill="#06b6d4"/>
+  <polygon points="296,290 289,281 303,281" fill="#06b6d4"/>
+  <rect x="468" y="262" width="4" height="22" fill="#f59e0b"/>
+  <polygon points="470,290 463,281 477,281" fill="#f59e0b"/>
+
+  <!-- tsnet A -->
+  <rect x="44" y="290" width="156" height="106" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.3"/>
+  <text x="122" y="316" text-anchor="middle" fill="#ecfdf5" font-family="ui-monospace, monospace" font-size="12" font-weight="700">tsnet.Server A</text>
+  <text x="122" y="338" text-anchor="middle" fill="#6ee7b7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Headscale Org A</text>
+  <text x="122" y="360" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Own wireguard-go</text>
+  <text x="122" y="378" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Isolated netstack</text>
+
+  <!-- tsnet B -->
+  <rect x="218" y="290" width="156" height="106" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.3"/>
+  <text x="296" y="316" text-anchor="middle" fill="#ecfeff" font-family="ui-monospace, monospace" font-size="12" font-weight="700">tsnet.Server B</text>
+  <text x="296" y="338" text-anchor="middle" fill="#67e8f9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Headscale Lab B</text>
+  <text x="296" y="360" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Separate identity</text>
+  <text x="296" y="378" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Cookie-jar API sync</text>
+
+  <!-- tsnet C -->
+  <rect x="392" y="290" width="156" height="106" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="470" y="316" text-anchor="middle" fill="#fffbeb" font-family="ui-monospace, monospace" font-size="12" font-weight="700">tsnet.Server C</text>
+  <text x="470" y="338" text-anchor="middle" fill="#fcd34d" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Edge / Staging C</text>
+  <text x="470" y="360" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Dedicated state dir</text>
+  <text x="470" y="378" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Zero root TUN req</text>
+
+  <!-- Divider + Host Coexistence Rail -->
+  <rect x="44" y="416" width="504" height="2" rx="1" fill="#334155"/>
+  <rect x="44" y="436" width="504" height="100" rx="8" fill="#064e3b" fill-opacity="0.28" stroke="#10b981" stroke-width="1.3"/>
+  <text x="296" y="464" text-anchor="middle" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">Host Primary tailscale0 Kernel TUN Untouched</text>
+  <text x="296" y="488" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="11">Default route, MagicDNS &amp; /etc/resolv.conf remain owned by primary daemon</text>
+  <text x="296" y="510" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10.5">Secondary tailnets stay strictly scoped to userspace sockets &amp; PAC rules</text>
+
+  <!-- Right Panel: PPv2 + SCM_RIGHTS + K3s RWO -->
+  <rect x="592" y="24" width="544" height="532" rx="12" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="592" y="24" width="544" height="5" rx="2.5" fill="#f59e0b"/>
+  <text x="612" y="56" fill="#fffbeb" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700">DUAL-STAGE HAPROXY SCM_RIGHTS + K3S RWO</text>
+  <text x="612" y="75" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="11">Zero-RST listener handoff · 28B binary PPv2 · K3s RWO Recreate</text>
+
+  <!-- HAProxy Stage 1 -->
+  <rect x="612" y="92" width="504" height="56" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="864" y="116" text-anchor="middle" fill="#fef3c7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">Stage 1 :443 L4 TCP Mux (req.ssl_sni · Zero Keys Loaded)</text>
+  <text x="864" y="135" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="10.5">Splits acme-tls/1 ALPN, raw L4 passthrough, and local termination</text>
+
+  <rect x="734" y="148" width="4" height="16" fill="#06b6d4"/>
+  <polygon points="736,170 729,161 743,161" fill="#06b6d4"/>
+  <rect x="994" y="148" width="4" height="16" fill="#10b981"/>
+  <polygon points="996,170 989,161 1003,161" fill="#10b981"/>
+
+  <rect x="612" y="170" width="244" height="72" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.2"/>
+  <text x="734" y="194" text-anchor="middle" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">L4 Passthrough + PPv2</text>
+  <text x="734" y="213" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="10.5">send-proxy-v2 (28B header)</text>
+  <text x="734" y="230" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">End-to-end mTLS/SPKI intact</text>
+
+  <rect x="872" y="170" width="244" height="72" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.2"/>
+  <text x="994" y="194" text-anchor="middle" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">Stage 2: abns@https_term</text>
+  <text x="994" y="213" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10.5">accept-proxy strict-sni</text>
+  <text x="994" y="230" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">crt-list stops fallback leaks</text>
+
+  <!-- SCM_RIGHTS badge -->
+  <rect x="612" y="254" width="504" height="58" rx="8" fill="#451a03" fill-opacity="0.45" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="864" y="278" text-anchor="middle" fill="#fef3c7" font-family="ui-monospace, monospace" font-size="12" font-weight="700">expose-fd listeners → AF_UNIX sendmsg(SCM_RIGHTS) Reload</text>
+  <text x="864" y="298" text-anchor="middle" fill="#fcd34d" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Transfers live kernel sk_ack_backlog FDs without RSTing waiting SYNs</text>
+
+  <!-- Divider -->
+  <rect x="612" y="330" width="504" height="2" rx="1" fill="#334155"/>
+  <text x="612" y="356" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="13" font-weight="700">K3S HELM ROLLOUT LESSONS (VOICE SERVER &amp; PORTAL)</text>
+
+  <!-- Red Trap Box -->
+  <rect x="612" y="370" width="244" height="166" rx="8" fill="#450a0a" fill-opacity="0.45" stroke="#ef4444" stroke-width="1.3"/>
+  <text x="734" y="396" text-anchor="middle" fill="#fecaca" font-family="ui-monospace, monospace" font-size="12" font-weight="700">ROLLOUT DEADLOCKS</text>
+  <text x="626" y="422" fill="#fca5a5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">1. RollingUpdate + RWO PVC:</text>
+  <text x="626" y="440" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10">Old pod locks 2Gi disk; new</text>
+  <text x="626" y="455" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10">pod stalls forever pending</text>
+  <text x="626" y="482" fill="#fca5a5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">2. localhost Registry Pulls:</text>
+  <text x="626" y="500" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10">Worker nodes hit ErrImagePull</text>
+  <text x="626" y="515" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10">without cluster-routable host</text>
+
+  <!-- Emerald Fix Box -->
+  <rect x="872" y="370" width="244" height="166" rx="8" fill="#064e3b" fill-opacity="0.32" stroke="#10b981" stroke-width="1.4"/>
+  <text x="994" y="396" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="12" font-weight="700">HARDENED FIXES</text>
+  <text x="886" y="422" fill="#a7f3d0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">1. strategy: Recreate</text>
+  <text x="886" y="440" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10">Cleanly unmounts RWO PVC</text>
+  <text x="886" y="455" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10">before mounting successor</text>
+  <text x="886" y="482" fill="#a7f3d0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">2. Pod CIDR + uv Helm Chart</text>
+  <text x="886" y="500" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10">nftables allows 10.42.0.0/16</text>
+  <text x="886" y="515" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10">to LDAPS/gateway + drop ALL</text>
+</svg>

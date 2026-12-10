@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560">
+  <defs>
+    <linearGradient id="bgGrad10" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="50%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#070a12"/>
+    </linearGradient>
+    <pattern id="grid10" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#162033" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+
+  <rect width="1160" height="560" fill="url(#bgGrad10)"/>
+  <rect width="1160" height="560" fill="url(#grid10)" opacity="0.55"/>
+  <rect x="16" y="16" width="1128" height="528" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="42" y="54" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="20" font-weight="700" letter-spacing="0.8">24-HOUR SYSTEMS ENGINEERING PULSE — DEC 9 → DEC 10, 2026</text>
+  <text x="42" y="78" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13">DeckNexus F-01..F-09 Audit · Argv-Only BGP Looking Glass · Single-Binary tsnet Mux · PPv2 / SCM_RIGHTS &amp; K3s RWO</text>
+
+  <!-- Crisp halo rule using rects (no filtered line) -->
+  <rect x="42" y="92" width="1076" height="4" rx="2" fill="#0ea5e9" opacity="0.18"/>
+  <rect x="42" y="93" width="1076" height="2" rx="1" fill="#38bdf8" opacity="0.7"/>
+
+  <!-- Card 1: DeckNexus -->
+  <g transform="translate(42, 114)">
+    <rect width="522" height="196" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="522" height="6" rx="3" fill="#10b981"/>
+    <text x="22" y="38" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700">1. DeckNexus Merge + F-01..F-09</text>
+    <rect x="336" y="18" width="166" height="26" rx="13" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+    <text x="419" y="35" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">DeckNexus/decknexus</text>
+
+    <circle cx="28" cy="70" r="3.5" fill="#10b981"/>
+    <text x="42" y="74" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">+3,273 LOC across 57 files (a97017d + 9e383ec)</text>
+
+    <circle cx="28" cy="98" r="3.5" fill="#10b981"/>
+    <text x="42" y="102" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Closed 3 High, 5 Medium, 1 Low security findings</text>
+
+    <circle cx="28" cy="126" r="3.5" fill="#10b981"/>
+    <text x="42" y="130" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Edge CSRF, Quarantine mutex, 292L security tests</text>
+
+    <text x="22" y="168" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">REMEDIATION</text>
+    <rect x="148" y="157" width="180" height="12" rx="6" fill="#1e293b"/>
+    <rect x="148" y="157" width="180" height="12" rx="6" fill="#10b981"/>
+    <text x="342" y="168" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="12" font-weight="700">9/9 FIXED / 100%</text>
+  </g>
+
+  <!-- Card 2: Axonwall BGP Looking Glass -->
+  <g transform="translate(596, 114)">
+    <rect width="522" height="196" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="522" height="6" rx="3" fill="#06b6d4"/>
+    <text x="22" y="38" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700">2. BGP Looking Glass + v0.18.3</text>
+    <rect x="344" y="18" width="158" height="26" rx="13" fill="#164e63" stroke="#06b6d4" stroke-width="1"/>
+    <text x="423" y="35" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">axonwall/axonwall</text>
+
+    <circle cx="28" cy="70" r="3.5" fill="#06b6d4"/>
+    <text x="42" y="74" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Argv-only FRR vtysh, RPKI, ping, traceroute &amp; mtr</text>
+
+    <circle cx="28" cy="98" r="3.5" fill="#06b6d4"/>
+    <text x="42" y="102" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">719L HAProxy 443 UI + WireGuard .conf importer</text>
+
+    <circle cx="28" cy="126" r="3.5" fill="#06b6d4"/>
+    <text x="42" y="130" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">15s timeout, 512 KiB cap, strict netip validation</text>
+
+    <text x="22" y="168" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">SAFETY BOUND</text>
+    <rect x="148" y="157" width="180" height="12" rx="6" fill="#1e293b"/>
+    <rect x="148" y="157" width="180" height="12" rx="6" fill="#06b6d4"/>
+    <text x="342" y="168" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="12" font-weight="700">ZERO SHELL / 100%</text>
+  </g>
+
+  <!-- Card 3: Single-Binary tsnet Mux -->
+  <g transform="translate(42, 330)">
+    <rect width="522" height="196" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="522" height="6" rx="3" fill="#a855f7"/>
+    <text x="22" y="38" fill="#faf5ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700">3. Single-Binary tsnet Muxer</text>
+    <rect x="350" y="18" width="152" height="26" rx="13" fill="#581c87" stroke="#a855f7" stroke-width="1"/>
+    <text x="426" y="35" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">Userspace Go Mesh</text>
+
+    <circle cx="28" cy="70" r="3.5" fill="#a855f7"/>
+    <text x="42" y="74" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">N embedded tsnet.Server nodes in one Go binary</text>
+
+    <circle cx="28" cy="98" r="3.5" fill="#a855f7"/>
+    <text x="42" y="102" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Longest-prefix CIDR + browser PAC isInNet() rules</text>
+
+    <circle cx="28" cy="126" r="3.5" fill="#a855f7"/>
+    <text x="42" y="130" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Primary host tailscale0 kernel TUN left untouched</text>
+
+    <text x="22" y="168" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">COEXISTENCE</text>
+    <rect x="148" y="157" width="180" height="12" rx="6" fill="#1e293b"/>
+    <rect x="148" y="157" width="166" height="12" rx="6" fill="#a855f7"/>
+    <text x="342" y="168" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="12" font-weight="700">MULTI-NET / 0 TUN</text>
+  </g>
+
+  <!-- Card 4: PPv2, SCM_RIGHTS & K3s RWO -->
+  <g transform="translate(596, 330)">
+    <rect width="522" height="196" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="522" height="6" rx="3" fill="#f59e0b"/>
+    <text x="22" y="38" fill="#fffbeb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700">4. PPv2, SCM_RIGHTS &amp; K3s RWO</text>
+    <rect x="352" y="18" width="150" height="26" rx="13" fill="#78350f" stroke="#f59e0b" stroke-width="1"/>
+    <text x="427" y="35" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">Edge &amp; Cluster Ops</text>
+
+    <circle cx="28" cy="70" r="3.5" fill="#f59e0b"/>
+    <text x="42" y="74" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Dual-stage abns@ strict-sni + 28B binary PPv2</text>
+
+    <circle cx="28" cy="98" r="3.5" fill="#f59e0b"/>
+    <text x="42" y="102" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">AF_UNIX SCM_RIGHTS zero-RST live socket reload</text>
+
+    <circle cx="28" cy="126" r="3.5" fill="#f59e0b"/>
+    <text x="42" y="130" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Non-root Python 3.13 uv Helm + RWO Recreate</text>
+
+    <text x="22" y="168" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">RELOAD SAFETY</text>
+    <rect x="148" y="157" width="180" height="12" rx="6" fill="#1e293b"/>
+    <rect x="148" y="157" width="172" height="12" rx="6" fill="#f59e0b"/>
+    <text x="342" y="168" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="12" font-weight="700">0 DROPPED SYNS</text>
+  </g>
+</svg>
