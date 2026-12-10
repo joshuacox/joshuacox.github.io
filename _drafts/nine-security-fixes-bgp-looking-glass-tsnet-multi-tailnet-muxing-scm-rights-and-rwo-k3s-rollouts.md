@@ -87,7 +87,7 @@ Over in **`axonwall/axonwall`**, the day packed a release cut (**`v0.18.3`**, `8
 
 The newest security-conscious addition in the tree is the **`bgp-looking-glass`** plugin spanning an authenticated operator Console Workbench, an optional public read-only portal (`/lg` + rate-limited `/api/v1/public/*`), and `axonwalld/engine/looking_glass.go`.
 
-Exposing FRRouting `vtysh` and packet probes (`ping`, `traceroute`, `mtr`) to a web UI—especially an optional public Looking Glass—is historically a command-injection magnet. `BuildLookingGlassCommand()` eliminates shell parsing altogether:
+When an upstream transit router in Dallas flaps or drops reachability to your datacenter, the fastest way to separate an upstream BGP/transit fault from a local firewall or Kubernetes CNI regression is running `show bgp`, `traceroute`, and `mtr` directly from the edge. Exposing FRRouting `vtysh` and packet probes (`ping`, `traceroute`, `mtr`) to a web UI—especially an optional public Looking Glass—is historically a command-injection magnet. `BuildLookingGlassCommand()` eliminates shell parsing altogether:
 
 ```go
 func BuildLookingGlassCommand(req LookingGlassRequest) (string, []string, error) {
@@ -161,7 +161,7 @@ Packaging `watchtalk-server` (`python:3.13-slim-bookworm`, **`uv sync --frozen -
 
 1. **`RollingUpdate` + `ReadWriteOnce` PVC Deadlock:** A `Deployment` mounting a `2Gi` `ReadWriteOnce` PersistentVolumeClaim stalls permanently in `ContainerCreating` during `RollingUpdate` if both the outgoing and incoming pods schedule together or contend for the single-writer volume lock. Switching `strategy.type` to **`Recreate`** lets the old pod unmount cleanly before its replacement mounts the disk.
 2. **Loopback Registries on Multi-Node Clusters:** Pushing an image to `localhost:5001` works on the control-plane node and immediately throws `ErrImagePull` on separate worker nodes unless the registry is cluster-routable or the OCI archive is imported directly into each worker's `containerd` store.
-3. **Pod CIDR (`10.42.0.0/16`) vs. Host Firewalls & VRRP VIPs:** Once workloads leave bare-metal systemd and move into K3s pods behind `keepalived` floating VIPs, host `nftables` `input` rules allowing `ldaps://:636` or internal inference gateways must explicitly cover the Kubernetes Pod CIDR (`10.42.0.0/16`)—otherwise local TLS probes succeed on the host while pod-originated connections silently time out.
+3. **Pod CIDR (`10.42.0.0/16`) vs. Host Firewalls & VRRP VIPs:** Once workloads leave bare-metal systemd and move into K3s pods behind `keepalived` floating VIPs, host `nftables` `input` rules allowing `ldaps://:636` or internal inference gateways must explicitly cover the Kubernetes Pod CIDR (`10.42.0.0/16`)—otherwise local TLS probes succeed on the host while pod-originated connections silently time out. (And when external reachability simultaneously vanishes right after a rollout, checking an edge Looking Glass saves you from blaming your own `nftables` rules for what turns out to be an upstream router issue in Dallas!)
 
 ---
 
