@@ -2,6 +2,7 @@
 .next/
 out/
 node_modules/
+public/img/nextImageExportOptimizer/
 
 # Environment files
 .env*.local
