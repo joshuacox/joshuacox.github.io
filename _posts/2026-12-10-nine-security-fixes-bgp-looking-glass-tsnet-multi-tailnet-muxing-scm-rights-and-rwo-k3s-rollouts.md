@@ -1,6 +1,6 @@
 ---
 title: "Nine Security Fixes Before Lunch, Argv-Only BGP Looking Glass, Single-Binary tsnet Multi-Tailnet Muxing, SCM_RIGHTS Socket Passing, and K3s RWO Rollouts"
-published: false
+published: true
 layout: post
 disqus: yes
 fbcomments: no
@@ -30,7 +30,7 @@ Over the past 24 hours, every layer of the stack went through a boundary check: 
 
 First up in **`DeckNexus/decknexus`**: commit `a97017d` (`+1,664 / -31` across `20` files) merged WatchTalk device pairing (`/watches`, `/api/watches/*`), SSH key management (`/api/auth/ssh-keys`), and Sovereign AI gateway controls (`/ai`, `/api/ai`) straight into one unified identity & mesh portal.
 
-Immediately after merging features together, a full source security audit uncovered **nine concrete issues (`3 High, 5 Medium, 1 Low`)**—and commit **`9e383ec` (`+1,609 / -224` across `37` files)** closed every single one alongside a `292`-line regression suite (`security.test.ts`), pinned GitHub Actions workflows, and a locked-down non-root systemd unit (`UMask=0077`, `NoNewPrivileges=true`, `CapabilityBoundingSet=`, `ProtectSystem=strict`, `ProtectHome=yes`, `PrivateDevices=yes`, `RestrictSUIDSGID=true`, `LockPersonality=true`).
+Immediately after merging features together, a full source security audit uncovered **nine concrete issues (`3 High, 5 Medium, 1 Low`)**—and commit **`9e383ec` (`+1,608 / -223` across `37` files)** closed every single one alongside a `292`-line regression suite (`security.test.ts`), pinned GitHub Actions workflows, and a locked-down non-root systemd unit (`UMask=0077`, `NoNewPrivileges=true`, `CapabilityBoundingSet=`, `ProtectSystem=strict`, `ProtectHome=yes`, `PrivateDevices=yes`, `RestrictSUIDSGID=true`, `LockPersonality=true`).
 
 ![Isometric macro illustration of a dark obsidian crystal security fortress with glowing emerald laser barriers and brass mechanical shutters inspecting luminous cyan fiber routing pathways](/img/2026-12-10-decknexus-audit-and-looking-glass.jpg)
 
@@ -83,9 +83,9 @@ export function verifyCsrfOrigin(req: Request, cfg?: CsrfConfigInput): CsrfCheck
 
 ## 2. Argv-Only BGP Looking Glass, WireGuard `.conf` Import & `v0.18.3` (`axonwall/axonwall`)
 
-Over in **`axonwall/axonwall`**, the day packed a release cut (**`v0.18.3`**, `8c5ca081`), a `1,278`-line infrastructure batch (`0701d7ee`) adding a `719`-line **HAProxy Edge 443 SNI Console**, **`parseWireGuardConf()`** (`wg-quick` `.conf` ingestion into `WireGuardInstanceSchema`), and K3s `node-label` bundle validation, plus CI submodule fixes (`5f266c6b`) and registering the built-in `decknexus` plugin (`groupCreationPolicy=disabled` by default).
+Over in **`axonwall/axonwall`**, the day packed a release cut (**`v0.18.3`**, `8c5ca081`), a `1,278`-line infrastructure batch (`0701d7ee`) adding a `719`-line **HAProxy Edge 443 SNI Console**, **`parseWireGuardConf()`** (`wg-quick` `.conf` ingestion into `WireGuardInstanceSchema`), and K3s `node-label` bundle validation, plus CI submodule fixes (`5f266c6b`), registering `decknexus` as a default-enabled built-in plugin (`ad237521`), and pinning its `groupCreationPolicy=disabled` default (`79b3119e`).
 
-The newest security-conscious addition in the tree is the **`bgp-looking-glass`** plugin spanning an authenticated operator Console Workbench, an optional public read-only portal (`/lg` + rate-limited `/api/v1/public/*`), and `axonwalld/engine/looking_glass.go`.
+The newest security-conscious addition in the tree is the **`bgp-looking-glass`** plugin (commit `2fb20ad9`, `+1,892 / -1` across `31` files), spanning an authenticated operator Console Workbench, an optional public read-only portal (`/lg` + rate-limited `/api/v1/public/*`, 30/min by default), and `axonwalld/engine/looking_glass.go`.
 
 When an upstream transit router in Dallas flaps or drops reachability to your datacenter, the fastest way to separate an upstream BGP/transit fault from a local firewall or Kubernetes CNI regression is running `show bgp`, `traceroute`, and `mtr` directly from the edge. Exposing FRRouting `vtysh` and packet probes (`ping`, `traceroute`, `mtr`) to a web UI—especially an optional public Looking Glass—is historically a command-injection magnet. `BuildLookingGlassCommand()` eliminates shell parsing altogether:
 
@@ -128,7 +128,7 @@ Instead of wrestling with multiple network namespaces or fighting `/etc/resolv.c
 
 ![Dual-panel technical architecture diagram contrasting a single-binary Go tsnet multi-tailnet multiplexer on the left with dual-stage HAProxy SCM_RIGHTS socket passing and K3s RWO PVC rollout fixes on the right](/img/2026-12-10-tsnet-mux-and-edge-lifecycle.svg)
 
-Key architectural mechanics from implementing that userspace multiplexer pattern:
+Key architectural mechanics of that userspace multiplexer pattern:
 - **Deterministic `Router.Resolve()` Precedence:** Evaluates hostname suffixes first (`.corp-a`, `.lab-b`) and falls back to **longest-prefix CIDR matching** parsed via `netip.ParsePrefix()`, rejecting overlapping duplicate CIDRs across configured networks when saving atomic `0600` TOML configs.
 - **Zero-Touch Browser Integration (`GeneratePAC`):** Generates Proxy Auto-Config JavaScript translating IPv4 CIDRs into `isInNet(host, "<net>", "<mask>")` directives so browsers route private overlay subnets through the unified local SOCKS5/HTTP listener without touching host routing tables.
 - **Session Cookie-Jar API Automation:** Pairing directly with Headscale portal APIs lets a CLI register, enroll, and sync secondary tailnet nodes programmatically into dedicated userspace state directories—zero extra root daemons required.
@@ -139,7 +139,7 @@ Key architectural mechanics from implementing that userspace multiplexer pattern
 
 ## 4. Dual-Stage `strict-sni` HAProxy, Binary `PPv2` & `SCM_RIGHTS` Hitless Reloads (`Tekromancy/blog` `d5a4fb0`)
 
-A `778`-line systems deep dive landed in **`Tekromancy/blog` (`d5a4fb0`)** dissecting production HAProxy port-443 internals—complete with verified C (`scm_rights_reload.c`) and Go (`sni_proxyv2_test.go`) proofs:
+A `778`-line systems deep dive landed **as a draft** in **`Tekromancy/blog` (`d5a4fb0`)** — committed, not yet published — dissecting production HAProxy port-443 internals, complete with verified C (`scm_rights_reload.c`) and Go (`sni_proxyv2_test.go`) proofs:
 
 | Mechanism | Layer & Kernel Primitive | Exact Failure Prevented |
 | :--- | :--- | :--- |
@@ -153,13 +153,13 @@ Notice the kernel nuance behind `SCM_RIGHTS` reloads: even with `SO_REUSEPORT`, 
 
 ---
 
-## 5. Containerizing Voice & Portals onto K3s: `uv` Images, `Recreate` & Multi-Node Image Pulls
+## 5. Containerizing the Portal onto K3s: Non-Root Images, `Recreate` & Multi-Node Image Pulls
 
-Rounding out the last 24 hours, both real-time voice infrastructure (`Tekromancy/watchtalk`) and identity portals (`DeckNexus/decknexus`) were containerized with non-root Dockerfiles and Helm charts for K3s—alongside upstream **`Eluvixrouter/eluvix`** docs/test polish (`e020a78` + `cbf6a42` removing a duplicate `apiKey` property in `deep-harness-integration.test.ts`) and **`DeployCoop/vigilante`** committing its full `BaaRai/ARTEX` integration (`df9c3be`).
+Rounding out the last 24 hours, the DeckNexus portal shipped its K3s packaging — a non-root multi-stage Dockerfile (`USER 1000:1000`) and a full Helm chart — inside the same Axonwall commit that delivered the Looking Glass (`2fb20ad9`), alongside upstream **`Eluvixrouter/eluvix`** vLLM offload and recipes work (`e020a78` — `vllm-offload.ts` +164/-20, `vllm-recipes.ts`) plus a duplicate-`apiKey` test fix (`cbf6a42`) and **`DeployCoop/vigilante`** committing its full `BaaRai/ARTEX` integration (`df9c3be`).
 
-Packaging `watchtalk-server` (`python:3.13-slim-bookworm`, **`uv sync --frozen --no-dev`**, UID `1000`, `capabilities.drop: [ALL]`, long-lived WebSocket ingress annotations `proxy-read-timeout: "3600"` and `proxy-buffering: "off"`) alongside the DeckNexus portal chart exposed **three universal day-two K3s gotchas**:
+That chart — `localhost:5001` image registry, `2Gi` `ReadWriteOnce` PVC, `runAsUser: 1000` with `capabilities.drop: [ALL]` — exposed **three universal day-two K3s gotchas**:
 
-1. **`RollingUpdate` + `ReadWriteOnce` PVC Deadlock:** A `Deployment` mounting a `2Gi` `ReadWriteOnce` PersistentVolumeClaim stalls permanently in `ContainerCreating` during `RollingUpdate` if both the outgoing and incoming pods schedule together or contend for the single-writer volume lock. Switching `strategy.type` to **`Recreate`** lets the old pod unmount cleanly before its replacement mounts the disk.
+1. **`RollingUpdate` + `ReadWriteOnce` PVC Deadlock:** A `Deployment` mounting a `2Gi` `ReadWriteOnce` PersistentVolumeClaim stalls permanently in `ContainerCreating` during `RollingUpdate` if both the outgoing and incoming pods schedule together or contend for the single-writer volume lock — and the chart as shipped sets no `strategy`, so it still defaults to `RollingUpdate`. Switching `strategy.type` to **`Recreate`** is the fix: the old pod unmounts cleanly before its replacement mounts the disk.
 2. **Loopback Registries on Multi-Node Clusters:** Pushing an image to `localhost:5001` works on the control-plane node and immediately throws `ErrImagePull` on separate worker nodes unless the registry is cluster-routable or the OCI archive is imported directly into each worker's `containerd` store.
 3. **Pod CIDR (`10.42.0.0/16`) vs. Host Firewalls & VRRP VIPs:** Once workloads leave bare-metal systemd and move into K3s pods behind `keepalived` floating VIPs, host `nftables` `input` rules allowing `ldaps://:636` or internal inference gateways must explicitly cover the Kubernetes Pod CIDR (`10.42.0.0/16`)—otherwise local TLS probes succeed on the host while pod-originated connections silently time out. (And when external reachability simultaneously vanishes right after a rollout, checking an edge Looking Glass saves you from blaming your own `nftables` rules for what turns out to be an upstream router issue in Dallas!)
 
