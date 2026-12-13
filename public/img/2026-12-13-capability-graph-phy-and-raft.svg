@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580">
+  <defs>
+    <linearGradient id="bgCap13" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a13"/>
+      <stop offset="100%" stop-color="#0e1526"/>
+    </linearGradient>
+    <pattern id="gridCap13" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#162135" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="1160" height="580" fill="url(#bgCap13)"/>
+  <rect width="1160" height="580" fill="url(#gridCap13)" opacity="0.5"/>
+  <rect x="12" y="12" width="1136" height="556" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Left Panel: 5-Repo Capability Program -->
+  <rect x="24" y="24" width="544" height="532" rx="12" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="24" y="24" width="544" height="5" rx="2.5" fill="#a855f7"/>
+  <text x="44" y="56" fill="#faf5ff" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700">5-REPO CAPABILITY PROGRAM &amp; K3S TELEMETRY</text>
+  <text x="44" y="75" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="11">Identity · DNS Authority · Mail Gateway · FreeIPA Chart · NetMuxor</text>
+
+  <!-- Core Hub -->
+  <rect x="44" y="92" width="504" height="68" rx="8" fill="#3b0764" fill-opacity="0.45" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="296" y="118" text-anchor="middle" fill="#faf5ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">axonwall/axonwall #290–#292 (+16,503 / -308, 104 files)</text>
+  <text x="296" y="140" text-anchor="middle" fill="#e9d5ff" font-family="ui-monospace, monospace" font-size="11">Core provides / conflicts resolver · Cloud-Init · 6-digit K3s pairing</text>
+
+  <!-- Connectors down to 4 spoke cards -->
+  <rect x="164" y="160" width="4" height="16" fill="#10b981"/>
+  <polygon points="166,182 159,173 173,173" fill="#10b981"/>
+  <rect x="424" y="160" width="4" height="16" fill="#06b6d4"/>
+  <polygon points="426,182 419,173 433,173" fill="#06b6d4"/>
+
+  <!-- Spoke 1: plugins -->
+  <rect x="44" y="182" width="244" height="92" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.2"/>
+  <text x="166" y="206" text-anchor="middle" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">axonwall/plugins #1 &amp; #2</text>
+  <text x="166" y="227" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10.5">+1,682 LOC · 19 files</text>
+  <text x="166" y="246" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10">dns-authority + mail-gateway</text>
+  <text x="166" y="262" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">submission / DKIM / relay</text>
+
+  <!-- Spoke 2: charts -->
+  <rect x="304" y="182" width="244" height="92" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.2"/>
+  <text x="426" y="206" text-anchor="middle" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">axonwall/charts #1 &amp; #2</text>
+  <text x="426" y="227" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="10.5">+1,826 LOC · 42 files</text>
+  <text x="426" y="246" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10">FreeIPA Helm chart 0.1.0</text>
+  <text x="426" y="262" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Spike-gated runtime deploy</text>
+
+  <!-- Spoke 3 & 4 -->
+  <rect x="44" y="290" width="244" height="82" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="166" y="314" text-anchor="middle" fill="#fffbeb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">docs #3 &amp; example_plugins #3</text>
+  <text x="166" y="335" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="10.5">Contract reference &amp; guides</text>
+  <text x="166" y="354" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Audited schema parity</text>
+
+  <rect x="304" y="290" width="244" height="82" rx="8" fill="#111827" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="426" y="314" text-anchor="middle" fill="#f0f9ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">K3s Pulse &amp; 6-Digit Pairing</text>
+  <text x="426" y="335" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10.5">Bin-packing · Pressure · PVs</text>
+  <text x="426" y="354" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">413 Lib + 201 UI tests</text>
+
+  <rect x="44" y="390" width="504" height="2" rx="1" fill="#334155"/>
+
+  <!-- NetMuxor Card -->
+  <rect x="44" y="408" width="504" height="128" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="62" y="434" fill="#faf5ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">Standalone Packaging: NetMuxor/NetMuxor PR #2</text>
+  <text x="62" y="458" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="11">Added CMake build/install workflow (+172 / -3 across 6 files)</text>
+  <text x="62" y="480" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">Standardizes /usr/local/bin installs alongside Go workflows</text>
+  <text x="62" y="508" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Clean boundary across repos: manifests, charts, docs, and packaging stay in lockstep.</text>
+
+  <!-- Right Panel: 10GBase-T 4s Trap & etcd/raft -->
+  <rect x="592" y="24" width="544" height="532" rx="12" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="592" y="24" width="544" height="5" rx="2.5" fill="#f59e0b"/>
+  <text x="612" y="56" fill="#fffbeb" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700">10GBASE-T 4s PHY TRAP &amp; ETCD/RAFT RECOVERY</text>
+  <text x="612" y="75" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="11">IEEE 802.3an auto-neg timing · K3s v1.32.3+k3s1 quorum rejoin</text>
+
+  <!-- PHY Timeline -->
+  <text x="612" y="104" fill="#fde68a" font-family="ui-monospace, monospace" font-size="12" font-weight="700">DIRECT 10GBASE-T COPPER LINK TRAINING TIMELINE</text>
+  <rect x="612" y="118" width="504" height="148" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.3"/>
+
+  <!-- Timeline Bar -->
+  <rect x="634" y="154" width="460" height="8" rx="4" fill="#1e293b"/>
+  <rect x="634" y="154" width="330" height="8" rx="4" fill="#ef4444" opacity="0.75"/>
+  <rect x="964" y="154" width="130" height="8" rx="4" fill="#10b981"/>
+
+  <circle cx="634" cy="158" r="6" fill="#f59e0b"/>
+  <text x="634" y="140" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">t=0s: ip link up</text>
+
+  <circle cx="882" cy="158" r="6" fill="#ef4444"/>
+  <text x="882" y="182" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">t=3s: sleep 3 → NO-CARRIER!</text>
+
+  <circle cx="964" cy="158" r="6" fill="#10b981"/>
+  <text x="1094" y="140" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">t~4s: LOWER_UP 10000Mb/s</text>
+
+  <text x="634" y="214" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">10GBase-T PAM-16 DSP crosstalk/echo training takes ~4 seconds.</text>
+  <text x="634" y="234" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11">Verified on zero-STP L2 bridge (fd 0): 10 Gbps at 0.29–0.38 ms HA RTT</text>
+  <text x="634" y="251" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Correlated journalctl -k timestamps caught exact physical port swap.</text>
+
+  <rect x="612" y="284" width="504" height="2" rx="1" fill="#334155"/>
+
+  <!-- etcd/raft Recovery Playbook -->
+  <text x="612" y="310" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="12" font-weight="700">K3S EMBEDDED ETCD/RAFT PANIC RECOVERY PLAYBOOK</text>
+
+  <rect x="612" y="324" width="504" height="46" rx="8" fill="#450a0a" fill-opacity="0.48" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="628" y="352" fill="#fecaca" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">1. Crash Signature: etcd/raft (*raft).Step (status=2/INVALIDARGUMENT)</text>
+
+  <rect x="862" y="370" width="4" height="10" fill="#06b6d4"/>
+  <polygon points="864,385 857,377 871,377" fill="#06b6d4"/>
+
+  <rect x="612" y="385" width="504" height="44" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.2"/>
+  <text x="628" y="411" fill="#ecfeff" font-family="ui-monospace, monospace" font-size="11.5">2. Evict corrupted member ID from healthy surviving quorum node</text>
+
+  <rect x="862" y="429" width="4" height="10" fill="#06b6d4"/>
+  <polygon points="864,444 857,436 871,436" fill="#06b6d4"/>
+
+  <rect x="612" y="444" width="504" height="44" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.2"/>
+  <text x="628" y="470" fill="#ecfeff" font-family="ui-monospace, monospace" font-size="11.5">3. Back up /var/lib/rancher/k3s/server/db/etcd &amp; restart k3s</text>
+
+  <rect x="862" y="488" width="4" height="10" fill="#10b981"/>
+  <polygon points="864,503 857,495 871,495" fill="#10b981"/>
+
+  <rect x="612" y="503" width="504" height="36" rx="8" fill="#064e3b" fill-opacity="0.35" stroke="#10b981" stroke-width="1.3"/>
+  <text x="864" y="526" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">4. Recycle dangling backoff pods → all 5 nodes Ready (v1.32.3+k3s1)</text>
+</svg>
