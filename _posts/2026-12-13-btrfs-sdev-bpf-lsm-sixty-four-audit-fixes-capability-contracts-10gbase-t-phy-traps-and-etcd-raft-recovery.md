@@ -1,6 +1,6 @@
 ---
 title: "Btrfs s_dev vs. BPF-LSM, 64 Audit Fixes Before v0.19.4, Multi-Repo Capability Contracts, the 4-Second 10GBase-T Trap, and etcd/raft Recovery"
-published: false
+published: true
 layout: post
 disqus: yes
 fbcomments: no
@@ -15,10 +15,10 @@ tags:
   - kubernetes
   - btrfs
 photo_url: /img/2026-12-13-btrfs-bpf-lsm-capability-banner.jpg
-description: "A 24-hour systems-engineering dispatch: fixing the Linux Btrfs subvolume stat(2) st_dev vs. BPF-LSM inode->i_sb->s_dev mismatch via /proc/self/mountinfo dual-key resolution; remediating 64 confirmed findings across 4 parallel security audit slices before cutting Axonwall v0.19.4; merging a 20,000-line 5-repo Identity/DNS/Mail capability program plus FreeIPA Helm chart and NetMuxor CMake packaging; catching why sleep 3 triggers false NO-CARRIER on 10GBase-T copper heartbeats during live migration; and recovering a corrupted K3s etcd/raft member cleanly."
+description: "A 24-hour systems-engineering dispatch: fixing the Linux Btrfs subvolume stat(2) st_dev vs. BPF-LSM inode->i_sb->s_dev mismatch via /proc/self/mountinfo dual-key resolution; remediating 64 confirmed findings across 4 parallel security audit slices before cutting Axonwall v0.19.4; merging a 21,000-line 5-repo Identity/DNS/Mail capability program plus FreeIPA Helm chart and NetMuxor CMake packaging; catching why sleep 3 triggers false NO-CARRIER on 10GBase-T copper heartbeats during live migration; and recovering a corrupted K3s etcd/raft member cleanly."
 ---
 
-There is a special category of Linux bug that only appears at the boundary between **how userspace thinks a subsystem works** and **what the kernel actually reads out of a struct**. Userspace calls `stat(2)` on a binary living on a Btrfs subvolume and gets an anonymous device ID like `0:28` or `0:38`. Inside the kernel, your BPF-LSM allowlist hook reads `inode->i_sb->s_dev`, gets `0:26`, finds zero matching entries in the eBPF hash map, and fails closed right when a service starts. Meanwhile, down at Layer 1, a direct 10GBase-T copper link takes four seconds to train PAM-16 echo cancellation while your diagnostic script gives up after `sleep 3` and swears there is `NO-CARRIER`.
+There is a special category of Linux bug that only appears at the boundary between **how userspace thinks a subsystem works** and **what the kernel actually reads out of a struct**. Userspace calls `stat(2)` on a binary living on a Btrfs subvolume and gets an anonymous device ID like `0:28` or `0:38`. Inside the kernel, your BPF-LSM allowlist hook reads `inode->i_sb->s_dev`, gets `0:26`, finds zero matching entries in the eBPF hash map, and fails closed right when a service starts. Meanwhile, down at Layer 1, a direct 10GBase-T copper link takes four seconds to train PAM16 echo cancellation while your diagnostic script gives up after `sleep 3` and swears there is `NO-CARRIER`.
 
 Across the past 24 hours—spanning Linux kernel eBPF allowlists, a 64-finding parallel security audit, a five-repository capability merge (`axonwall/axonwall`, `axonwall/plugins`, `axonwall/charts`, `axonwall/docs`, `axonwall/example_plugins`), `NetMuxor/NetMuxor` CMake packaging, 10-gigabit PHY timing forensics, and Kubernetes `etcd/raft` quorum surgery—the theme was **resolving kernel, compiler, and physical-layer mismatches before they page you twice**.
 
@@ -28,15 +28,15 @@ Across the past 24 hours—spanning Linux kernel eBPF allowlists, a 64-finding p
 
 ## 1. The Btrfs `s_dev` vs. `stat(2)` Trap Inside Linux BPF-LSM (`lsm_guard.go`)
 
-A fail-closed BPF-LSM guard monitoring `lsm/bpf (BPF_PROG_LOAD)`, `lsm/uring_sqpoll`, `lsm/socket_bind`, and `lsm/bpf_token` keys its executable allowlist map on the kernel pair **`(s_dev, i_ino)`**—specifically `(major << 20) | minor` from `inode->i_sb->s_dev`.
+A fail-closed BPF-LSM guard monitoring `lsm/bpf (BPF_PROG_LOAD)`, `lsm/uring_sqpoll`, `lsm/socket_bind`, and `lsm/bpf_token_create`/`lsm/bpf_token_cmd` keys its executable allowlist map on the kernel pair **`(s_dev, i_ino)`**—specifically `(major << 20) | minor` from `inode->i_sb->s_dev`.
 
-On ext4 or XFS partitions, `syscall.Stat_t.Dev` from userspace `stat(2)` matches `i_sb->s_dev` one-for-one. On multi-subvolume **Btrfs**, however, every subvolume synthesizes its own anonymous `st_dev` (`0:28`, `0:38`, etc.) so `find` and `tar` don't confuse hardlink scopes—while the shared Btrfs superblock queried inside BPF-LSM still holds `0:26`!
+On ext4 or XFS partitions, `syscall.Stat_t.Dev` from userspace `stat(2)` matches `i_sb->s_dev` one-for-one. On multi-subvolume **Btrfs**, however, `btrfs_getattr()` overrides `stat->dev` with the owning subvolume root's own anonymous device (`0:28`, `0:38`, etc.)—inode numbers are only unique *within* a subvolume, so `st_dev` is what lets `find` and `tar -xdev` tell subvolumes apart—while the shared Btrfs superblock queried inside BPF-LSM still holds `0:26`!
 
 ![Isometric macro artwork showing a dark obsidian kernel chamber with twin sapphire optical prisms projecting matched emerald verification beams into a golden hexagonal allowlist ring](/img/2026-12-13-btrfs-sdev-ebpf-citadel.jpg)
 
 ### Fixing Subvolume Drift with `/proc/self/mountinfo` Dual-Key Resolution
 
-Inside `apps/axonwalld/engine/lsm_guard.go`, `ResolveExecutableIDs()` closes that mismatch cleanly without loosening allowlist enforcement:
+The shipped `ResolveExecutableID()` in `apps/axonwalld/engine/lsm_guard.go` stats the resolved path and trusts that single `(st_dev, i_ino)` pair—which is exactly the pair Btrfs just lied about. The fix, hotfixed on the affected edge node and queued to land upstream, is a dual-key variant, `ResolveExecutableIDs()`, that also registers the superblock device whenever the two diverge, without loosening allowlist enforcement:
 
 ```go
 func ResolveExecutableIDs(path string) ([]ebpf.LsmGuardLsmExeId, error) {
@@ -63,10 +63,10 @@ func ResolveExecutableIDs(path string) ([]ebpf.LsmGuardLsmExeId, error) {
 
 How `parseMountinfoSuperblockDev()` gets the exact kernel superblock integer right:
 1. **Symlink Resolution First:** `filepath.EvalSymlinks()` resolves `/sbin/...` or symlinked toolchains to their backing inode before `stat(2)`.
-2. **Octal Unescape + Longest Mountpoint Prefix:** Parses field `4` of `/proc/self/mountinfo` (decoding escapes such as `\040` spaces via `strconv.ParseUint(..., 8, 8)`) so nested subvolume mounts match the deepest owning mountpoint.
-3. **Kernel `new_encode_dev` Bit Packing:** Splits field `2` (`major:minor`, e.g., `0:26`) and encodes `(maj << 20) | min`, inserting *both* `(stat_dev, i_ino)` and `(sb_dev, i_ino)` into the eBPF allowlist map whenever they diverge.
+2. **Octal Unescape + Longest Mountpoint Prefix:** Parses the mount-point field (field `5` in `proc(5)` numbering) of `/proc/self/mountinfo`, decoding octal escapes such as `\040` for spaces via `strconv.ParseUint(..., 8, 8)`, so nested subvolume mounts match the deepest owning mountpoint.
+3. **Kernel `new_encode_dev` Bit Packing:** Splits the `major:minor` field (field `3`, e.g. `0:26`—the superblock's device, not the subvolume's) and encodes `(maj << 20) | min`, inserting *both* `(stat_dev, i_ino)` and `(sb_dev, i_ino)` into the eBPF allowlist map whenever they diverge.
 
-*(Operational lesson learned live: upgrading an edge node to a package cut **before** shipping the Btrfs patch overwrote the locally patched daemon binary and immediately brought the `s_dev` denials back—proving the fail-closed hook worked and reminding us never to let an out-of-band binary hotfix lag behind the next package release.)*
+*(Operational lesson learned live: upgrading the edge node to a package cut **before** the dual-key fix landed upstream overwrote the locally patched daemon binary and immediately brought the `s_dev` denials back—proving the fail-closed hook worked and reminding us never to let an out-of-band binary hotfix lag behind the next package release.)*
 
 ![Dual-panel technical architecture diagram comparing Btrfs subvolume stat(2) vs BPF-LSM i_sb->s_dev dual-key resolution on the left with the 64-finding 4-slice v0.19.4 security audit hardening highlights on the right](/img/2026-12-13-btrfs-sdev-and-audit-hardening.svg)
 
@@ -78,26 +78,25 @@ Before tagging **`axonwall` `v0.19.4` (`57e2a48b`)**, four parallel read-only au
 
 | Audit Slice | Subsystem Scope | Confirmed Findings | Highlights Remediated (`0e77c8cb`) |
 | :---: | :--- | :---: | :--- |
-| **Slice 1** | `apps/axonwalld`, `satellite`, `console` | `15` | Streaming `512 KiB` pgroup kill, `PublicOrigin` SSRF prefix blocks, ReDoS regex guard |
-| **Slice 2** | `apps/axonwall` UI & `controller` | `13` | Rightmost `X-Forwarded-For` IP resolution, atomic config locking, public LG rate guard |
-| **Slice 3** | `packages/axonwall_lib` & `plugins/` | `22` | Pure-JS POSIX paths replacing `node:path` in `netboot-pxe`, reserved checks, HAProxy SNI/IPv6 |
+| **Slice 1** | `apps/axonwalld`, `apps/axonwall-satellite`, `apps/axonwall-console` | `15` | Streaming `512 KiB` pgroup kill, `PublicOrigin` SSRF prefix blocks, ReDoS regex guard |
+| **Slice 2** | `apps/axonwall` UI & `apps/axonwall-controller` | `13` | Atomic config locking, public looking-glass rate-limit bucket eviction |
+| **Slice 3** | `packages/axonwall_lib` & `plugins/` | `22` | `node:path` import removed from `netboot-pxe`, reserved checks, HAProxy SNI/IPv6 |
 | **Slice 4** | Helm charts, Dockerfiles & packaging | `14` | Non-root container hardening, Helm Secret handling, observability proxy & collector rules |
 
 Three subtle engineering fixes stood out inside `0e77c8cb`:
 - **Cancel-on-Threshold Process Group Killing (`looking_glass.go`):** Previously, `RunLookingGlassQuery()` buffered full stdout/stderr into `bytes.Buffer` and only sliced to `512 KiB` *after* the child exited—meaning a runaway traceroute or BGP table dump could spike RAM first. Wrapping stdout/stderr in a mutex-protected **`limitedOutputWriter`** (`max: 512 KiB + 1`) fires `onExceed() -> cancel()` the instant the threshold trips, while `Setpgid: true` + `syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)` (`WaitDelay: 2s`) tears down the entire process group cleanly.
 - **Blocking `4in6`, Zone IDs & Nested-Quantifier ReDoS:** Updated `looking_glass_test.go` to append `"--"` flag terminators to `traceroute` and `mtr` too, reject scoped link-local zone IDs (`fe80::1%eth0`) and IPv4-mapped IPv6 (`::ffff:127.0.0.1`), block `PublicOrigin` probes targeting RFC 1918, loopback, `100.64.0.0/10` CGNAT, or `198.18.0.0/15`, and strip spaces from `lgAsPathRe` while testing nested-quantifier ReDoS strings (`^(64512+)+$`).
-- **Rightmost `X-Forwarded-For` & Client Bundle Purity:** Restored rightmost proxy precedence in `extractClientIpFromHeaders()` / `resolveClientIp()`, and replaced `node:path` inside `netboot-pxe` with pure-JS POSIX path normalization so Next.js client bundling and all `28` UI test files (`194` tests) passed before tagging `v0.19.4`.
+- **Client Bundle Purity:** Removed the `node:path` import from `netboot-pxe`'s compile entry (`axonwall/plugins` `8beac084`)—a Node builtin has no business in code webpack bundles for the browser, and the import alone was enough to break client bundling.
 
 ---
 
-## 3. Five-Repo Capability Program, K3s Pulse Visuals & `NetMuxor` CMake Packaging
+## 3. Five-Repo Capability Program & `NetMuxor` CMake Packaging
 
 Meanwhile, the multi-repository **Identity / DNS / Mail Capability Program** landed simultaneously across five public GitHub repositories:
 
-- **`axonwall/axonwall` (`PRs #290–#292`):** Merged **`+16,503 / -308` across `104` files**, advancing the `plugins` submodule pin (`7508f91`) and auditing README and release capability references.
-- **`axonwall/plugins` (`PRs #1–#2`):** Added declarative **`provides` / `conflicts`** plugin capability contracts (`+1,682 / -29`, `19` files), shipping `dns-authority` and `mail-gateway` (submission, DKIM, and relay).
-- **`axonwall/charts` (`PRs #1–#2`):** Bootstrapped the public Helm repository (`+1,826`, `42` files) with **`FreeIPA` chart `0.1.0`** (spike-gated runtime deployment) plus full chart documentation audits alongside **`axonwall/docs#3`** and **`axonwall/example_plugins#3`**.
-- **K3s 6-Digit Pairing & Cluster Telemetry:** In active feature work building atop the core library, added **6-digit K3s node pairing**, Cloud-Init helpers, node pressure / ephemeral storage / PV summaries in `k3s_explorer.go`, and live Next.js visualizations (`K3sNodeBinPackingMap.tsx`, `K3sPulseCharts.tsx`, `K3sStorageVisuals.tsx`), verified across **`@axonwall/lib` (`63/63` files / `413` tests)** and **`axonwall-ui` (`29/29` files / `201` tests)**.
+- **`axonwall/axonwall` (`PRs #290–#292`):** The monorepo half landed in **`#290`** (**`+16,503 / -308` across `104` files**), followed by **`#291`** advancing the `plugins` submodule pin to `7508f91` and **`#292`** auditing README and release capability references.
+- **`axonwall/plugins` (`PRs #1–#2`):** **`#1`** added declarative **`provides` / `conflicts`** plugin capability contracts (`+1,682 / -29`, `19` files), shipping `dns-authority` (authoritative-only BIND9 with Kea D2 dynamic updates) and `mail-gateway` (submission, DKIM, and relay); **`#2`** audited the catalog and contract against the merged plugins.
+- **`axonwall/charts` (`PRs #1–#2`):** **`#1`** bootstrapped the public Helm repository (`+1,826`, `42` files) with the **`FreeIPA` chart at `0.1.0`** (spike-gated runtime deployment; `0.1.1` after **`#2`**'s documentation audit), alongside matching documentation audits in **`axonwall/docs#3`** (`+526 / -7`) and **`axonwall/example_plugins#3`** (`+276 / -32`).
 - **`NetMuxor/NetMuxor` (`PR #2`):** Merged a clean **CMake build/install pipeline** (`+172 / -3` across `6` files) standardizing `/usr/local/bin` installation.
 
 ![Dual-panel architecture diagram showing the 5-repo Identity, DNS, and Mail capability program plus NetMuxor CMake packaging on the left, and the 4-second 10GBase-T PHY training timeline plus K3s etcd/raft recovery playbook on the right](/img/2026-12-13-capability-graph-phy-and-raft.svg)
