@@ -1,6 +1,6 @@
 ---
 title: "Only Code 49 Is a Bad Password: Honest 503s, Edge UKI v0.20, Glyphrig Zones, OpenEBS RBAC Mismatches, and 30-Second STP vs. RARP"
-published: false
+published: true
 layout: post
 disqus: yes
 fbcomments: no
@@ -15,7 +15,7 @@ tags:
   - ldap
   - go
 photo_url: /img/2026-12-14-honest-503-edge-uki-zones-banner.jpg
-description: "A 24-hour systems-engineering dispatch: fixing DeckNexus to treat only LDAP code 49 as invalid credentials while surfacing network/TLS failures as HTTP 503 and closing a same-millisecond session revocation race; shipping Axonwall v0.19.5 through v0.20.1 with WAN-dedicated Edge UKIs, pure-Go VRRP, DKIM-to-DNS mediation, SessionExpiryGuard, and declarative K3s LDAPS firewall rules; releasing Glyphrig v0.6.0 with a Zones tag materializer and local studio backend; debugging OpenEBS ZFS RBAC namespaces and NetBox ALLOWED_HOSTS probes; and dissecting Linux bridge.ko 0xfe TAP MACs and 30-second STP delays swallowing 1.25-second KVM RARP bursts."
+description: "A 24-hour systems-engineering dispatch: tracing why DeckNexus must treat only LDAP code 49 as invalid credentials while surfacing network/TLS failures as HTTP 503, plus a same-millisecond session revocation race queued to land; shipping Axonwall v0.19.5 through v0.20.1 with WAN-dedicated Edge UKIs, pure-Go VRRP, DKIM-to-DNS mediation, SessionExpiryGuard, and declarative K3s LDAPS firewall rules; releasing Glyphrig v0.6.0 with a Zones tag materializer and local studio backend; debugging OpenEBS ZFS RBAC namespaces and NetBox ALLOWED_HOSTS probes; and dissecting Linux bridge.ko 0xfe TAP MACs and 30-second STP delays swallowing 0.8-second KVM RARP bursts."
 ---
 
 There are few error messages in operations more misleading than a login portal cheerfully telling you **"Invalid username or password"** when the firewall just dropped TCP port `636` to your LDAP directory.
@@ -28,13 +28,13 @@ Yesterday's stack trace across identity portals, declarative firewall compilers,
 
 ## 1. Only LDAP Code `49` Is a Bad Password — Honest `503`s & the `<=` Revocation Race (`DeckNexus/decknexus`)
 
-When a declarative firewall reconciliation overwrote an ad-hoc live LDAPS (`636`) allow rule between a K3s identity portal and its host-side directory, operators suddenly saw *"Invalid username or password"* (`HTTP 401`) on known-good credentials. Inside `DeckNexus/decknexus`, a bare `catch {}` around `userClient.bind()` had swallowed *every* network timeout, `ENOTFOUND` DNS failure, and TLS handshake error and converted them all into `return null`.
+When a declarative firewall reconciliation overwrote an ad-hoc live LDAPS (`636`) allow rule between a K3s identity portal and its host-side directory, operators suddenly saw *"Invalid username or password"* (`HTTP 401`) on known-good credentials. The login route already knows how to answer honestly — genuine directory failures return `503 Directory authentication unavailable` — but they never reach it: inside `DeckNexus/decknexus`, a bare `catch {}` around `userClient.bind()` in `src/lib/ldap.ts` swallows *every* network timeout, `ENOTFOUND` DNS failure, and TLS handshake error and converts them all into `return null`, indistinguishable from a wrong password.
 
-Commit **`718c618`** fixed both that masked outage signal and a subtle same-millisecond session revocation boundary:
+The fix is written and queued to land (local commit **`718c618`**, not yet pushed — main still carries the bare `catch {}`), and it closes a subtle same-millisecond session revocation boundary in the same pass:
 
 ```ts
     try {
-      await userClient.bind(userDn, password);
+      await userClient.bind(profile.dn, password);
     } catch (err: unknown) {
       const code = (err as { code?: unknown; name?: unknown })?.code;
       const name = (err as { name?: unknown })?.name;
@@ -47,8 +47,8 @@ Commit **`718c618`** fixed both that masked outage signal and a subtle same-mill
     }
 ```
 
-- **Honest `503 Directory authentication unavailable`:** Inside `src/app/api/auth/login/route.ts`, uncaught directory transport errors are now logged (`console.error('[decknexus] LDAP auth error:', err)`) and returned as HTTP `503` instead of masquerading as wrong passwords.
-- **Closing the Same-Millisecond `<=` Revocation Race (`src/lib/session.ts`):** When a session was revoked in the exact same millisecond a JWT `iat` fell inside `userRevokedBeforeMs`, changing `tokenIatMs < revokedBefore` to **`tokenIatMs <= revokedBefore`** closes the off-by-one boundary immediately.
+- **Honest `503 Directory authentication unavailable`:** The route in `src/app/api/auth/login/route.ts` already logs directory failures (`logger.error('directory authentication unavailable', …)`) and returns HTTP `503` — the queued change simply stops `ldap.ts` from eating the transport errors before they can get there, so only code `49` ever masquerades as a wrong password.
+- **Closing the Same-Millisecond `<=` Revocation Race (`src/lib/session.ts`):** Main still checks `tokenIatMs < revokedBefore`, so a token issued in the exact millisecond a revocation lands survives it. The queued change to **`tokenIatMs <= revokedBefore`** closes that off-by-one boundary.
 
 ![Isometric macro hardware illustration contrasting an authentication beam splitter routing amber transport errors separately from emerald credential checks on the left with twin titanium A/B firmware boot cartridges on the right](/img/2026-12-14-ldap-503-and-edge-uki-slots.jpg)
 
@@ -75,7 +75,7 @@ Over in **`Glyphrig/Glyphrig`**, commit **`6d19a47` (`+3,638 / -23` across `20` 
 - **Pure Core Zones Engine (`tag-tree.ts`, `339` lines + `154`-line tests):** Organizes tags into clean **Zones** (`/tags/[zone]/[tag].astro`) with an explicit `uncategorized/` folder per zone so untagged bookmarks stay tidy without cluttering top-level browser bookmark bars. Security detail: `normalizeGeneratedDir()` explicitly rejects `.`, `..`, and dot-prefixed segments so generated directory config can never traverse outside the bookmark tree, while `stripGeneratedTagFolder()` keeps re-scans idempotent.
 - **`glyphrig up` Local Studio & Bidirectional `tags sync`:** Added `studio-server.ts` (`899` lines) + `studio-ui.ts` (`1,129` lines) and `tags-sync.ts` (`165` lines, tested by `351`-line `tags-studio.test.ts`) so local browser bookmark bar changes and Markdown files reconcile cleanly in both directions.
 
-![Dual-panel diagram showing Glyphrig v0.6.0 Zones tag-tree materialization and glyphrig up studio on the left with three K3s pod forensics fixes and Linux bridge.ko 30-second STP vs 1.25-second RARP timeline on the right](/img/2026-12-14-zones-k3s-and-stp-rarp.svg)
+![Dual-panel diagram showing Glyphrig v0.6.0 Zones tag-tree materialization and glyphrig up studio on the left with three K3s pod forensics fixes and Linux bridge.ko 30-second STP vs 0.8-second RARP timeline on the right](/img/2026-12-14-zones-k3s-and-stp-rarp.svg)
 
 ---
 
@@ -93,15 +93,15 @@ Clearing out every remaining `CrashLoopBackOff` across a five-node K3s cluster t
 
 ## 5. Inside Linux `bridge.ko`: `0xfe` Host TAP MACs, 30s STP Delays & Community Releases
 
-Finally, a deep dive in **`Tekromancy/blog` (`9d0772c`)** dissected what happens inside `net/bridge` during live KVM migration over direct `10GBase-T` bridges—complete with a `-race`-verified Go sysfs TAP MAC guard and carrier state simulator:
+Finally, a deep dive published in **`Tekromancy/blog` (`db584ea`)** dissected what happens inside `net/bridge` during live KVM migration over direct `10GBase-T` bridges—complete with a Go sysfs TAP MAC preflight harness (race-tested locally) and carrier state simulator:
 
 1. **Why Host TAPs Need Distinct `0xfe` Locally Administered MACs:** QEMU/libvirt host TAP interfaces can subtly poison Linux `bridge.ko` Bridge-ID selection and trigger `br_fdb_update()` bounce glitches if their synthetic MACs mirror guest hardware addresses instead of carrying isolated `0xfe` host-side prefixes.
-2. **Why Default `30 s` STP Swallows QEMU's `1.25 s` Announce Burst:** When a migrated VM lands on its target host, QEMU fires RARP (`0x8035`) + Gratuitous ARP (`0x0806`) packets for roughly **`1.25 seconds`**. A bridge still walking default STP states (`15 s` listening + `15 s` learning) **drops every single announce frame**, leaving upstream ARP caches stale until idle expiry! Loop-free point-to-point migration bridges belong on `bridge-stp off` + `bridge-fd 0`.
+2. **Why `30 s` of STP Swallows QEMU's `0.8 s` Announce Burst:** When a migrated VM lands on its target host, QEMU fires its RARP (`0x8035`) self-announce burst at t = 0/50/200/450/800 ms — all five frames done in **`0.8 seconds`**, alongside Gratuitous ARP (`0x0806`). STP is off by default in the kernel, but enable it for loop safety and leave `forward_delay` at its `15 s` default, and a bridge still walking listening + learning states **drops every single announce frame**, leaving upstream ARP caches stale until idle expiry! Loop-free point-to-point migration bridges belong on `bridge-stp off` + `bridge-fd 0`.
 
-Rounding out upstream activity: `WebHostingCoopTeam/townhall` merged **`PR #14`** (`feat/beta-signup-supabase`) paired with **`WebHostingCoopTeam/blog` `PR #26`**, while `DeployCoop/vigilant-octo-waffle` landed **`PRs #173–#175`** and opened **`PRs #178–#179`**.
+Rounding out upstream activity: `WebHostingCoopTeam/townhall` merged **`PR #14`** (`feat/beta-signup-supabase`) paired with **`WebHostingCoopTeam/blog` `PR #26`**, while `DeployCoop/vigilant-octo-waffle` landed **`PRs #173–#175`** and **`PRs #178–#179`** (the Batch D fail-closed remainder).
 
 ---
 
 ## Closing Thought
 
-Notice how many *"application bugs"* across this 24-hour log turned out to be **boundary lies**: a socket timeout reported as `"Invalid password"`, a pod running in `openebs` bound under `kube-system`, an un-configured HTTP `Host` header inside a probe, or a 30-second STP timer swallowing a 1.25-second RARP burst. Check the layer directly below the error message first—you will solve twice as many incidents in half the time.
+Notice how many *"application bugs"* across this 24-hour log turned out to be **boundary lies**: a socket timeout reported as `"Invalid password"`, a pod running in `openebs` bound under `kube-system`, an un-configured HTTP `Host` header inside a probe, or a 30-second STP timer swallowing a 0.8-second RARP burst. Check the layer directly below the error message first—you will solve twice as many incidents in half the time.

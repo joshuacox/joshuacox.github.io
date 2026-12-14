@@ -96,11 +96,11 @@
   <rect x="612" y="320" width="504" height="2" rx="1" fill="#334155"/>
 
   <!-- bridge.ko Timeline -->
-  <text x="612" y="346" fill="#fde68a" font-family="ui-monospace, monospace" font-size="12" font-weight="700">LINUX BRIDGE.KO: 30s STP DELAY VS. 1.25s QEMU RARP</text>
+  <text x="612" y="346" fill="#fde68a" font-family="ui-monospace, monospace" font-size="12" font-weight="700">LINUX BRIDGE.KO: 30s STP DELAY VS. 0.8s QEMU RARP</text>
   <rect x="612" y="360" width="504" height="176" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.3"/>
 
-  <!-- 1.25s RARP bar -->
-  <text x="632" y="385" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">QEMU Announce: RARP (0x8035) + GARP — ~1.25s total cutover burst</text>
+  <!-- 0.8s RARP bar -->
+  <text x="632" y="385" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">QEMU Announce: RARP (0x8035) + GARP — ~0.8s total cutover burst</text>
   <rect x="632" y="394" width="464" height="12" rx="6" fill="#1e293b"/>
   <rect x="632" y="394" width="38" height="12" rx="6" fill="#f59e0b"/>
 
