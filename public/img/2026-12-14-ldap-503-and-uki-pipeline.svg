@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580">
+  <defs>
+    <linearGradient id="bgLdap14" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060911"/>
+      <stop offset="100%" stop-color="#0c1322"/>
+    </linearGradient>
+    <pattern id="gridLdap14" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#152033" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="1160" height="580" fill="url(#bgLdap14)"/>
+  <rect width="1160" height="580" fill="url(#gridLdap14)" opacity="0.5"/>
+  <rect x="12" y="12" width="1136" height="556" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Left Panel: DeckNexus Honest 503 + Revocation -->
+  <rect x="24" y="24" width="544" height="532" rx="12" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="24" y="24" width="544" height="5" rx="2.5" fill="#10b981"/>
+  <text x="44" y="56" fill="#ecfdf5" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700">DECKNEXUS AUTH SIGNAL &amp; REVOCATION FIX</text>
+  <text x="44" y="75" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11">DeckNexus/decknexus · commit 718c618 · ldap.ts &amp; session.ts</text>
+
+  <!-- Bind entry -->
+  <rect x="44" y="92" width="504" height="54" rx="8" fill="#111827" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="296" y="116" text-anchor="middle" fill="#f0f9ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">LDAP User Bind Catch (src/lib/ldap.ts)</text>
+  <text x="296" y="135" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10.5">userClient.bind(userDn, password) throws → classify root cause</text>
+
+  <!-- Split connectors -->
+  <rect x="164" y="146" width="4" height="16" fill="#f59e0b"/>
+  <polygon points="166,168 159,159 173,159" fill="#f59e0b"/>
+  <rect x="424" y="146" width="4" height="16" fill="#ef4444"/>
+  <polygon points="426,168 419,159 433,159" fill="#ef4444"/>
+
+  <!-- Code 49 branch -->
+  <rect x="44" y="168" width="244" height="92" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="166" y="192" text-anchor="middle" fill="#fffbeb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">LDAP Result Code 49</text>
+  <text x="166" y="213" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="10">InvalidCredentialsError</text>
+  <text x="166" y="233" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10.5">Return null</text>
+  <text x="166" y="250" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="10.5">HTTP 401 Bad Password</text>
+
+  <!-- Transport Error branch -->
+  <rect x="304" y="168" width="244" height="92" rx="8" fill="#450a0a" fill-opacity="0.48" stroke="#ef4444" stroke-width="1.3"/>
+  <text x="426" y="192" text-anchor="middle" fill="#fecaca" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">ENOTFOUND / Timeout / TLS</text>
+  <text x="426" y="213" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10">Rethrow non-49 exception</text>
+  <text x="426" y="233" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="10.5">console.error('[decknexus]')</text>
+  <text x="426" y="250" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10.5">HTTP 503 Unavailable</text>
+
+  <!-- Divider -->
+  <rect x="44" y="278" width="504" height="2" rx="1" fill="#334155"/>
+
+  <!-- Revocation boundary -->
+  <text x="44" y="304" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="12" font-weight="700">SAME-MILLISECOND REVOCATION BOUNDARY (session.ts)</text>
+
+  <rect x="44" y="318" width="504" height="64" rx="8" fill="#450a0a" fill-opacity="0.4" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="60" y="343" fill="#fecaca" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Before: Strict Inequality Trap</text>
+  <text x="60" y="366" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10.5">if (revokedBefore &gt; 0 &amp;&amp; tokenIatMs &lt; revokedBefore) → token at t==T leaks!</text>
+
+  <rect x="294" y="382" width="4" height="14" fill="#10b981"/>
+  <polygon points="296,402 289,393 303,393" fill="#10b981"/>
+
+  <rect x="44" y="402" width="504" height="68" rx="8" fill="#064e3b" fill-opacity="0.35" stroke="#10b981" stroke-width="1.4"/>
+  <text x="60" y="427" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">After: Inclusive Same-Millisecond Cutoff</text>
+  <text x="60" y="450" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10.5">if (revokedBefore &gt; 0 &amp;&amp; tokenIatMs &lt;= revokedBefore) → return null</text>
+
+  <rect x="44" y="486" width="504" height="50" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.2"/>
+  <text x="296" y="508" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11" font-weight="700">Root cause fix in v0.20.1: K3s LDAPS :636 baked into nft compiler</text>
+  <text x="296" y="525" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">DesiredState applies never wipe live K3s-to-host directory reachability again.</text>
+
+  <!-- Right Panel: Axonwall v0.20.0 -> v0.20.1 Stack -->
+  <rect x="592" y="24" width="544" height="532" rx="12" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="592" y="24" width="544" height="5" rx="2.5" fill="#06b6d4"/>
+  <text x="612" y="56" fill="#ecfeff" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700">AXONWALL v0.20.0 → v0.20.1 EDGE UKI STACK</text>
+  <text x="612" y="75" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11">dc72cf5a · e8f440a6 (#297) · eefb0b55 (v0.20.1)</text>
+
+  <!-- Block 1 -->
+  <rect x="612" y="92" width="504" height="94" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.3"/>
+  <text x="628" y="116" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">1. WAN-Dedicated Edge UKI &amp; Satellite Engine</text>
+  <text x="628" y="138" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="10.5">vrrp.go (592L pure-Go VRRP) · companions.go (367L)</text>
+  <text x="628" y="156" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10.5">esp_slot.go A/B firmware bootloader · nft_netlink.go</text>
+  <text x="628" y="174" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">installer_tui.go (+1,279L) · fleet/pair/uki bootstrap</text>
+
+  <rect x="862" y="186" width="4" height="12" fill="#06b6d4"/>
+  <polygon points="864,204 857,195 871,195" fill="#06b6d4"/>
+
+  <!-- Block 2 -->
+  <rect x="612" y="204" width="504" height="90" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+  <text x="628" y="228" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">2. Operator Control Plane &amp; Ink TUI Views</text>
+  <text x="628" y="250" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10.5">uki-builder/page.tsx (591L) · exposure-matrix/page.tsx (758L)</text>
+  <text x="628" y="268" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10.5">K3sClusterView.tsx (875L) · k3s/cluster/page.tsx (661L)</text>
+  <text x="628" y="284" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">eBPF L7 domain-block + live telemetry diagnostics</text>
+
+  <rect x="862" y="294" width="4" height="12" fill="#06b6d4"/>
+  <polygon points="864,312 857,303 871,303" fill="#06b6d4"/>
+
+  <!-- Block 3 -->
+  <rect x="612" y="312" width="504" height="96" rx="8" fill="#111827" stroke="#a855f7" stroke-width="1.3"/>
+  <text x="628" y="336" fill="#faf5ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">3. Cross-Plugin Mail DKIM → DNS Mediation (PR #297)</text>
+  <text x="628" y="358" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="10.5">mail-gateway DKIM keys grant rspamd-readable file permissions</text>
+  <text x="628" y="376" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10.5">dns-authority receives mediated DKIM TXT records in zone sync</text>
+  <text x="628" y="394" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">+521 / -27 LOC across Go engines &amp; TS compilers (e8f440a6)</text>
+
+  <rect x="862" y="408" width="4" height="12" fill="#10b981"/>
+  <polygon points="864,426 857,417 871,417" fill="#10b981"/>
+
+  <!-- Block 4 -->
+  <rect x="612" y="426" width="504" height="110" rx="8" fill="#164e63" fill-opacity="0.32" stroke="#10b981" stroke-width="1.4"/>
+  <text x="628" y="450" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">4. SessionExpiryGuard.tsx + v0.20.1 Fixes (eefb0b55)</text>
+  <text x="628" y="472" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10.5">Detects /api/* 401, next-action failures &amp; 30s refocus probes</text>
+  <text x="628" y="491" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10.5">Prompts operator &amp; redirects cleanly to ?error=session_expired</text>
+  <text x="628" y="512" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="10.5">Plus DeckNexus Helm RWO Recreate &amp; virt backup scheduler fixes</text>
+</svg>

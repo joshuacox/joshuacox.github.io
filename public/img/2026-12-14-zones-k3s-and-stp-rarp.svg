@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580">
+  <defs>
+    <linearGradient id="bgZones14" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a13"/>
+      <stop offset="100%" stop-color="#0e1526"/>
+    </linearGradient>
+    <pattern id="gridZones14" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#162135" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="1160" height="580" fill="url(#bgZones14)"/>
+  <rect width="1160" height="580" fill="url(#gridZones14)" opacity="0.5"/>
+  <rect x="12" y="12" width="1136" height="556" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Left Panel: Glyphrig v0.6.0 Zones -->
+  <rect x="24" y="24" width="544" height="532" rx="12" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="24" y="24" width="544" height="5" rx="2.5" fill="#a855f7"/>
+  <text x="44" y="56" fill="#faf5ff" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700">GLYPHRIG v0.6.0 ZONES TAG MATERIALIZER</text>
+  <text x="44" y="75" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="11">Glyphrig/Glyphrig · +3,638 LOC across core, cli &amp; Astro site</text>
+
+  <!-- Top boxes -->
+  <rect x="44" y="92" width="232" height="72" rx="8" fill="#111827" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="160" y="116" text-anchor="middle" fill="#f0f9ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Markdown Bookmark Git</text>
+  <text x="160" y="137" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10.5">Source folders + #tags</text>
+  <text x="160" y="153" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">serialize.ts &amp; loader.ts</text>
+
+  <!-- Bidirectional arrows -->
+  <rect x="278" y="122" width="26" height="4" fill="#a855f7"/>
+  <polygon points="310,124 300,118 300,130" fill="#a855f7"/>
+  <rect x="284" y="134" width="26" height="4" fill="#10b981"/>
+  <polygon points="278,136 288,130 288,142" fill="#10b981"/>
+
+  <rect x="312" y="92" width="236" height="72" rx="8" fill="#111827" stroke="#a855f7" stroke-width="1.3"/>
+  <text x="430" y="116" text-anchor="middle" fill="#faf5ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">glyphrig up Studio</text>
+  <text x="430" y="137" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="10.5">studio-server.ts (899L)</text>
+  <text x="430" y="153" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">studio-ui.ts (1,129L)</text>
+
+  <rect x="294" y="164" width="4" height="16" fill="#a855f7"/>
+  <polygon points="296,186 289,177 303,177" fill="#a855f7"/>
+
+  <!-- Materializer Core -->
+  <rect x="44" y="186" width="504" height="106" rx="8" fill="#3b0764" fill-opacity="0.42" stroke="#a855f7" stroke-width="1.4"/>
+  <text x="296" y="212" text-anchor="middle" fill="#faf5ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Pure Core Rule Engine: tag-tree.ts (339L + 154L tests)</text>
+  <text x="62" y="236" fill="#e9d5ff" font-family="ui-monospace, monospace" font-size="10.5">• normalizeTagSlug() canonicalizes tags into clean folder slugs</text>
+  <text x="62" y="256" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10.5">• normalizeGeneratedDir() rejects ".", ".." &amp; leading dotfiles</text>
+  <text x="62" y="276" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10.5">• stripGeneratedTagFolder() prevents stale tree re-ingestion loops</text>
+
+  <rect x="164" y="292" width="4" height="16" fill="#10b981"/>
+  <polygon points="166,314 159,305 173,305" fill="#10b981"/>
+  <rect x="424" y="292" width="4" height="16" fill="#06b6d4"/>
+  <polygon points="426,314 419,305 433,305" fill="#06b6d4"/>
+
+  <!-- Outputs -->
+  <rect x="44" y="314" width="244" height="114" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.3"/>
+  <text x="166" y="340" text-anchor="middle" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Materialized Zone Trees</text>
+  <text x="166" y="362" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10.5">/tags/[zone]/[tag].astro</text>
+  <text x="166" y="384" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Deterministic bookmark folders</text>
+  <text x="166" y="405" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Ready for browser toolbar sync</text>
+
+  <rect x="304" y="314" width="244" height="114" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.3"/>
+  <text x="426" y="340" text-anchor="middle" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Zone uncategorized/ Bucket</text>
+  <text x="426" y="362" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="10.5">Untagged zone entries routed cleanly</text>
+  <text x="426" y="384" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Prevents top-level bar clutter</text>
+  <text x="426" y="405" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Untagged items stay discoverable</text>
+
+  <rect x="44" y="448" width="504" height="88" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="296" y="476" text-anchor="middle" fill="#faf5ff" font-family="ui-monospace, monospace" font-size="12" font-weight="700">glyphrig tags sync (tags-sync.ts · 165L + tags-studio.test.ts)</text>
+  <text x="296" y="500" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Bidirectional sync keeps manual Markdown edits &amp; browser bookmark</text>
+  <text x="296" y="519" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">bar edits converged cleanly without clobbering manual frontmatter.</text>
+
+  <!-- Right Panel: K3s Fixes & bridge.ko STP vs RARP -->
+  <rect x="592" y="24" width="544" height="532" rx="12" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="592" y="24" width="544" height="5" rx="2.5" fill="#f59e0b"/>
+  <text x="612" y="56" fill="#fffbeb" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700">K3S POD FORENSICS &amp; 30s STP VS. RARP</text>
+  <text x="612" y="75" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="11">OpenEBS · NetBox · HelmChart CRD · Linux bridge.ko (9d0772c)</text>
+
+  <!-- K3s Fix 1 -->
+  <rect x="612" y="92" width="504" height="66" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.2"/>
+  <text x="628" y="115" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">1. OpenEBS ZFS LocalPV Cross-Namespace RBAC</text>
+  <text x="628" y="135" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10.5">Bindings pointed only at kube-system → added openebs SAs</text>
+  <text x="628" y="150" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Controller 5/5 Running + Node daemon 2/2 Running (0 restarts)</text>
+
+  <!-- K3s Fix 2 -->
+  <rect x="612" y="168" width="504" height="68" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.2"/>
+  <text x="628" y="191" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">2. NetBox Probe 400 + Shared RWO Media PVC</text>
+  <text x="628" y="211" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="10.5">Added Host: localhost HTTPHeader to readinessProbe (ALLOWED_HOSTS)</text>
+  <text x="628" y="227" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Switched deployment to Recreate + worker media mount to emptyDir</text>
+
+  <!-- K3s Fix 3 -->
+  <rect x="612" y="246" width="504" height="58" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="628" y="269" fill="#fffbeb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">3. K3s HelmChart CRD + oci:// Rejection</text>
+  <text x="628" y="289" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="10.5">helm repo add rejects oci:// → pruned stale jobs in kube-system</text>
+
+  <!-- Divider -->
+  <rect x="612" y="320" width="504" height="2" rx="1" fill="#334155"/>
+
+  <!-- bridge.ko Timeline -->
+  <text x="612" y="346" fill="#fde68a" font-family="ui-monospace, monospace" font-size="12" font-weight="700">LINUX BRIDGE.KO: 30s STP DELAY VS. 1.25s QEMU RARP</text>
+  <rect x="612" y="360" width="504" height="176" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.3"/>
+
+  <!-- 1.25s RARP bar -->
+  <text x="632" y="385" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">QEMU Announce: RARP (0x8035) + GARP — ~1.25s total cutover burst</text>
+  <rect x="632" y="394" width="464" height="12" rx="6" fill="#1e293b"/>
+  <rect x="632" y="394" width="38" height="12" rx="6" fill="#f59e0b"/>
+
+  <!-- 30s STP bar -->
+  <text x="632" y="432" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">Default STP: 15s Listening + 15s Learning = 30s DROPPED!</text>
+  <rect x="632" y="441" width="464" height="12" rx="6" fill="#1e293b"/>
+  <rect x="632" y="441" width="446" height="12" rx="6" fill="#ef4444" opacity="0.82"/>
+
+  <!-- Fixed bridge bar -->
+  <text x="632" y="479" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">Fix: bridge-stp off · bridge-fd 0 + distinct 0xfe host TAP MACs</text>
+  <rect x="632" y="488" width="464" height="12" rx="6" fill="#064e3b"/>
+  <rect x="632" y="488" width="464" height="12" rx="6" fill="#10b981"/>
+  <text x="632" y="521" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">br_fdb_update() converges immediately with zero MAC collision.</text>
+</svg>
