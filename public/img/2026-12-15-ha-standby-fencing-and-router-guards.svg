@@ -102,7 +102,7 @@
   <rect x="874" y="238" width="238" height="122" rx="9" fill="#451a03" stroke="#f59e0b" stroke-width="1.5"/>
   <text x="993" y="262" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#fde68a">role === "backup"</text>
   <text x="890" y="286" font-family="ui-monospace, monospace" font-size="11" fill="#fef3c7">- Throws Standby Read-Only</text>
-  <text x="890" y="305" font-family="ui-monospace, monospace" font-size="11" fill="#fef3c7">- Surfaces masterHint IP</text>
+  <text x="890" y="305" font-family="ui-monospace, monospace" font-size="11" fill="#fef3c7">- Surfaces master hint</text>
   <text x="890" y="324" font-family="ui-monospace, monospace" font-size="11" fill="#fef3c7">- Console locks write UI</text>
   <text x="902" y="343" font-family="ui-monospace, monospace" font-size="11" fill="#fcd34d">unless promoted on /ha</text>
 

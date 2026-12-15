@@ -1,6 +1,6 @@
 ---
 title: "135 Security Fixes in One Day: Fail-Closed Routers, HA Standby Fencing, Debian live-build Snapshots, Klipper :443 Hijacks, and Self-Healing DataStore"
-published: false
+published: true
 layout: post
 disqus: yes
 fbcomments: no
@@ -47,7 +47,7 @@ Hardening at that scale immediately stress-tests every boundary where "safe defa
 3. **Self-Interpreter Trust on CI Runners (`cli-exec.ts`):**
    Blocking execution of group- or world-writable CLI executables is essential security hygiene—until a CI runner's shared Node toolcache lives in a directory owned by another UID with group write bits set, and the router spawns `process.execPath` as a subprocess interpreter. Checking `resolved === fs.realpathSync(process.execPath)` grants an explicit self-trust exemption (if the interpreter running the process right now could be swapped out, the game is already over) while rejecting every untrusted third-party binary.
 4. **Honest TLS Pinning & SSRF Test Fixtures:**
-   Follow-up commit `afa19bb` fixed an edge case where empty `tlsOptions` was misread as an active pin (self-signed LAN links now require explicit pinning), enforced opt-in config writes, dropped unattributed memory recall results (`S9`), and switched SSRF tests from flaky DNS names to IP-literal fixtures.
+   Follow-up commits `afa19bb` and `453b1ee` fixed an edge case where empty `tlsOptions` was misread as an active pin (self-signed LAN links now require explicit pinning), enforced opt-in config writes, dropped unattributed memory recall results (`S9`), and switched SSRF tests from flaky DNS names to IP-literal fixtures.
 
 ---
 
@@ -56,7 +56,7 @@ Hardening at that scale immediately stress-tests every boundary where "safe defa
 While `Eluvix` closed 74 findings, **[`axonwall/axonwall`](https://github.com/axonwall/axonwall)** shipped a whirlwind sequence from **`v0.21.1` all the way to `v0.22.11`**:
 - **[PR #303](https://github.com/axonwall/axonwall/pull/303):** `61` security audit fixes (`+2897 / -451`, `81` files)
 - **[PR #301](https://github.com/axonwall/axonwall/pull/301):** Quorum write fencing behind `ha.fencing` (`F1-F10`, `+4107 / -30`) + lab proof kit in [PR #302](https://github.com/axonwall/axonwall/pull/302)
-- **[PR #299](https://github.com/axonwall/axonwall/pull/299) & `v0.22.2`:** Plugin pins, NSS tmp hardening, `ca.mode` fencing, Fail2ban `nftables` + Matrix alerting, and **24 deep-dive bug fixes** across daemon, compilers, TUI, and Web UI
+- **[PR #299](https://github.com/axonwall/axonwall/pull/299):** Consolidated follow-ups — plugin pin bump, README download links pointed at `releases/latest`, atomic NSS writes moved to unique `O_EXCL` temp files (a planted symlink could redirect the root daemon's write; shadow content is never briefly world-readable), and non-integrated `ca.mode` fenced to a single server so replicas always render integrated CA state
 
 ![Isometric dual hardware firewall modules showing an active emerald master connected over fiber and copper buses to an amber hexagonally fenced read-only HA standby replica](/img/2026-12-15-fail-closed-quorum-vault.jpg)
 
@@ -80,7 +80,7 @@ export async function assertHaMasterForWrite(section: string): Promise<void> {
 }
 ```
 
-### Installer Hardening & Interactive Controls (`v0.22.9`–`v0.22.10+`)
+### Installer Hardening & Interactive Controls (`v0.22.9`–`v0.22.11`)
 
 Booting an interactive non-UKI appliance installer used to accept an empty admin password too easily. Across three iterative commits (`07121c8b`, `fa88c035`, `d763ec9c`), `axonwall-install` across both Alpine overlay and Debian `includes.chroot` targets now requires a non-empty admin password, prompts for the initial administrator username, supports fetching public SSH keys from GitHub during install, and offers a generated **64-character random password** for operator-free setups.
 
@@ -125,7 +125,7 @@ Sometimes a test fails **only** inside GitHub Actions while passing 100% locally
 
 Inspection showed why CI differed from local development: when `GITHUB_REPOSITORY` is exported in the runner environment, `QuickAddDrawer` embeds `#glyphrig-quickadd-data` containing `existingIndex` (a JSON catalog of every bookmark URL in the repository) inside the shared page layout. The bookmark wasn't rendered in the tag grid at all—it was sitting in hidden navigation state!
 
-Scoping the HTML test assertion specifically to the **`<main>`** element boundary eliminated the false positive while keeping strict regression guarantees across all 6 release targets in **`v0.6.1`**:
+Scoping the HTML test assertion specifically to the **`<main>`** element boundary (fix `d0a54178`) eliminated the false positive while keeping strict regression guarantees in **`v0.6.1`**:
 
 ```ts
 const dc1OpnHtml = await fs.readFile(path.join(outDir, 'tags/dc1/opnsense/index.html'), 'utf8');
@@ -184,7 +184,7 @@ class PreferencesRepository(private val context: Context) {
 | **`Eluvixrouter/eluvix`** | 74 audit gaps + broad `ENV_SECRET_DENY` & hop-cap clash | Narrowed denylist, hops cap `2 -> 3`, self-interpreter trust, `x-eluvix-remote-upstream` | `PR #65` merged (`110` files, `+3979/-1043`) |
 | **`axonwall/axonwall`** | Standby console mutations & `lb installer` ignoring `99*.conf` | `assertHaMasterForWrite()`, `config/apt/apt.conf`, Node 22 per-file test runner | `v0.22.11` shipped + `PR #301`/`#302`/`#303` merged |
 | **K3s / `nftables` / `etcd`** | Klipper `LoadBalancer :443` DNAT stealing host TLS traffic | Shifted ingress to `NodePort` + `/readyz` VRRP preemption notes | Host proxy `:443` returns `HTTP/2 200 {"status":"pass"}` |
-| **`Glyphrig/Glyphrig`** | `GITHUB_REPOSITORY` JSON catalog triggered false-positive substring match | Scoped tag isolation assertions to `<main>...</main>` + smoke tests | `v0.6.1` released (`6/6` CI & extension checks green) |
+| **`Glyphrig/Glyphrig`** | `GITHUB_REPOSITORY` JSON catalog triggered false-positive substring match | Scoped tag isolation assertions to `<main>...</main>` + smoke tests | `v0.6.1` released Dec 14 |
 | **Android DataStore** | Unhandled `CorruptionException` crashed cold boot on corrupt proto | `ReplaceFileCorruptionHandler` + `IOException` Flow `.catch` | Clean cold startup on safe defaults |
 
 ## Practical Engineering Takeaways

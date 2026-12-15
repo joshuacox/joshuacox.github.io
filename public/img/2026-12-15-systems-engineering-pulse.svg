@@ -29,14 +29,14 @@
 
     <rect x="312" y="106" width="260" height="58" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
     <rect x="312" y="106" width="5" height="58" rx="2.5" fill="#10b981"/>
-    <text x="330" y="133" font-size="21" font-weight="700" fill="#34d399">12 Tags</text>
+    <text x="330" y="133" font-size="21" font-weight="700" fill="#34d399">13 Tags</text>
     <text x="414" y="132" font-size="12" font-weight="600" fill="#e2e8f0">Firewall Shipped</text>
     <text x="330" y="152" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">v0.21.1 - v0.22.11 · F1-F10</text>
 
     <rect x="588" y="106" width="260" height="58" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
     <rect x="588" y="106" width="5" height="58" rx="2.5" fill="#f59e0b"/>
-    <text x="606" y="133" font-size="21" font-weight="700" fill="#fbbf24">24 Bugs</text>
-    <text x="692" y="132" font-size="12" font-weight="600" fill="#e2e8f0">+ Live-Build &amp; DNAT</text>
+    <text x="606" y="133" font-size="21" font-weight="700" fill="#fbbf24">apt.conf</text>
+    <text x="692" y="132" font-size="12" font-weight="600" fill="#e2e8f0">+ Klipper DNAT freed</text>
     <text x="606" y="152" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">apt.conf snapshot · :443 freed</text>
 
     <rect x="864" y="106" width="260" height="58" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
