@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580" role="img" aria-label="Architecture diagram comparing Eluvix federation hop cap 3 and SecretRef denylist guardrails on the left against Axonwall HA standby read-only fencing and Debian live-build config/apt/apt.conf propagation on the right">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="580" rx="18" fill="url(#bgGrad2)"/>
+  <rect x="14" y="14" width="1132" height="552" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="28" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#22d3ee">FAIL-CLOSED ROUTING &amp; STANDBY FENCING</text>
+  <text x="28" y="68" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Bounded Federation Hops, SecretRef Scope &amp; HA Write Serialization</text>
+
+  <!-- LEFT PANEL -->
+  <rect x="28" y="84" width="536" height="468" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="84" width="536" height="4" rx="2" fill="#06b6d4"/>
+  <text x="48" y="112" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#67e8f9">Eluvix Federation Hops &amp; SecretRef Guardrails</text>
+
+  <!-- Hop Chain Label -->
+  <text x="48" y="136" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#94a3b8">BOUNDED HOP GUARD (hops cap: 2 -&gt; 3 after M2 increment)</text>
+
+  <!-- 4 Hop Nodes across x=48..544 -->
+  <g font-family="ui-monospace, monospace">
+    <rect x="48" y="150" width="106" height="84" rx="8" fill="#022c22" stroke="#10b981" stroke-width="1.4"/>
+    <text x="101" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6ee7b7">Client</text>
+    <text x="101" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">hops = 0</text>
+    <text x="101" y="216" text-anchor="middle" font-size="10" fill="#a7f3d0">direct entry</text>
+
+    <rect x="154" y="190" width="12" height="3" fill="#38bdf8"/>
+    <polygon points="166,186 174,191.5 166,197" fill="#38bdf8"/>
+
+    <rect x="176" y="150" width="106" height="84" rx="8" fill="#083344" stroke="#06b6d4" stroke-width="1.4"/>
+    <text x="229" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="#67e8f9">Harness</text>
+    <text x="229" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">hops = 1</text>
+    <text x="229" y="216" text-anchor="middle" font-size="10" fill="#bae6fd">local agent</text>
+
+    <rect x="282" y="190" width="12" height="3" fill="#38bdf8"/>
+    <polygon points="294,186 302,191.5 294,197" fill="#38bdf8"/>
+
+    <rect x="304" y="150" width="116" height="84" rx="8" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="362" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7dd3fc">Trusted Peer</text>
+    <text x="362" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">hops = 2</text>
+    <text x="362" y="216" text-anchor="middle" font-size="9.5" fill="#bae6fd">remote-upstream</text>
+
+    <rect x="420" y="190" width="12" height="3" fill="#f43f5e"/>
+    <polygon points="432,186 440,191.5 432,197" fill="#f43f5e"/>
+
+    <rect x="442" y="150" width="102" height="84" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1.4"/>
+    <text x="493" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fca5a5">Depth &gt;= 3</text>
+    <text x="493" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">REJECTED</text>
+    <text x="493" y="216" text-anchor="middle" font-size="10" fill="#fecaca">fail-closed</text>
+  </g>
+
+  <rect x="48" y="248" width="496" height="38" rx="7" fill="#131c31" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="271" font-family="ui-monospace, monospace" font-size="10" fill="#cbd5e1">Header sanitized: x-eluvix-upstream -&gt; x-eluvix-remote-upstream</text>
+
+  <!-- Card A: SecretRef -->
+  <rect x="48" y="302" width="496" height="110" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="64" y="325" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Narrowed ENV_SECRET_DENY Boundaries (secrets.ts)</text>
+  <rect x="64" y="338" width="464" height="28" rx="6" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+  <text x="76" y="356" font-family="ui-monospace, monospace" font-size="9.5" fill="#fda4af">DENIED: ADMIN_PASSWORD · NEXTAUTH_* · AWS_* · VAULT_* · ELUVIX_ADMIN*</text>
+  <rect x="64" y="373" width="464" height="28" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="76" y="391" font-family="ui-monospace, monospace" font-size="10" fill="#6ee7b7">ALLOWED: env:PAPERCLIP_ELUVIX_HMAC_SECRET (operator HMAC SecretRefs)</text>
+
+  <!-- Card B: cli-exec -->
+  <rect x="48" y="426" width="496" height="106" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="64" y="449" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Self-Interpreter Exception in cli-exec (cli-exec.ts)</text>
+  <rect x="64" y="463" width="464" height="28" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1"/>
+  <text x="76" y="481" font-family="ui-monospace, monospace" font-size="10" fill="#bae6fd">isOwnInterpreter = (resolved === fs.realpathSync(process.execPath))</text>
+  <text x="64" y="514" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">Allows CI toolcache binaries; still blocks untrusted writable bins.</text>
+
+  <!-- RIGHT PANEL -->
+  <rect x="596" y="84" width="536" height="468" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="596" y="84" width="536" height="4" rx="2" fill="#10b981"/>
+  <text x="616" y="112" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#6ee7b7">Axonwall HA Standby Fencing &amp; live-build APT Config</text>
+
+  <text x="616" y="136" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#94a3b8">HA STANDBY READ-ONLY FENCE (ha-guard.ts + PR #301 F1-F10)</text>
+
+  <!-- Mutation Request Bar -->
+  <rect x="616" y="150" width="496" height="50" rx="8" fill="#131c31" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="864" y="171" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#e0f2fe">Cluster-Synced Mutation (users, groups, directory, vpn/mesh)</text>
+  <text x="864" y="189" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#7dd3fc">Invokes assertHaMasterForWrite(section) before write or sync</text>
+
+  <!-- Branch connectors (<rect> + <polygon>, no <filter>) -->
+  <rect x="862" y="200" width="3" height="16" fill="#64748b"/>
+  <rect x="734" y="214" width="260" height="3" fill="#64748b"/>
+  <rect x="734" y="214" width="3" height="14" fill="#10b981"/>
+  <polygon points="730,228 735.5,236 741,228" fill="#10b981"/>
+  <rect x="991" y="214" width="3" height="14" fill="#f59e0b"/>
+  <polygon points="987,228 992.5,236 998,228" fill="#f59e0b"/>
+
+  <!-- Left branch: MASTER -->
+  <rect x="616" y="238" width="238" height="122" rx="9" fill="#022c22" stroke="#10b981" stroke-width="1.5"/>
+  <text x="735" y="262" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#6ee7b7">role === "master"</text>
+  <text x="632" y="286" font-family="ui-monospace, monospace" font-size="11" fill="#d1fae5">- Mutates desired state</text>
+  <text x="632" y="305" font-family="ui-monospace, monospace" font-size="11" fill="#d1fae5">- Signs &amp; pushes quorum sync</text>
+  <text x="632" y="324" font-family="ui-monospace, monospace" font-size="11" fill="#d1fae5">- Single-node VRRP MASTER</text>
+  <text x="644" y="343" font-family="ui-monospace, monospace" font-size="11" fill="#a7f3d0">notify runs cleanly</text>
+
+  <!-- Right branch: BACKUP -->
+  <rect x="874" y="238" width="238" height="122" rx="9" fill="#451a03" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="993" y="262" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#fde68a">role === "backup"</text>
+  <text x="890" y="286" font-family="ui-monospace, monospace" font-size="11" fill="#fef3c7">- Throws Standby Read-Only</text>
+  <text x="890" y="305" font-family="ui-monospace, monospace" font-size="11" fill="#fef3c7">- Surfaces masterHint IP</text>
+  <text x="890" y="324" font-family="ui-monospace, monospace" font-size="11" fill="#fef3c7">- Console locks write UI</text>
+  <text x="902" y="343" font-family="ui-monospace, monospace" font-size="11" fill="#fcd34d">unless promoted on /ha</text>
+
+  <!-- Bottom Right: Debian live-build apt.conf -->
+  <rect x="616" y="378" width="496" height="154" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="632" y="402" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">live-build Pinned Snapshot Propagation (build-iso.sh)</text>
+  <rect x="632" y="416" width="464" height="28" rx="6" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+  <text x="644" y="434" font-family="ui-monospace, monospace" font-size="10" fill="#fda4af">99*.conf was bypassed by bare apt-get update in lb installer</text>
+  <rect x="632" y="452" width="464" height="36" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="644" y="474" font-family="ui-monospace, monospace" font-size="10" fill="#6ee7b7">config/apt/apt.conf -&gt; chroot/etc/apt/apt.conf (lb chroot_apt)</text>
+  <text x="632" y="514" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">Writes Acquire::Check-Valid-Until "false"; and tears down cleanly.</text>
+</svg>

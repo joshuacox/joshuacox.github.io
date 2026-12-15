@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="Technical diagram contrasting broken vs fixed flows for K3s Klipper ServiceLB port 443 DNAT hijacks and Android Jetpack DataStore CorruptionException self-healing persistence">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="560" rx="18" fill="url(#bgGrad3)"/>
+  <rect x="14" y="14" width="1132" height="532" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="28" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#f59e0b">KERNEL PREROUTING &amp; MOBILE PERSISTENCE RECOVERY</text>
+  <text x="28" y="68" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Bypassing Klipper :443 DNAT Traps &amp; Healing Corrupt DataStores</text>
+
+  <!-- TOP BAND: Klipper :443 DNAT -->
+  <rect x="28" y="82" width="1104" height="214" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="82" width="1104" height="4" rx="2" fill="#f59e0b"/>
+  <text x="48" y="108" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#fde68a">Track A  //  K3s Klipper ServiceLB :443 PREROUTING Hijack vs. Clean NodePort</text>
+
+  <!-- Row 1 Broken -->
+  <g font-family="ui-monospace, monospace">
+    <rect x="48" y="124" width="200" height="66" rx="8" fill="#131c31" stroke="#f43f5e" stroke-width="1.3"/>
+    <text x="148" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">Inbound :443 TLS</text>
+    <text x="148" y="170" text-anchor="middle" font-size="11" fill="#94a3b8">Control-plane SNI</text>
+
+    <rect x="248" y="156" width="26" height="3" fill="#f43f5e"/>
+    <polygon points="274,151.5 282,157.5 274,163.5" fill="#f43f5e"/>
+
+    <rect x="284" y="124" width="270" height="66" rx="8" fill="#3b0d14" stroke="#f43f5e" stroke-width="1.3"/>
+    <text x="419" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#fecdd3">Klipper nftables PREROUTING</text>
+    <text x="419" y="170" text-anchor="middle" font-size="11" fill="#fda4af">Intercepts :443 -&gt; Pod DNAT</text>
+
+    <rect x="554" y="156" width="26" height="3" fill="#f43f5e"/>
+    <polygon points="580,151.5 588,157.5 580,163.5" fill="#f43f5e"/>
+
+    <rect x="590" y="124" width="260" height="66" rx="8" fill="#3b0d14" stroke="#f43f5e" stroke-width="1.3"/>
+    <text x="720" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#fecdd3">Host Proxy Bypassed</text>
+    <text x="720" y="170" text-anchor="middle" font-size="11" fill="#fda4af">Wrong Ingress TLS endpoint</text>
+
+    <rect x="850" y="156" width="26" height="3" fill="#f43f5e"/>
+    <polygon points="876,151.5 884,157.5 876,163.5" fill="#f43f5e"/>
+
+    <rect x="886" y="124" width="224" height="66" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1.3"/>
+    <text x="998" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#fca5a5">BROKEN · Mesh Stalled</text>
+    <text x="998" y="170" text-anchor="middle" font-size="11" fill="#fecaca">Peer registration hangs</text>
+  </g>
+
+  <!-- Row 2 Fixed -->
+  <g font-family="ui-monospace, monospace">
+    <rect x="48" y="210" width="200" height="66" rx="8" fill="#131c31" stroke="#10b981" stroke-width="1.3"/>
+    <text x="148" y="235" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">Inbound :443 TLS</text>
+    <text x="148" y="256" text-anchor="middle" font-size="11" fill="#94a3b8">Control-plane SNI</text>
+
+    <rect x="248" y="242" width="26" height="3" fill="#10b981"/>
+    <polygon points="274,237.5 282,243.5 274,249.5" fill="#10b981"/>
+
+    <rect x="284" y="210" width="270" height="66" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.3"/>
+    <text x="419" y="235" text-anchor="middle" font-size="12" font-weight="700" fill="#d1fae5">Ingress Moved to NodePort</text>
+    <text x="419" y="256" text-anchor="middle" font-size="11" fill="#6ee7b7">Klipper drops :443 DNAT rule</text>
+
+    <rect x="554" y="242" width="26" height="3" fill="#10b981"/>
+    <polygon points="580,237.5 588,243.5 580,249.5" fill="#10b981"/>
+
+    <rect x="590" y="210" width="260" height="66" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.3"/>
+    <text x="720" y="235" text-anchor="middle" font-size="12" font-weight="700" fill="#d1fae5">Host Proxy Owns :443</text>
+    <text x="720" y="256" text-anchor="middle" font-size="11" fill="#6ee7b7">Terminates TLS -&gt; Mesh API</text>
+
+    <rect x="850" y="242" width="26" height="3" fill="#10b981"/>
+    <polygon points="876,237.5 884,243.5 876,249.5" fill="#10b981"/>
+
+    <rect x="886" y="210" width="224" height="66" rx="8" fill="#022c22" stroke="#34d399" stroke-width="1.3"/>
+    <text x="998" y="235" text-anchor="middle" font-size="12" font-weight="700" fill="#6ee7b7">HTTP/2 200 OK</text>
+    <text x="998" y="256" text-anchor="middle" font-size="11" fill="#a7f3d0">{"status":"pass"}</text>
+  </g>
+
+  <!-- BOTTOM BAND: Android DataStore -->
+  <rect x="28" y="316" width="1104" height="214" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="316" width="1104" height="4" rx="2" fill="#38bdf8"/>
+  <text x="48" y="342" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#bae6fd">Track B  //  Android Jetpack DataStore CorruptionException Self-Healing Pattern</text>
+
+  <!-- Row 1 Broken -->
+  <g font-family="ui-monospace, monospace">
+    <rect x="48" y="358" width="220" height="66" rx="8" fill="#131c31" stroke="#f43f5e" stroke-width="1.3"/>
+    <text x="158" y="383" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">Truncated .preferences_pb</text>
+    <text x="158" y="404" text-anchor="middle" font-size="11" fill="#94a3b8">Partial flash / power loss</text>
+
+    <rect x="268" y="390" width="26" height="3" fill="#f43f5e"/>
+    <polygon points="294,385.5 302,391.5 294,397.5" fill="#f43f5e"/>
+
+    <rect x="304" y="358" width="270" height="66" rx="8" fill="#3b0d14" stroke="#f43f5e" stroke-width="1.3"/>
+    <text x="439" y="383" text-anchor="middle" font-size="12" font-weight="700" fill="#fecdd3">dataStore.data Collector</text>
+    <text x="439" y="404" text-anchor="middle" font-size="11" fill="#fda4af">Throws CorruptionException</text>
+
+    <rect x="574" y="390" width="26" height="3" fill="#f43f5e"/>
+    <polygon points="600,385.5 608,391.5 600,397.5" fill="#f43f5e"/>
+
+    <rect x="610" y="358" width="250" height="66" rx="8" fill="#3b0d14" stroke="#f43f5e" stroke-width="1.3"/>
+    <text x="735" y="383" text-anchor="middle" font-size="12" font-weight="700" fill="#fecdd3">Unhandled Flow Error</text>
+    <text x="735" y="404" text-anchor="middle" font-size="11" fill="#fda4af">Crashes first screen read</text>
+
+    <rect x="860" y="390" width="26" height="3" fill="#f43f5e"/>
+    <polygon points="886,385.5 894,391.5 886,397.5" fill="#f43f5e"/>
+
+    <rect x="896" y="358" width="214" height="66" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1.3"/>
+    <text x="1003" y="383" text-anchor="middle" font-size="12" font-weight="700" fill="#fca5a5">BROKEN · Boot Crash</text>
+    <text x="1003" y="404" text-anchor="middle" font-size="11" fill="#fecaca">Reinstall still loops</text>
+  </g>
+
+  <!-- Row 2 Fixed -->
+  <g font-family="ui-monospace, monospace">
+    <rect x="48" y="444" width="220" height="66" rx="8" fill="#131c31" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="158" y="469" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">Corrupt Proto Detected</text>
+    <text x="158" y="490" text-anchor="middle" font-size="11" fill="#94a3b8">On DataStore open / read</text>
+
+    <rect x="268" y="476" width="26" height="3" fill="#38bdf8"/>
+    <polygon points="294,471.5 302,477.5 294,483.5" fill="#38bdf8"/>
+
+    <rect x="304" y="444" width="270" height="66" rx="8" fill="#083344" stroke="#06b6d4" stroke-width="1.3"/>
+    <text x="439" y="469" text-anchor="middle" font-size="11.5" font-weight="700" fill="#67e8f9">ReplaceFileCorruptionHandler</text>
+    <text x="439" y="490" text-anchor="middle" font-size="11" fill="#bae6fd">{ emptyPreferences() }</text>
+
+    <rect x="574" y="476" width="26" height="3" fill="#38bdf8"/>
+    <polygon points="600,471.5 608,477.5 600,483.5" fill="#38bdf8"/>
+
+    <rect x="610" y="444" width="250" height="66" rx="8" fill="#083344" stroke="#06b6d4" stroke-width="1.3"/>
+    <text x="735" y="469" text-anchor="middle" font-size="11.5" font-weight="700" fill="#67e8f9">Flow .catch { IOException }</text>
+    <text x="735" y="490" text-anchor="middle" font-size="11" fill="#bae6fd">emit(emptyPreferences())</text>
+
+    <rect x="860" y="476" width="26" height="3" fill="#10b981"/>
+    <polygon points="886,471.5 894,477.5 886,483.5" fill="#10b981"/>
+
+    <rect x="896" y="444" width="214" height="66" rx="8" fill="#022c22" stroke="#10b981" stroke-width="1.3"/>
+    <text x="1003" y="469" text-anchor="middle" font-size="12" font-weight="700" fill="#6ee7b7">FIXED · Safe Defaults</text>
+    <text x="1003" y="490" text-anchor="middle" font-size="11" fill="#a7f3d0">Self-heals cleanly</text>
+  </g>
+</svg>
