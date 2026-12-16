@@ -1,6 +1,6 @@
 ---
 title: "The Lab Always Wins: Trailing Newlines in ldap -y, {SSHA512} vs. slapd, Reused ESPs, OCI HelmCharts, Signed UKI Kexec, and HTTP/1.1 DERP Upgrades"
-published: false
+published: true
 layout: post
 disqus: yes
 fbcomments: no
@@ -15,14 +15,14 @@ tags:
   - uefi
   - networking
 photo_url: /img/2026-12-16-lab-proof-hardening-banner.jpg
-description: "A 24-hour systems-engineering dispatch from live lab verification: fixing two silent OpenLDAP code-49 traps (trailing newlines breaking -y secret binds and {SSHA512} failing stock slapd without pw-sha2) plus auto-healing LDAPS tcp/636 rules; shipping selective-partition dual-boot with reused-ESP UUID resolution and copy_boot_without_efi; fixing K3s OCI HelmChart spec.repo rejections and scheduled GHCR digest mirroring (chart 0.1.3); wiring sbsign kexec signing into UKI CI alongside password-policy/port-knock stealth, noninteractive APT locks, masked stock proxies, and daemon-issued JobIds across Axonwall v0.22.12-v0.23.3; and dissecting why RFC 9113 HTTP/2 breaks Headscale DERP 101 upgrades."
+description: "A 24-hour systems-engineering dispatch from live lab verification: fixing two silent OpenLDAP code-49 traps (trailing newlines breaking -y secret binds and {SSHA512} failing stock slapd without pw-sha2) plus auto-healing LDAPS tcp/636 rules; shipping selective-partition dual-boot with reused-ESP UUID resolution and copy_boot_without_efi; fixing K3s OCI HelmChart spec.repo rejections and scheduled GHCR digest mirroring (chart 0.1.3); wiring sbsign kexec signing into UKI CI alongside password-policy/port-knock stealth, noninteractive APT locks, masked stock proxies, and daemon-issued JobIds across Axonwall v0.22.12-v0.23.5; and dissecting why RFC 9113 HTTP/2 breaks Headscale DERP 101 upgrades."
 ---
 
 Unit tests prove your code agrees with **your own assumptions**. Live lab VMs and real binaries prove your assumptions against reality—and reality rarely grades on a curve.
 
-Over the last 24 hours, live integration proofs across [`axonwall/axonwall`](https://github.com/axonwall/axonwall) (**[PR #304](https://github.com/axonwall/axonwall/pull/304)** and **[PR #305](https://github.com/axonwall/axonwall/pull/305)** across `v0.22.12`–`v0.23.3`), [`axonwall/charts`](https://github.com/axonwall/charts) (**[PR #4](https://github.com/axonwall/charts/pull/4)**), and [`Tekromancy/blog`](https://github.com/Tekromancy/blog) (`0598d47`) exposed five classic systems-engineering lies: a password file with an extra `0x0a` newline, a unit-tested hash scheme compiled out of `slapd`, an installer assuming it owns every EFI System Partition it sees, a Kubernetes CRD running `helm repo add` on an `oci://` registry URL, and HTTP/2 ALPN quietly outlawing a WebSocket-like `101 Switching Protocols` relay upgrade.
+Over the last 24 hours, live integration proofs across [`axonwall/axonwall`](https://github.com/axonwall/axonwall) (**[PR #304](https://github.com/axonwall/axonwall/pull/304)** and **[PR #305](https://github.com/axonwall/axonwall/pull/305)**, merged after `v0.23.3` was cut and carried by this morning's `v0.23.5` — `v0.23.3` does not contain them), [`axonwall/charts`](https://github.com/axonwall/charts) (**[PR #4](https://github.com/axonwall/charts/pull/4)**), and [`Tekromancy/blog`](https://github.com/Tekromancy/blog) (`0598d47`) exposed five classic systems-engineering lies: a password file with an extra `0x0a` newline, a unit-tested hash scheme compiled out of `slapd`, an installer assuming it owns every EFI System Partition it sees, a Kubernetes CRD running `helm repo add` on an `oci://` registry URL, and HTTP/2 ALPN quietly outlawing a WebSocket-like `101 Switching Protocols` relay upgrade.
 
-![24-Hour Systems Engineering Dispatch for Dec 15 to Dec 16, 2026 summarizing PR 304 and 305 across Axonwall v0.22.12 to v0.23.3, OpenLDAP -y newline and SSHA512 fixes, selective dual-boot reused ESP handling, K3s OCI HelmChart rendering, sbsign UKI signing, and HTTP/1.1 DERP upgrades](/img/2026-12-16-systems-engineering-pulse.svg)
+![24-Hour Systems Engineering Dispatch for Dec 15 to Dec 16, 2026 summarizing PR 304 and 305 across Axonwall v0.22.12 to v0.23.5, OpenLDAP -y newline and SSHA512 fixes, selective dual-boot reused ESP handling, K3s OCI HelmChart rendering, sbsign UKI signing, and HTTP/1.1 DERP upgrades](/img/2026-12-16-systems-engineering-pulse.svg)
 
 ---
 
@@ -93,9 +93,9 @@ When a K3s cluster fails to pull a chart hosted in an OCI registry, check how `s
 
 ---
 
-## 4. `v0.23.0`–`v0.23.3`: CI `sbsign` UKI Kexec Signing, Password Policy & Masking Stock Proxies
+## 4. `v0.23.0`–`v0.23.5`: CI `sbsign` UKI Kexec Signing, Password Policy & Masking Stock Proxies
 
-Rounding out the `axonwall` release cadence across `v0.22.12` -> **`v0.23.3`** (with matching docs synced in [`axonwall/axonwall.com`](https://github.com/axonwall/axonwall.com)):
+Rounding out the `axonwall` release cadence across `v0.22.12` -> **`v0.23.5`** (with matching docs synced in [`axonwall/axonwall.com`](https://github.com/axonwall/axonwall.com)). One sequencing trap worth naming: `v0.23.3` was cut from a side branch before #304/#305 merged, so it does **not** contain the lab fixes above — `v0.23.5`, published this morning from `main`, is the first release that carries them:
 
 - **CI `sbsign` Kexec Signing & OpenEBS RWX UI (`12b844aa` → `f79114eb`):** `.github/workflows/build-iso.yml` now installs `sbsigntool`, stages signing keys via `mktemp` (`0600` + `trap rm EXIT`), and passes `--kexec-sign-cert` / `--kexec-sign-key` directly into `build-edge-uki.sh` so Secure Boot `kexec_file_load` accepts freshly built `.efi` images natively, alongside an OpenEBS RWX StorageClass console page (`/k3s/storage`).
 - **Unified Password Policy & Port-Knock Stealth (`df824675`, `v0.23.0`):** Consolidated password complexity rules, mandatory force-reset flows, time-bounded one-time `/reset-password` tokens, and `nftables` port-knock stealth helpers.
@@ -107,23 +107,23 @@ Rounding out the `axonwall` release cadence across `v0.22.12` -> **`v0.23.3`** (
 
 ## 5. Why `HTTP/2` Control Works While Headscale `GET /derp` Silently Drops Peers (`Tekromancy/blog` `0598d47`)
 
-Once TLS reaches a Headscale host proxy cleanly, NAT-bound peers often show a bizarre split personality: control-plane endpoints (`/register`, `/derp/latency-check`, `/machine/map`) return `HTTP/2 200 OK`, yet `magicsock` logs `derp-999 does not know about peer` and every relayed packet vanishes.
+Once TLS reaches a Headscale host proxy cleanly, NAT-bound peers often show a bizarre split personality: control-plane traffic (the `/key` fetch, the `/ts2021` Noise upgrade carrying the NetMap, `/derp/latency-check`) looks healthy, yet `magicsock` logs `derp-999 does not know about peer` and every relayed packet vanishes.
 
 Three protocol details documented in [`Tekromancy/blog`](https://github.com/Tekromancy/blog) (`0598d47`) explain the trap:
 
 1. **RFC 9113 Forbids `Connection: Upgrade` Over `HTTP/2` (`h2`):** Headscale's DERP relay is not HTTP/2 extended-CONNECT WebSockets—it upgrades raw HTTP/1.1 TCP via `Connection: Upgrade` + `Upgrade: DERP` returning **`101 Switching Protocols`**. If a custom dialer negotiates TLS ALPN `["h2", "http/1.1"]`, HTTP/2 wins for control calls and breaks `GET /derp`. Clients **must pin `NextProtos: ["http/1.1"]`** before the TLS handshake starts.
 2. **L4 SNI Passthrough Over L7 Header Normalization:** Forwarding `mesh.example.net` via L4 TLS passthrough (`req.ssl_sni`) preserves `Connection` and `Upgrade: DERP` untouched all the way to Headscale.
-3. **Explicit `DERPMap.Node.IPv4` + 5-Byte Binary Switch Frames:** Embedded WireGuard runtimes often require an explicit IPv4 literal inside custom `DERPMap` entries (e.g., `198.51.100.10`) alongside `HostName`. Once upgraded (`101`), HTTP vanishes completely into 5-byte binary frames:
+3. **Explicit `DERPMap.Node.IPv4` + 5-Byte Binary Switch Frames:** A blank `IPv4` in a custom `DERPMap` entry is worth auditing — stock clients fall back to DNS, but embedded WireGuard runtimes may not, so an explicit IPv4 literal (e.g., `198.51.100.10`) alongside `HostName` removes the ambiguity. Once upgraded (`101`), HTTP vanishes completely into 5-byte binary frames:
 
 ```text
 +---------------+------------------------------------+------------------------------------+
 | FrameType (1B)| Length (4B big-endian uint32)      | Payload (Length bytes)             |
 +---------------+------------------------------------+------------------------------------+
-  0x01 ServerKey:  [Magic + 32B Server Public Key]
-  0x02 ClientInfo: [32B Client NodeKey + Metadata -> Registers Peer Socket in Switch]
+  0x01 ServerKey:  [8B Magic "DERP" + key + 32B Server Public Key]
+  0x02 ClientInfo: [32B Client NodeKey + 24B Nonce + Metadata -> Registers Peer Socket in Switch]
   0x04 SendPacket: [32B Dest NodeKey + Outer WireGuard/Disco Encrypted Bytes]
   0x05 RecvPacket: [32B Src NodeKey  + Encrypted Bytes Forwarded to Dest Socket]
-  0x06 PeerGone:   [32B Missing NodeKey + 1B Reason (0x01 = not connected)]
+  0x08 PeerGone:   [32B Missing NodeKey + 1B Reason (0x01 = not connected); 0x06 is KeepAlive]
 ```
 
 ![Diagram contrasting K3s OCI HelmChart spec.chart omission of spec.repo and CI sbsign UKI signing on top against RFC 9113 HTTP/2 ALPN DERP failures versus HTTP/1.1 101 Switching Protocols below](/img/2026-12-16-oci-uki-and-derp-upgrade.svg)

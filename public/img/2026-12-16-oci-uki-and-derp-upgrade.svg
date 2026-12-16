@@ -34,7 +34,7 @@
   <text x="618" y="178" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#67e8f9">build-iso.yml: mktemp 0600 PEMs + trap rm EXIT + sbsigntool</text>
   <text x="618" y="198" font-family="ui-monospace, monospace" font-size="9.5" fill="#bae6fd">Passes --kexec-sign-cert &amp; --kexec-sign-key to sign .efi binaries</text>
   <rect x="606" y="222" width="490" height="56" rx="6" fill="#022c22" stroke="#10b981" stroke-width="1"/>
-  <text x="618" y="242" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.23.0-v0.23.3: Unified password policy + port-knock + OpenEBS RWX UI</text>
+  <text x="618" y="242" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.23.0-v0.23.5: Unified password policy + port-knock + OpenEBS RWX UI</text>
   <text x="618" y="262" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">DPkg::Lock::Timeout=300 · masked caddy/nginx · daemon-issued JobId</text>
 
   <!-- BOTTOM BAND -->
@@ -46,7 +46,7 @@
   <g font-family="ui-monospace, monospace">
     <rect x="48" y="366" width="230" height="72" rx="8" fill="#131c31" stroke="#f43f5e" stroke-width="1.3"/>
     <text x="163" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f8fafc">Default TLS ALPN: h2</text>
-    <text x="163" y="414" text-anchor="middle" font-size="10" fill="#94a3b8">/machine/map works (HTTP/2)</text>
+    <text x="163" y="414" text-anchor="middle" font-size="10" fill="#94a3b8">/ts2021 Noise works</text>
 
     <rect x="278" y="400" width="26" height="3" fill="#f43f5e"/>
     <polygon points="304,395.5 312,401.5 304,407.5" fill="#f43f5e"/>
@@ -66,7 +66,7 @@
     <polygon points="886,395.5 894,401.5 886,407.5" fill="#f43f5e"/>
 
     <rect x="896" y="366" width="214" height="72" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1.3"/>
-    <text x="1003" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fca5a5">FramePeerGone (0x06)</text>
+    <text x="1003" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fca5a5">FramePeerGone (0x08)</text>
     <text x="1003" y="414" text-anchor="middle" font-size="10" fill="#fecaca">Peer route silently dropped</text>
   </g>
 
