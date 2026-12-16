@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580" role="img" aria-label="Architecture diagram showing K3s OCI HelmChart spec.repo fix plus CI sbsign UKI kexec signing on top, and RFC 9113 HTTP/2 vs HTTP/1.1 101 Upgrade: DERP 5-byte binary frame switch below">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="580" rx="18" fill="url(#bgGrad3)"/>
+  <rect x="14" y="14" width="1132" height="552" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="28" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#f59e0b">CLUSTER PACKAGING, UKI SIGNING &amp; BINARY RELAY TRANSPORT</text>
+  <text x="28" y="68" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">K3s OCI HelmCharts, CI sbsign &amp; HTTP/1.1 Upgrade: DERP</text>
+
+  <!-- TOP BAND -->
+  <rect x="28" y="84" width="1104" height="224" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="84" width="1104" height="4" rx="2" fill="#a855f7"/>
+  <text x="48" y="110" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#e9d5ff">Track A  //  K3s OCI HelmChart CRD Fix (1170a21d + charts#4) &amp; CI sbsign UKI Pipeline (f79114eb)</text>
+
+  <!-- Top Left Card -->
+  <rect x="48" y="124" width="522" height="168" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="64" y="146" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fde68a">K3s HelmChart OCI Registry Rejection -&gt; Full spec.chart Form</text>
+  <rect x="64" y="158" width="490" height="52" rx="6" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+  <text x="76" y="177" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#fda4af">BROKEN: spec.repo: oci://ghcr.io/axonwall/charts + chart: freeipa</text>
+  <text x="76" y="196" font-family="ui-monospace, monospace" font-size="9.5" fill="#fecdd3">K3s helm job calls `helm repo add` on spec.repo and rejects oci://</text>
+  <rect x="64" y="218" width="490" height="60" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="76" y="238" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#6ee7b7">FIXED: Omit spec.repo; chart: oci://ghcr.io/axonwall/charts/&lt;name&gt;</text>
+  <text x="76" y="257" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">charts#4 scheduled mirror-sync.py pins FreeIPA image digests (0.1.3)</text>
+
+  <!-- Top Right Card -->
+  <rect x="590" y="124" width="522" height="168" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="606" y="146" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#6ee7b7">CI sbsign Kexec UKI Signing &amp; Daemon Operations Hardening</text>
+  <rect x="606" y="158" width="490" height="56" rx="6" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+  <text x="618" y="178" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#67e8f9">build-iso.yml: mktemp 0600 PEMs + trap rm EXIT + sbsigntool</text>
+  <text x="618" y="198" font-family="ui-monospace, monospace" font-size="9.5" fill="#bae6fd">Passes --kexec-sign-cert &amp; --kexec-sign-key to sign .efi binaries</text>
+  <rect x="606" y="222" width="490" height="56" rx="6" fill="#022c22" stroke="#10b981" stroke-width="1"/>
+  <text x="618" y="242" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.23.0-v0.23.3: Unified password policy + port-knock + OpenEBS RWX UI</text>
+  <text x="618" y="262" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">DPkg::Lock::Timeout=300 · masked caddy/nginx · daemon-issued JobId</text>
+
+  <!-- BOTTOM BAND -->
+  <rect x="28" y="324" width="1104" height="228" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="324" width="1104" height="4" rx="2" fill="#38bdf8"/>
+  <text x="48" y="350" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#bae6fd">Track B  //  RFC 9113 HTTP/2 Control vs. HTTP/1.1 Upgrade: DERP Binary Switch (Tekromancy/blog)</text>
+
+  <!-- Row 1 Broken -->
+  <g font-family="ui-monospace, monospace">
+    <rect x="48" y="366" width="230" height="72" rx="8" fill="#131c31" stroke="#f43f5e" stroke-width="1.3"/>
+    <text x="163" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f8fafc">Default TLS ALPN: h2</text>
+    <text x="163" y="414" text-anchor="middle" font-size="10" fill="#94a3b8">/machine/map works (HTTP/2)</text>
+
+    <rect x="278" y="400" width="26" height="3" fill="#f43f5e"/>
+    <polygon points="304,395.5 312,401.5 304,407.5" fill="#f43f5e"/>
+
+    <rect x="314" y="366" width="260" height="72" rx="8" fill="#3b0d14" stroke="#f43f5e" stroke-width="1.3"/>
+    <text x="444" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fecdd3">GET /derp (Upgrade: DERP)</text>
+    <text x="444" y="414" text-anchor="middle" font-size="10" fill="#fda4af">RFC 9113 bans Upgrade on h2</text>
+
+    <rect x="574" y="400" width="26" height="3" fill="#f43f5e"/>
+    <polygon points="600,395.5 608,401.5 600,407.5" fill="#f43f5e"/>
+
+    <rect x="610" y="366" width="250" height="72" rx="8" fill="#3b0d14" stroke="#f43f5e" stroke-width="1.3"/>
+    <text x="735" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fecdd3">DERP Switch Missing Key</text>
+    <text x="735" y="414" text-anchor="middle" font-size="10" fill="#fda4af">Zero registered relay conn</text>
+
+    <rect x="860" y="400" width="26" height="3" fill="#f43f5e"/>
+    <polygon points="886,395.5 894,401.5 886,407.5" fill="#f43f5e"/>
+
+    <rect x="896" y="366" width="214" height="72" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1.3"/>
+    <text x="1003" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fca5a5">FramePeerGone (0x06)</text>
+    <text x="1003" y="414" text-anchor="middle" font-size="10" fill="#fecaca">Peer route silently dropped</text>
+  </g>
+
+  <!-- Row 2 Fixed -->
+  <g font-family="ui-monospace, monospace">
+    <rect x="48" y="456" width="230" height="76" rx="8" fill="#131c31" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="163" y="482" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7dd3fc">ALPN ["http/1.1"] + IPv4</text>
+    <text x="163" y="502" text-anchor="middle" font-size="10" fill="#bae6fd">Explicit DERPMap Node.IPv4</text>
+    <text x="163" y="518" text-anchor="middle" font-size="9.5" fill="#94a3b8">(e.g. 198.51.100.10)</text>
+
+    <rect x="278" y="492" width="26" height="3" fill="#38bdf8"/>
+    <polygon points="304,487.5 312,493.5 304,499.5" fill="#38bdf8"/>
+
+    <rect x="314" y="456" width="260" height="76" rx="8" fill="#083344" stroke="#06b6d4" stroke-width="1.3"/>
+    <text x="444" y="482" text-anchor="middle" font-size="11.5" font-weight="700" fill="#67e8f9">L4 Pass (req.ssl_sni)</text>
+    <text x="444" y="502" text-anchor="middle" font-size="10" fill="#bae6fd">Preserves Connection &amp; Upgrade</text>
+    <text x="444" y="518" text-anchor="middle" font-size="9.5" fill="#7dd3fc">No HTTP L7 header stripping</text>
+
+    <rect x="574" y="492" width="26" height="3" fill="#38bdf8"/>
+    <polygon points="600,487.5 608,493.5 600,499.5" fill="#38bdf8"/>
+
+    <rect x="610" y="456" width="250" height="76" rx="8" fill="#083344" stroke="#06b6d4" stroke-width="1.3"/>
+    <text x="735" y="482" text-anchor="middle" font-size="11.5" font-weight="700" fill="#67e8f9">101 Switching Protocols</text>
+    <text x="735" y="502" text-anchor="middle" font-size="10" fill="#bae6fd">GET /derp hands off raw TCP</text>
+    <text x="735" y="518" text-anchor="middle" font-size="9.5" fill="#7dd3fc">0x01 ServerKey + 0x02 ClientInfo</text>
+
+    <rect x="860" y="492" width="26" height="3" fill="#10b981"/>
+    <polygon points="886,487.5 894,493.5 886,499.5" fill="#10b981"/>
+
+    <rect x="896" y="456" width="214" height="76" rx="8" fill="#022c22" stroke="#10b981" stroke-width="1.3"/>
+    <text x="1003" y="482" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6ee7b7">5-Byte Binary Switch</text>
+    <text x="1003" y="502" text-anchor="middle" font-size="10" fill="#a7f3d0">0x04 Send -&gt; 0x05 Recv</text>
+    <text x="1003" y="518" text-anchor="middle" font-size="9.5" fill="#6ee7b7">Relay backplane online</text>
+  </g>
+</svg>

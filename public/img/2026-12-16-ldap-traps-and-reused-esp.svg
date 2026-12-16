@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580" role="img" aria-label="Technical diagram showing two silent OpenLDAP code-49 bind failures (trailing newline in -y secret files and SSHA512 rejected by stock slapd without pw-sha2) alongside selective dual-boot reused ESP UUID resolution and copy_boot_without_efi">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="580" rx="18" fill="url(#bgGrad2)"/>
+  <rect x="14" y="14" width="1132" height="552" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="28" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#22d3ee">LAB PROOF ROOT-CAUSE ANATOMY</text>
+  <text x="28" y="68" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">OpenLDAP Code-49 Bind Traps &amp; Selective Dual-Boot Reused ESPs</text>
+
+  <!-- LEFT PANEL -->
+  <rect x="28" y="84" width="536" height="468" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="84" width="536" height="4" rx="2" fill="#06b6d4"/>
+  <text x="48" y="112" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#67e8f9">Two Silent OpenLDAP Code-49 Traps (axonwalld)</text>
+
+  <!-- Trap 1 -->
+  <rect x="48" y="128" width="496" height="184" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="64" y="152" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Trap 1: Trailing Newline (\n) in ldap -y Secret Files (ffcb9b10)</text>
+
+  <rect x="64" y="164" width="464" height="54" rx="7" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+  <text x="76" y="185" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#fda4af">BROKEN: writeSecretFile(staged, []byte(newCred + "\n"), 0600)</text>
+  <text x="76" y="205" font-family="ui-monospace, monospace" font-size="9.5" fill="#fecdd3">ldapwhoami -y sends every byte verbatim -&gt; extra 0x0a -&gt; Code 49</text>
+
+  <rect x="64" y="226" width="464" height="54" rx="7" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="76" y="247" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#6ee7b7">FIXED: writeSecretFile(staged, []byte(strings.TrimSpace(val)), 0600)</text>
+  <text x="76" y="267" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">Zero trailing newline across daemon, SSSD &amp; HA replication files</text>
+
+  <text x="64" y="299" font-family="ui-monospace, monospace" font-size="9.5" fill="#94a3b8">Verified via secret_newline_lab_test.go in PR #304.</text>
+
+  <!-- Trap 2 -->
+  <rect x="48" y="324" width="496" height="212" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="64" y="348" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Trap 2: {SSHA512} Hashes vs. Stock slapd (3c0a2e7c)</text>
+
+  <rect x="64" y="360" width="464" height="52" rx="7" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+  <text x="76" y="381" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#fda4af">MASKED: Pure-Go VerifySSHA accepted {SSHA512} in unit tests</text>
+  <text x="76" y="400" font-family="ui-monospace, monospace" font-size="9.5" fill="#fecdd3">Stock slapd omits pw-sha2 module -&gt; live binds fail Code 49</text>
+
+  <rect x="64" y="420" width="464" height="58" rx="7" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="76" y="441" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#6ee7b7">FIXED: Mint 16-byte salted {SSHA} &amp; self-heal {SSHA512}</text>
+  <text x="76" y="460" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">Re-converges olcRootPW + live ldapwhoami -y smoke tests</text>
+
+  <rect x="64" y="486" width="464" height="36" rx="7" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1"/>
+  <text x="76" y="509" font-family="ui-monospace, monospace" font-size="9.5" fill="#bae6fd">7b515053: Auto-heals missing LDAPS tcp/636 rule when K3s + slapd run</text>
+
+  <!-- RIGHT PANEL -->
+  <rect x="596" y="84" width="536" height="468" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="596" y="84" width="536" height="4" rx="2" fill="#10b981"/>
+  <text x="616" y="112" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#6ee7b7">Selective Dual-Boot on a Reused Windows ESP (2ce6801f)</text>
+
+  <!-- GPT Layout Bar -->
+  <rect x="616" y="128" width="496" height="92" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="632" y="150" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#cbd5e1">GPT DISK (SELECTIVE_PARTITIONS=1 · Exact-Erase Match)</text>
+  <g font-family="ui-monospace, monospace" font-size="10" font-weight="700">
+    <rect x="632" y="164" width="110" height="40" rx="5" fill="#451a03" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="687" y="182" text-anchor="middle" fill="#fde68a">ESP (SYSTEM)</text>
+    <text x="687" y="196" text-anchor="middle" font-size="8.5" fill="#fcd34d">reused FAT32</text>
+
+    <rect x="748" y="164" width="128" height="40" rx="5" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+    <text x="812" y="182" text-anchor="middle" fill="#cbd5e1">Foreign OS</text>
+    <text x="812" y="196" text-anchor="middle" font-size="8.5" fill="#94a3b8">untouched</text>
+
+    <rect x="882" y="164" width="104" height="40" rx="5" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+    <text x="934" y="182" text-anchor="middle" fill="#6ee7b7">axon_root</text>
+    <text x="934" y="196" text-anchor="middle" font-size="8.5" fill="#a7f3d0">ZFS / ext4</text>
+
+    <rect x="992" y="164" width="104" height="40" rx="5" fill="#083344" stroke="#06b6d4" stroke-width="1.2"/>
+    <text x="1044" y="182" text-anchor="middle" fill="#67e8f9">axon_data</text>
+    <text x="1044" y="196" text-anchor="middle" font-size="8.5" fill="#bae6fd">state pool</text>
+  </g>
+
+  <!-- Bug A -->
+  <rect x="616" y="232" width="496" height="146" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="632" y="255" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Bug A: Hardcoded LABEL=AXON_EFI Broke Reused ESP Mounts</text>
+
+  <rect x="632" y="268" width="464" height="44" rx="7" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+  <text x="644" y="286" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#fda4af">BROKEN: /etc/fstab looked for LABEL=AXON_EFI on Windows "SYSTEM" ESP</text>
+  <text x="644" y="302" font-family="ui-monospace, monospace" font-size="9.5" fill="#fecdd3">Result: /boot/efi mount failed at boot -&gt; emergency mode drop</text>
+
+  <rect x="632" y="320" width="464" height="46" rx="7" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="644" y="338" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#6ee7b7">FIXED: esp_fstab_src() resolves blkid UUID -&gt; PARTUUID -&gt; dev path</text>
+  <text x="644" y="354" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">Case preserved for vfat UUIDs; wired into ZBM syslinux hookroot</text>
+
+  <!-- Bug B -->
+  <rect x="616" y="390" width="496" height="146" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="632" y="413" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Bug B: Non-Squashfs /boot Fallback Overwrote Foreign EFI/</text>
+
+  <rect x="632" y="426" width="464" height="44" rx="7" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+  <text x="644" y="444" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#fda4af">BROKEN: Wholesale /boot copy overwrote EFI/Boot/bootx64.efi</text>
+  <text x="644" y="460" font-family="ui-monospace, monospace" font-size="9.5" fill="#fecdd3">Also leaked installer EFI/debian tree onto the shared ESP</text>
+
+  <rect x="632" y="478" width="464" height="46" rx="7" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="644" y="496" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#6ee7b7">FIXED: copy_boot_without_efi() skips efi|EFI during root copy</text>
+  <text x="644" y="512" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">Bootloader phase populates ONLY EFI/axonwall/ cleanly on shared ESP</text>
+</svg>
