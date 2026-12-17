@@ -9,7 +9,7 @@
   <rect width="1160" height="580" rx="18" fill="url(#bgGrad2)"/>
   <rect x="14" y="14" width="1132" height="552" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
 
-  <text x="28" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#22d3ee">IN-KERNEL TELEMETRY &amp; ZERO-FALSE-POSITIVE ORACLES</text>
+  <text x="28" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#22d3ee">IN-KERNEL TELEMETRY &amp; ADVISORY HINTS, SAFE ORACLES</text>
   <text x="28" y="68" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Splitting eBPF DNS Hints, Client-SYN JA4T &amp; 15s BPF-LSM Refresh</text>
 
   <!-- LEFT PANEL -->
@@ -46,7 +46,7 @@
   <rect x="48" y="452" width="496" height="84" rx="9" fill="#022c22" stroke="#34d399" stroke-width="1.2"/>
   <text x="64" y="474" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#6ee7b7">3. Safe Remediation &amp; AI-Teacher Guardrail</text>
   <text x="64" y="495" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">Never blackholes own IPs, RFC1918, CGNAT, loopback or resolvers</text>
-  <text x="64" y="515" font-family="ui-monospace, monospace" font-size="9.5" fill="#a7f3d0">Issues sinkhole_dns on exfil domain; strips unsafe teacher plans</text>
+  <text x="64" y="515" font-family="ui-monospace, monospace" font-size="9.5" fill="#a7f3d0">Internal source: sinkhole_dns; strips unsafe teacher plans</text>
 
   <!-- RIGHT PANEL -->
   <rect x="596" y="84" width="536" height="468" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>

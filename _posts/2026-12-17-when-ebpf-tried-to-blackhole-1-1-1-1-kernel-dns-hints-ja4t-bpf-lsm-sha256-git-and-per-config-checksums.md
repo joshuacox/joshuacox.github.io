@@ -1,6 +1,6 @@
 ---
 title: "When eBPF Tried to Blackhole 1.1.1.1: Splitting Kernel DNS Hints, Spec JA4T, Live BPF-LSM Inode Refresh, SHA-256 Git CI, and Per-Config Checksums"
-published: false
+published: true
 layout: post
 disqus: yes
 fbcomments: no
@@ -52,7 +52,7 @@ if (iph.protocol == IPPROTO_UDP && dst_port == 53 && l7_avail >= 32) {
 }
 ```
 
-- **Userspace parses `qname`, computes real Shannon entropy, and enforces safe targets (`771b8791`):** `threat_harvester_dns.go` requires a `>= 32`-byte label with `>= 3.8` bits/char entropy *and* batch volume `>= 3` (`>= 8` queries with `TXT`/`NULL` or a `>= 60`-char `qname` against known resolvers). Meanwhile, `recommendedMcpTool` refuses to target protected own IPs, RFC1918, CGNAT, link-local, loopback, or public resolvers—issuing `sinkhole_dns` for internal exfiltration domains and stripping unsafe recommendations even if a teacher LLM suggests them.
+- **Userspace parses `qname`, computes real Shannon entropy, and enforces safe targets (`771b8791`):** `threat_harvester_dns.go` requires a `>= 32`-byte label with `>= 3.8` bits/char entropy *and* batch volume `>= 3` (`>= 8` queries with `TXT`/`NULL` or a `>= 60`-char `qname` against known resolvers). Meanwhile, `recommendedMcpTool` refuses to target protected own IPs, RFC1918, CGNAT, link-local, loopback, or public resolvers—issuing `sinkhole_dns` when the source is internal (operator review otherwise) and stripping unsafe recommendations even if a teacher LLM suggests them.
 
 ![Dual-deck brushed titanium cutaway showing raw cyan and amber packet pulses entering an emerald kernel slit while only long-wavelength pulses escalate vertically into a sapphire optical prism analyzer](/img/2026-12-17-ebpf-kernel-userspace-filter.jpg)
 
@@ -96,7 +96,7 @@ Refactoring shared utilities without checking bundler reachability is one of the
 2. **Why `blkid` Alone Misses EFI Partitions + Phantom WAN Routes (`PR #306`):**
    On real hardware, `util-linux blkid` never emits `PARTTYPE`, leaving selective installers blind to unlabelled EFI System Partitions (`c12a7328-f81f-11d2-ba4b-00a0c93ec93b`). Commit `dbdeef44` parses raw GPT/MBR headers from the first `256 KiB` of the disk (`EnumerateExistingPartitions`), preferring typed ESPs while retaining a label fallback for `AXON_EFI`. Meanwhile, `ab199698` and `8dae1c46` stop phantom/non-existent WAN interfaces from suppressing the active LAN default route.
 3. **CI Pins, Cosign/SBOM & Timeouts (`PR #310`–`#312`):**
-   Pinned Node/Go setups across build workflows, added `cosign` + SBOM attestation and Helm lint flags to container builds, fixed YAML indentation regressions (`31764e60`), and bumped controller test timeouts for full e2e runs.
+   Pinned Node/Go setups across build workflows, added `cosign` + SBOM attestation and Helm lint flags to container builds, fixed YAML indentation regressions (`31764e60`), and raised the controller test-file timeout from `30s` to `120s` after a cumulative e2e file was cancelled at exactly `30,001ms` with zero failures.
 
 ![Dark studio hardware macro showing a machined titanium magnetic ring illuminating fresh emerald security pins while ejecting dimmed amber shards beside a sapphire hexagonal vault linked by twin fiber conduits](/img/2026-12-17-lsm-inode-ring-and-sha256-vault.jpg)
 
@@ -107,7 +107,7 @@ Refactoring shared utilities without checking bundler reachability is one of the
 Outside core firewall work, three infrastructure repos tackled Git internals, DNS plan atomicity, and monorepo splits:
 
 - **`axonwall/repospec` & `GIT_DEFAULT_HASH=sha256` (`14a3fd1`, `71bf9ab`, `ed34ff2`):**
-  Shipped the `repospec` CLI and Next.js static site (`6,231+` insertions) with tamper-proof spec locking, Spec Kit integration, and OpenAI-compatible plus direct provider routing. When CI workflows tripped on a **SHA-256 object-format Git repository**, setting `GIT_DEFAULT_HASH: sha256` in the checkout step fixed `actions/checkout@v4` immediately across both CI and GitHub Pages deployments:
+  Shipped the `repospec` CLI and Next.js static site (`6,231` insertions in the initial CLI commit) with tamper-proof spec locking, Spec Kit integration, and OpenAI-compatible plus direct provider routing. When CI workflows tripped on a **SHA-256 object-format Git repository**, setting `GIT_DEFAULT_HASH: sha256` in the checkout step fixed `actions/checkout@v4` immediately across both CI and GitHub Pages deployments:
 
   ```yaml
   - name: Checkout repository
@@ -119,7 +119,7 @@ Outside core firewall work, three infrastructure repos tackled Git internals, DN
 - **`SyncLift/netosync#7` — Killing Placebo Checksums:**
   Live DNS testing exposed two flaws in `scripts/octodns_sync.py`: when bundled configs omitted checksum enablement, passing a bogus checksum succeeded silently, and using a *single* global checksum across dual configs allowed partial commits where one config applied and the other failed. Binding per-config checksums, refusing count mismatches pre-apply, and forcing checksum computation closed both loopholes (`44/44` tests green).
 - **Monorepo Splits & Release Pipelines:**
-  Converted [`DeckNexus/decknexus`](https://github.com/DeckNexus/decknexus) into a `pnpm` monorepo (`apps/web`, `plugins/decknexus`) at `v0.3.0`, extracted [`WatchTalk/watchtalk-wearos`](https://github.com/WatchTalk/watchtalk-wearos) with intact git history via `git subtree split`, landed Kasm/Guacamole storage and liveness fixes in [`DeployCoop/vigilant-octo-waffle#183`](https://github.com/DeployCoop/vigilant-octo-waffle/pull/183), bumped `namgen` to `v2.1.0`, and merged trust/SEO remediation in [`Tekromancy/blog#1`](https://github.com/Tekromancy/blog/pull/1).
+  Converted [`DeckNexus/decknexus`](https://github.com/DeckNexus/decknexus) into a `pnpm` monorepo (`apps/web`, `plugins/decknexus`) at `v0.3.0`, stood up [`WatchTalk/watchtalk-wearos`](https://github.com/WatchTalk/watchtalk-wearos) as its own repo carrying its earlier history, landed Kasm agent-config docs, Guacamole `storageClassName`, `CreateNamespace` headers, and Supabase studio liveness fixes in [`DeployCoop/vigilant-octo-waffle#183`](https://github.com/DeployCoop/vigilant-octo-waffle/pull/183), bumped `namgen` to `v2.1.0`, and merged trust/SEO remediation in [`Tekromancy/blog#1`](https://github.com/Tekromancy/blog/pull/1).
 
 ![Architecture diagram contrasting Next.js node:net client-bundle revert, raw 256 KiB GPT PARTTYPE probing, and GIT_DEFAULT_HASH=sha256 CI on top against SyncLift/netosync PR 7 atomic per-config checksum validation below](/img/2026-12-17-client-bundle-sha256-and-checksums.svg)
 
@@ -130,7 +130,7 @@ Outside core firewall work, three infrastructure repos tackled Git internals, DN
 | Component / Repo | Failure Mode Caught | Structural Fix | Verified Scope |
 | :--- | :--- | :--- | :--- |
 | **eBPF DNS Oracle (`#308`)** | `src_port==53` flagged resolver replies (~93% FP) | Query-only `QR=0` + `>=32B` kernel hint, Shannon `>=3.8`, resolver whitelist | `amd64`/`arm64` `.o` + Go tests |
-| **Features & LSM (`#313`/`#314`)** | Server `SYN-ACK` JA4T, stale post-boot inodes, blocked `docker0` | Client-SYN JA4T, slow-drip SNI, `15s` inode evict, `br-*` nft accepts | `623/623` lib + `22` harvester tests |
+| **Features & LSM (`#313`/`#314`)** | Server `SYN-ACK` JA4T, stale post-boot inodes, blocked `docker0` | Client-SYN JA4T, slow-drip SNI, `15s` inode evict, `br-*` nft accepts | `623/623` lib (`#314`) + `22` harvester tests (`#313`) |
 | **Routes, ESP & UI (`#306`/`#309`)** | `blkid` lacks `PARTTYPE`; `node:net` broke Next UI; phantom WAN | Raw `256 KiB` GPT header probe; pure-JS IP validator; LAN route guard | `esp_discovery_test` + Next build |
 | **`axonwall/repospec`** | `actions/checkout@v4` failed on SHA-256 Git repo | Added `GIT_DEFAULT_HASH: sha256` + shipped CLI & direct providers | CI + Pages workflows green |
 | **`SyncLift/netosync#7`** | Placebo optional checksums & partial dual-config commits | Forced checksum compute + per-config hash vector & pre-apply count check | `44/44` pytest + `ruff` clean |
