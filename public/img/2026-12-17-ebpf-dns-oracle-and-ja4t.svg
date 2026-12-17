@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580" role="img" aria-label="Technical diagram showing Axonwall PR #308 eBPF DNS query-only hint plus userspace Shannon entropy and unsafe-target guard stopping false blackholes on 1.1.1.1 and 8.8.8.8, alongside PR #313 client-SYN JA4T, multi-record SNI, and PR #314 15-second BPF-LSM inode refresh">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="580" rx="18" fill="url(#bgGrad2)"/>
+  <rect x="14" y="14" width="1132" height="552" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="28" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#22d3ee">IN-KERNEL TELEMETRY &amp; ZERO-FALSE-POSITIVE ORACLES</text>
+  <text x="28" y="68" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Splitting eBPF DNS Hints, Client-SYN JA4T &amp; 15s BPF-LSM Refresh</text>
+
+  <!-- LEFT PANEL -->
+  <rect x="28" y="84" width="536" height="468" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="84" width="536" height="4" rx="2" fill="#06b6d4"/>
+  <text x="48" y="112" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#67e8f9">PR #308: Stopping False Blackholes on 1.1.1.1 / 8.8.8.8</text>
+
+  <!-- BEFORE box -->
+  <rect x="48" y="128" width="496" height="106" rx="9" fill="#3b0d14" stroke="#f43f5e" stroke-width="1.2"/>
+  <text x="64" y="150" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#fda4af">BEFORE: src_port==53 || dst_port==53 Digit/Punct Density</text>
+  <text x="64" y="172" font-family="ui-monospace, monospace" font-size="9.5" fill="#fecdd3">1. Fired on resolver responses (src port 53) &amp; ordinary names</text>
+  <text x="64" y="191" font-family="ui-monospace, monospace" font-size="9.5" fill="#fecdd3">2. Flagged ~93% episodes silver_malicious with dnsEntropy=0</text>
+  <text x="64" y="210" font-family="ui-monospace, monospace" font-size="9.5" fill="#fecdd3">3. Recommended blackholing upstream resolvers (1.1.1.1, 8.8.8.8)</text>
+
+  <!-- Stage 1 -->
+  <rect x="48" y="250" width="496" height="80" rx="9" fill="#083344" stroke="#06b6d4" stroke-width="1.2"/>
+  <text x="64" y="272" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#67e8f9">1. Kernel TC eBPF Hint (dst_port==53 &amp;&amp; QR==0)</text>
+  <text x="64" y="293" font-family="ui-monospace, monospace" font-size="9.5" fill="#bae6fd">Requires (probe[2] &amp; 0x80) == 0 &amp;&amp; probe[12] in 32..63</text>
+  <text x="64" y="313" font-family="ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">Escalates payload only; eBPF hint never labels a flow malicious</text>
+
+  <rect x="294" y="330" width="3" height="10" fill="#38bdf8"/>
+  <polygon points="290,340 295.5,348 301,340" fill="#38bdf8"/>
+
+  <!-- Stage 2 -->
+  <rect x="48" y="350" width="496" height="82" rx="9" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="64" y="372" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#6ee7b7">2. Userspace Qname &amp; Shannon Entropy (threat_harvester_dns.go)</text>
+  <text x="64" y="393" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">Requires label &gt;=32B, entropy &gt;=3.8 bits/char &amp; batch &gt;=3 queries</text>
+  <text x="64" y="413" font-family="ui-monospace, monospace" font-size="9.5" fill="#a7f3d0">Known resolvers require &gt;=8 queries + TXT/NULL or &gt;=60-char qname</text>
+
+  <rect x="294" y="432" width="3" height="10" fill="#10b981"/>
+  <polygon points="290,442 295.5,450 301,442" fill="#10b981"/>
+
+  <!-- Stage 3 -->
+  <rect x="48" y="452" width="496" height="84" rx="9" fill="#022c22" stroke="#34d399" stroke-width="1.2"/>
+  <text x="64" y="474" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#6ee7b7">3. Safe Remediation &amp; AI-Teacher Guardrail</text>
+  <text x="64" y="495" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">Never blackholes own IPs, RFC1918, CGNAT, loopback or resolvers</text>
+  <text x="64" y="515" font-family="ui-monospace, monospace" font-size="9.5" fill="#a7f3d0">Issues sinkhole_dns on exfil domain; strips unsafe teacher plans</text>
+
+  <!-- RIGHT PANEL -->
+  <rect x="596" y="84" width="536" height="468" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="596" y="84" width="536" height="4" rx="2" fill="#10b981"/>
+  <text x="616" y="112" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#6ee7b7">PR #313 + #314: Spec JA4T, SNI &amp; 15s BPF-LSM Refresh</text>
+
+  <!-- Card 1: JA4T + SNI -->
+  <rect x="616" y="128" width="496" height="128" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="632" y="151" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">PR #313: Spec JA4T &amp; Multi-Record ClientHello SNI</text>
+  <rect x="632" y="164" width="464" height="34" rx="6" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+  <text x="644" y="185" font-family="ui-monospace, monospace" font-size="9.5" fill="#fda4af">BEFORE: JA4T fabricated from SYN-ACK; split TLS missed SNI</text>
+  <rect x="632" y="205" width="464" height="38" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="644" y="222" font-family="ui-monospace, monospace" font-size="9.5" fill="#6ee7b7">AFTER: Client-SYN-only JA4T + slow-drip SNI reassembly</text>
+  <text x="644" y="237" font-family="ui-monospace, monospace" font-size="9" fill="#a7f3d0">Zero payload retention: features extracted then buffers discarded</text>
+
+  <!-- Card 2: BPF-LSM 15s refresh -->
+  <rect x="616" y="268" width="496" height="132" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="632" y="291" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">PR #314: 15-Second BPF-LSM Allowlist Inode Refresh</text>
+  <rect x="632" y="304" width="464" height="38" rx="6" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+  <text x="644" y="321" font-family="ui-monospace, monospace" font-size="9.5" fill="#67e8f9">lsm_guard.go watches all trusted paths across dynamic upgrades</text>
+  <text x="644" y="336" font-family="ui-monospace, monospace" font-size="9" fill="#bae6fd">Rescans every 15s &amp; evicts stale inodes from BPF allowlist maps</text>
+  <rect x="632" y="349" width="464" height="38" rx="6" fill="#022c22" stroke="#10b981" stroke-width="1"/>
+  <text x="644" y="366" font-family="ui-monospace, monospace" font-size="9.5" fill="#6ee7b7">Post-boot Docker/containerd binaries execute without restart</text>
+  <text x="644" y="381" font-family="ui-monospace, monospace" font-size="9" fill="#a7f3d0">Prevents stale-inode DENY traps after apt upgrades on live nodes</text>
+
+  <!-- Card 3: Docker nftables -->
+  <rect x="616" y="412" width="496" height="124" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="632" y="435" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">PR #314: Declarative Docker Bridge Accepts in nftables</text>
+  <rect x="632" y="448" width="464" height="34" rx="6" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+  <text x="644" y="469" font-family="ui-monospace, monospace" font-size="9.5" fill="#fde68a">Compiler emits docker0 &amp; br-* input/forward accepts like cni0</text>
+  <rect x="632" y="489" width="464" height="34" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1"/>
+  <text x="644" y="510" font-family="ui-monospace, monospace" font-size="9.5" fill="#bae6fd">Explicitly excludes br-lan, br-wan &amp; managed bridge interfaces</text>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="24-Hour Systems Engineering Dispatch for Dec 16 to Dec 17, 2026 covering Axonwall eBPF DNS entropy and JA4T fixes, 15s BPF-LSM inode refresh, node:net revert, axonwall/repospec SHA-256 CI, and netosync per-config checksums">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="headerBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="560" rx="18" fill="url(#bgGrad)"/>
+  <rect x="14" y="14" width="1132" height="532" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="36" y="34" width="1088" height="3" rx="1.5" fill="url(#headerBar)" opacity="0.85"/>
+
+  <text x="36" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.4" fill="#38bdf8">24-HOUR SYSTEMS ENGINEERING DISPATCH  //  2026-12-16 TO 2026-12-17</text>
+  <text x="36" y="88" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="22.5" font-weight="700" fill="#f8fafc">Stopping eBPF 1.1.1.1 Blackholes, Spec JA4T, Live LSM &amp; SHA-256 CI</text>
+
+  <!-- KPI Row: 4 pills across x=36..1124 (width 260 each, gap 16) -->
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+    <rect x="36" y="106" width="260" height="58" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="36" y="106" width="5" height="58" rx="2.5" fill="#06b6d4"/>
+    <text x="54" y="133" font-size="19" font-weight="700" fill="#22d3ee">9 PRs</text>
+    <text x="122" y="132" font-size="12" font-weight="600" fill="#e2e8f0">axonwall #306-#314</text>
+    <text x="54" y="152" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">eBPF · LSM · routes · GPT ESP · CI</text>
+
+    <rect x="312" y="106" width="260" height="58" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="312" y="106" width="5" height="58" rx="2.5" fill="#10b981"/>
+    <text x="330" y="133" font-size="18" font-weight="700" fill="#34d399">93%-&gt;0%</text>
+    <text x="418" y="132" font-size="12" font-weight="600" fill="#e2e8f0">False Positive Cut</text>
+    <text x="330" y="152" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">Query-only hint + Shannon entropy</text>
+
+    <rect x="588" y="106" width="260" height="58" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="588" y="106" width="5" height="58" rx="2.5" fill="#f59e0b"/>
+    <text x="606" y="133" font-size="19" font-weight="700" fill="#fbbf24">15s Sync</text>
+    <text x="698" y="132" font-size="12" font-weight="600" fill="#e2e8f0">LSM Inode Refresh</text>
+    <text x="606" y="152" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">+ docker0/br-* nft bridge accepts</text>
+
+    <rect x="864" y="106" width="260" height="58" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="864" y="106" width="5" height="58" rx="2.5" fill="#a855f7"/>
+    <text x="882" y="133" font-size="19" font-weight="700" fill="#c084fc">6 Repos</text>
+    <text x="966" y="132" font-size="12" font-weight="600" fill="#e2e8f0">Cross-Stack Shipped</text>
+    <text x="882" y="152" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">repospec · netosync · DeckNexus</text>
+  </g>
+
+  <!-- 5 Track Rows: y = 180, 252, 324, 396, 468 -->
+  <g>
+    <rect x="36" y="180" width="1088" height="60" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="36" y="180" width="6" height="60" rx="3" fill="#06b6d4"/>
+    <text x="56" y="205" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#22d3ee">eBPF DNS &amp; JA4T</text>
+    <text x="56" y="224" font-family="ui-monospace, monospace" font-size="10.5" fill="#64748b">PR #308 + PR #313</text>
+    <rect x="276" y="190" width="1.5" height="40" fill="#1e293b"/>
+    <text x="294" y="205" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Scoped Query Hints, Userspace Shannon Entropy &amp; Client-SYN JA4T</text>
+    <text x="294" y="225" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">dst_port 53 QR=0 label &gt;=32B · &gt;=3.8 bits/char · multi-record SNI</text>
+    <rect x="946" y="193" width="162" height="34" rx="8" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+    <text x="1027" y="214" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#67e8f9">RESOLVERS SAFE</text>
+  </g>
+
+  <g>
+    <rect x="36" y="252" width="1088" height="60" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="36" y="252" width="6" height="60" rx="3" fill="#10b981"/>
+    <text x="56" y="277" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#34d399">BPF-LSM &amp; Routes</text>
+    <text x="56" y="296" font-family="ui-monospace, monospace" font-size="10.5" fill="#64748b">PR #314 + PR #306</text>
+    <rect x="276" y="262" width="1.5" height="40" fill="#1e293b"/>
+    <text x="294" y="277" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">15s Trusted Inode Eviction, Docker nft &amp; Raw GPT ESP Scans</text>
+    <text x="294" y="297" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">Post-boot Docker works without restart · phantom WAN · raw blkid fix</text>
+    <rect x="946" y="265" width="162" height="34" rx="8" fill="#022c22" stroke="#10b981" stroke-width="1"/>
+    <text x="1027" y="286" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#6ee7b7">NET + LSM LIVE</text>
+  </g>
+
+  <g>
+    <rect x="36" y="324" width="1088" height="60" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="36" y="324" width="6" height="60" rx="3" fill="#f59e0b"/>
+    <text x="56" y="349" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#fbbf24">Bundle &amp; Supply CI</text>
+    <text x="56" y="368" font-family="ui-monospace, monospace" font-size="10.5" fill="#64748b">PR #307-#312</text>
+    <rect x="276" y="334" width="1.5" height="40" fill="#1e293b"/>
+    <text x="294" y="349" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Dropping node:net From Shared UI Helpers, Cosign &amp; SBOM CI</text>
+    <text x="294" y="369" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">Pure-JS IPv4/IPv6 validator · Node/Go action pins · containers YAML fix</text>
+    <rect x="946" y="337" width="162" height="34" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+    <text x="1027" y="358" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#fde68a">NEXT BUILD OK</text>
+  </g>
+
+  <g>
+    <rect x="36" y="396" width="1088" height="60" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="36" y="396" width="6" height="60" rx="3" fill="#a855f7"/>
+    <text x="56" y="421" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#c084fc">axonwall/repospec</text>
+    <text x="56" y="440" font-family="ui-monospace, monospace" font-size="10.5" fill="#64748b">6,231+ lines · SHA-256</text>
+    <rect x="276" y="406" width="1.5" height="40" fill="#1e293b"/>
+    <text x="294" y="421" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Launching RepoSpec CLI &amp; Fixing SHA-256 Git Checkouts in CI</text>
+    <text x="294" y="441" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">GIT_DEFAULT_HASH=sha256 for checkout@v4 · spec lock · direct AI support</text>
+    <rect x="946" y="409" width="162" height="34" rx="8" fill="#3b0764" stroke="#a855f7" stroke-width="1"/>
+    <text x="1027" y="430" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#e9d5ff">SHA-256 GREEN</text>
+  </g>
+
+  <g>
+    <rect x="36" y="468" width="1088" height="60" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="36" y="468" width="6" height="60" rx="3" fill="#38bdf8"/>
+    <text x="56" y="493" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#38bdf8">netosync &amp; Fleet</text>
+    <text x="56" y="512" font-family="ui-monospace, monospace" font-size="10.5" fill="#64748b">PR #7 · DeckNexus v0.3</text>
+    <rect x="276" y="478" width="1.5" height="40" fill="#1e293b"/>
+    <text x="294" y="493" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Atomic Per-Config Checksums, DeckNexus Monorepo &amp; Subtree Split</text>
+    <text x="294" y="513" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">Forced hash verify (44/44) · WatchTalk WearOS · namgen 2.1.0 · SEO #1</text>
+    <rect x="946" y="481" width="162" height="34" rx="8" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1"/>
+    <text x="1027" y="502" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#bae6fd">ATOMIC COMMIT</text>
+  </g>
+</svg>

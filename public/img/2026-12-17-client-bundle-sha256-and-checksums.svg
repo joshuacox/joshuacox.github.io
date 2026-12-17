@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="Architecture diagram showing client-safe pure JS IP validation, raw GPT PARTTYPE ESP probing, and GIT_DEFAULT_HASH=sha256 CI fix on top, with SyncLift/netosync per-config atomic checksum enforcement below">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="560" rx="18" fill="url(#bgGrad3)"/>
+  <rect x="14" y="14" width="1132" height="532" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="28" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#f59e0b">CLIENT BUNDLES, BARE-METAL PROBES, SHA-256 CI &amp; CHECKSUMS</text>
+  <text x="28" y="68" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Pure-JS Validators, Raw GPT ESP Discovery &amp; Atomic Config Checksums</text>
+
+  <!-- TOP BAND -->
+  <rect x="28" y="82" width="1104" height="220" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="82" width="1104" height="4" rx="2" fill="#a855f7"/>
+  <text x="48" y="108" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#e9d5ff">Track A  //  Client-Safe Util (#309), Hardware ESP/WAN Fixes (#306) &amp; SHA-256 CI (repospec)</text>
+
+  <!-- 3 Cards across x=48..1112 (width 344 each, gap 16: x = 48, 408, 768 -> 1112) -->
+  <g>
+    <rect x="48" y="122" width="344" height="164" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="64" y="145" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#67e8f9">1. Next.js Browser Bundle (#307-&gt;#309)</text>
+    <rect x="64" y="157" width="312" height="50" rx="6" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+    <text x="74" y="177" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#fda4af">import { isIPv4 } from 'node:net'</text>
+    <text x="74" y="195" font-family="ui-monospace, monospace" font-size="9.5" fill="#fecdd3">Broke shared schemas -&gt; Next client UI</text>
+    <rect x="64" y="215" width="312" height="56" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+    <text x="74" y="236" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#6ee7b7">Pure-JS isValidIPv4/IPv6 restored</text>
+    <text x="74" y="255" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">Strict octet checks + zero node:* deps</text>
+  </g>
+
+  <g>
+    <rect x="408" y="122" width="344" height="164" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="424" y="145" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#6ee7b7">2. Raw GPT ESP &amp; Phantom WAN (#306)</text>
+    <rect x="424" y="157" width="312" height="50" rx="6" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+    <text x="434" y="177" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#fda4af">blkid omits PARTTYPE; phantom WAN</text>
+    <text x="434" y="195" font-family="ui-monospace, monospace" font-size="9.5" fill="#fecdd3">suppressed active LAN default route</text>
+    <rect x="424" y="215" width="312" height="56" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+    <text x="434" y="236" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#6ee7b7">Reads raw 256 KiB GPT/MBR table</text>
+    <text x="434" y="255" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">+ never assigns missing net device</text>
+  </g>
+
+  <g>
+    <rect x="768" y="122" width="344" height="164" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="784" y="145" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fde68a">3. SHA-256 Git on CI (repospec)</text>
+    <rect x="784" y="157" width="312" height="50" rx="6" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+    <text x="794" y="177" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#fda4af">actions/checkout@v4 assumes SHA-1</text>
+    <text x="794" y="195" font-family="ui-monospace, monospace" font-size="9.5" fill="#fecdd3">Fails cloning objectFormat=sha256 repos</text>
+    <rect x="784" y="215" width="312" height="56" rx="6" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+    <text x="794" y="236" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#67e8f9">Set GIT_DEFAULT_HASH: sha256 in env</text>
+    <text x="794" y="255" font-family="ui-monospace, monospace" font-size="9.5" fill="#bae6fd">Clean CI builds + Pages deploy + PR #310</text>
+  </g>
+
+  <!-- BOTTOM BAND -->
+  <rect x="28" y="318" width="1104" height="214" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="318" width="1104" height="4" rx="2" fill="#38bdf8"/>
+  <text x="48" y="344" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#bae6fd">Track B  //  SyncLift/netosync PR #7: Placebo Checksums vs. Atomic Per-Config Binding</text>
+
+  <!-- Row 1 Broken -->
+  <g font-family="ui-monospace, monospace">
+    <rect x="48" y="362" width="230" height="68" rx="8" fill="#131c31" stroke="#f43f5e" stroke-width="1.3"/>
+    <text x="163" y="387" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f8fafc">Reviewed Plan Commit</text>
+    <text x="163" y="408" text-anchor="middle" font-size="10" fill="#94a3b8">Passes caller checksum token</text>
+
+    <rect x="278" y="395" width="26" height="3" fill="#f43f5e"/>
+    <polygon points="304,390.5 312,396.5 304,402.5" fill="#f43f5e"/>
+
+    <rect x="314" y="362" width="260" height="68" rx="8" fill="#3b0d14" stroke="#f43f5e" stroke-width="1.3"/>
+    <text x="444" y="387" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fecdd3">Checksum Disabled?</text>
+    <text x="444" y="408" text-anchor="middle" font-size="10" fill="#fda4af">Silently accepts bogus hash!</text>
+
+    <rect x="574" y="395" width="26" height="3" fill="#f43f5e"/>
+    <polygon points="600,390.5 608,396.5 600,402.5" fill="#f43f5e"/>
+
+    <rect x="610" y="362" width="250" height="68" rx="8" fill="#3b0d14" stroke="#f43f5e" stroke-width="1.3"/>
+    <text x="735" y="387" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fecdd3">Single Global Checksum</text>
+    <text x="735" y="408" text-anchor="middle" font-size="10" fill="#fda4af">Partial dual-config commit</text>
+
+    <rect x="860" y="395" width="26" height="3" fill="#f43f5e"/>
+    <polygon points="886,390.5 894,396.5 886,402.5" fill="#f43f5e"/>
+
+    <rect x="896" y="362" width="214" height="68" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1.3"/>
+    <text x="1003" y="387" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fca5a5">PLACEBO GUARD</text>
+    <text x="1003" y="408" text-anchor="middle" font-size="10" fill="#fecaca">Split-plan DNS drift</text>
+  </g>
+
+  <!-- Row 2 Fixed -->
+  <g font-family="ui-monospace, monospace">
+    <rect x="48" y="448" width="230" height="68" rx="8" fill="#131c31" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="163" y="473" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7dd3fc">Forced Hash Compute</text>
+    <text x="163" y="494" text-anchor="middle" font-size="10" fill="#bae6fd">Always computed in plan/apply</text>
+
+    <rect x="278" y="481" width="26" height="3" fill="#38bdf8"/>
+    <polygon points="304,476.5 312,482.5 304,488.5" fill="#38bdf8"/>
+
+    <rect x="314" y="448" width="260" height="68" rx="8" fill="#083344" stroke="#06b6d4" stroke-width="1.3"/>
+    <text x="444" y="473" text-anchor="middle" font-size="11.5" font-weight="700" fill="#67e8f9">Per-Config Vector</text>
+    <text x="444" y="494" text-anchor="middle" font-size="10" fill="#bae6fd">1 checksum bound per config</text>
+
+    <rect x="574" y="481" width="26" height="3" fill="#38bdf8"/>
+    <polygon points="600,476.5 608,482.5 600,488.5" fill="#38bdf8"/>
+
+    <rect x="610" y="448" width="250" height="68" rx="8" fill="#083344" stroke="#06b6d4" stroke-width="1.3"/>
+    <text x="735" y="473" text-anchor="middle" font-size="11.5" font-weight="700" fill="#67e8f9">Pre-Apply Count Check</text>
+    <text x="735" y="494" text-anchor="middle" font-size="10" fill="#bae6fd">Mismatch refused before apply</text>
+
+    <rect x="860" y="481" width="26" height="3" fill="#10b981"/>
+    <polygon points="886,476.5 894,482.5 886,488.5" fill="#10b981"/>
+
+    <rect x="896" y="448" width="214" height="68" rx="8" fill="#022c22" stroke="#10b981" stroke-width="1.3"/>
+    <text x="1003" y="473" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6ee7b7">ATOMIC COMMIT OK</text>
+    <text x="1003" y="494" text-anchor="middle" font-size="10" fill="#a7f3d0">44/44 unit tests green</text>
+  </g>
+</svg>
