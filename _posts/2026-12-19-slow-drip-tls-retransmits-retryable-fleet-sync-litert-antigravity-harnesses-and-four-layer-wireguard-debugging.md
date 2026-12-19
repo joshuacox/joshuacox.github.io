@@ -1,6 +1,6 @@
 ---
 title: "Slow-Drip TLS vs. Retransmits, Retryable Fleet Revisions, Local LiteRT-LM & Antigravity Harnesses, and Four Layers of WireGuard Silence"
-published: false
+published: true
 layout: post
 disqus: yes
 fbcomments: no
@@ -51,14 +51,14 @@ Tiny slow-drip chunks (`< 16` bytes) are appended cleanly so SNI parses end to e
 
 ## 2. Retryable Fleet Sync Revisions, MCP Key Ownership, and Fail-Closed `v0.23.7`
 
-Merging **[PR #334](https://github.com/axonwall/axonwall/pull/334)** (`+575 / -123` across `30` files) and cutting **`v0.23.7`** (`f5700510`) cleared out an entire wave of subtle interactions between hardening rules and operational retries—while deliberately closing unverified **[PR #335](https://github.com/axonwall/axonwall/pull/335)** unmerged (`+8 / -2114`) after a time-boxed simplification run ran out of verification budget:
+Merging **[PR #334](https://github.com/axonwall/axonwall/pull/334)** (`+575 / -123` across `30` files) and cutting **`v0.23.7`** (`f5700510`) cleared out an entire wave of subtle interactions between hardening rules and operational retries—while deliberately closing unverified **[PR #335](https://github.com/axonwall/axonwall/pull/335)** unmerged (`+8 / -2114`) after a time-boxed simplification run that removed the Eluvix console/module ran out of verification budget:
 
 - **Retryable Failed Fleet Sync Revision Latch (`a9fdee55`):**
   Tracking `highestSentSyncRevision` per satellite at dispatch prevents duplicate or out-of-order rule pushes—*unless* the satellite `COMMAND_ACK`s `SYNC_NFTABLES` with `success: false`, which previously wedged that exact revision permanently in-process! Adding a companion **`retryableFailedSyncRevision`** map unlocks retry for that exact failed revision `N` only, clears the retryable mark immediately on re-dispatch, and keeps older revisions `< N` and duplicate pending sends rejected.
 - **MCP Key Ownership (`createdByKeyId`):**
   Follow-up hardening enforces that only the MCP key that proposed a firewall commit job or created a blackhole lease may confirm or revert it—meaning fabricated `jobId`s are rejected before touching the daemon.
 - **28 Hardened Test Fixtures Without Weakening a Single Validator (`540fabb6`, `c365a475`, `b46a53c8`):**
-  Updated stale fixtures to match fail-closed hardening (dummy certs/keys for OpenVPN/WireGuard tests, explicit `opt-in` assertions for `containerBridgeTrust` and `includeServiceSections`, dropping banned `LD_LIBRARY_PATH` from the `cli-emacs` manifest), stopped pre-parsing masked `'********'` webhook URLs before `applyDesiredState` restores real secrets on disk ahead of Zod's `isSafeFetchUrl`, kept default `${SCRIPT_DIR}/build` allowed even when CI runners check out under a user home directory, restored executable bits on packaging/UKI scripts (`d86f3406`, `9488e570`, `97fc1b5e`), and landed eight Dependabot bumps (`librenms 26.11.0`, `mariadb 13.1.2`, `node-25-bookworm-slim`, `alpine-3.24`, `postgres 17.12`, `golang.org/x/crypto 0.61.0`, `action-gh-release 3.0.6`, `@types/react 19.3.4`).
+  Updated stale fixtures to match fail-closed hardening (dummy certs/keys for OpenVPN/WireGuard tests, explicit `opt-in` assertions for `containerBridgeTrust` and `includeServiceSections`, dropping banned `LD_LIBRARY_PATH` from the `cli-emacs` manifest), stopped pre-parsing masked `'********'` webhook URLs before `applyDesiredState` restores real secrets on disk ahead of Zod's `isSafeFetchUrl`, kept default `${SCRIPT_DIR}/build` allowed even when CI runners check out under a user home directory, restored executable bits on packaging/UKI scripts (`d86f3406`, `9488e570`, `97fc1b5e`). Alongside it, fourteen Dependabot PRs (**#320–#333**) merged the same day — majors included (`librenms 26.11.0`, `mariadb 13.1.2`, `node-25-bookworm-slim`, `alpine-3.24`) next to routine patch bumps (`supabase/postgres 17.12.0.008`, `golang.org/x/crypto 0.61.0`, `action-gh-release 3.0.6`, `@types/react 19.3.4`).
 
 ---
 
@@ -83,7 +83,7 @@ Over on [`Eluvixrouter/eluvix`](https://github.com/Eluvixrouter/eluvix), two hug
 
 ## 4. Four Layers of WireGuard Silence (A Classic Site-to-Site Debugging Ladder)
 
-Nothing humbles a network engineer faster than peering two gateways over UDP and staring at `400.79 KiB sent, 0 B received`. Connecting a downstream host on **Site A** (`10.201.0.50/24` behind `Site A Gateway`) to **Site B Gateway** (`10.202.0.10/24`, behind an **Edge NAT UKI** at documentation IP `192.0.2.10:51822`) peeled back **four completely independent packet drops** in a row:
+Nothing humbles a network engineer faster than peering two gateways over UDP and staring at `400.79 KiB sent, 0 B received`. Connecting a downstream host on **Site A** (`198.51.100.50/24` (RFC 5737 documentation address) behind `Site A Gateway`) to **Site B Gateway** (`203.0.113.10/24` (documentation address), behind an **Edge NAT UKI** at documentation IP `192.0.2.10:51822`) peeled back **four completely independent packet drops** in a row:
 
 1. **Gate 1 — Config Precedence (`0 B received`):**
    Adding `udp/51822` to the global `hostedEdge.portForwards` block did nothing because the edge node already carried an explicit `fleet.nodes[].portForwards` list that *overrode* the global block. Moving the forward directly onto the node list got UDP past the Edge UKI.

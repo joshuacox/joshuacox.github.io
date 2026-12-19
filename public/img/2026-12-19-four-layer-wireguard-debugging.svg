@@ -17,14 +17,14 @@
   <g font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">
     <rect x="46" y="96" width="196" height="40" rx="7" fill="#0f172a" stroke="#64748b" stroke-width="1.2"/>
     <text x="144" y="114" text-anchor="middle" fill="#e2e8f0">Site A Host</text>
-    <text x="144" y="128" text-anchor="middle" font-size="9.5" fill="#94a3b8">10.201.0.50/24</text>
+    <text x="144" y="128" text-anchor="middle" font-size="9.5" fill="#94a3b8">198.51.100.50/24</text>
 
     <rect x="242" y="115" width="40" height="3" fill="#38bdf8"/>
     <polygon points="282,110.5 290,116.5 282,122.5" fill="#38bdf8"/>
 
     <rect x="292" y="96" width="214" height="40" rx="7" fill="#083344" stroke="#06b6d4" stroke-width="1.2"/>
     <text x="399" y="114" text-anchor="middle" fill="#67e8f9">Site A Gateway</text>
-    <text x="399" y="128" text-anchor="middle" font-size="9.5" fill="#bae6fd">br-lan -&gt; wg0 (10.250.0.1)</text>
+    <text x="399" y="128" text-anchor="middle" font-size="9.5" fill="#bae6fd">br-lan -&gt; wg0 (192.0.2.1)</text>
 
     <rect x="506" y="115" width="46" height="3" fill="#f59e0b"/>
     <polygon points="552,110.5 560,116.5 552,122.5" fill="#f59e0b"/>
@@ -38,7 +38,7 @@
 
     <rect x="842" y="96" width="272" height="40" rx="7" fill="#022c22" stroke="#10b981" stroke-width="1.2"/>
     <text x="978" y="114" text-anchor="middle" fill="#6ee7b7">Site B Gateway (wg2)</text>
-    <text x="978" y="128" text-anchor="middle" font-size="9.5" fill="#a7f3d0">10.202.0.10/24 (LAN eth0)</text>
+    <text x="978" y="128" text-anchor="middle" font-size="9.5" fill="#a7f3d0">203.0.113.10/24 (LAN eth0)</text>
   </g>
 
   <!-- 4 Debugging Gates: y = 166, 260, 354, 448 (h=82, pitch=94) -->
@@ -52,7 +52,7 @@
     <rect x="190" y="178" width="1.5" height="58" fill="#1e293b"/>
     <text x="210" y="196" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Per-Node portForwards Overrode Global hostedEdge Defaults</text>
     <text x="210" y="217" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">Symptom: Site A sent 400+ KiB of handshakes; Edge dropped UDP/51822 silently.</text>
-    <text x="210" y="235" font-family="ui-monospace, monospace" font-size="10.5" fill="#6ee7b7">Fix: Add 192.0.2.10:51822 -&gt; 10.202.0.10:51822 under fleet.nodes[].portForwards.</text>
+    <text x="210" y="235" font-family="ui-monospace, monospace" font-size="10.5" fill="#6ee7b7">Fix: Add 192.0.2.10:51822 -&gt; 203.0.113.10:51822 under fleet.nodes[].portForwards.</text>
     <rect x="946" y="189" width="166" height="36" rx="8" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
     <text x="1029" y="211" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#fda4af">CONFIG PRECEDENCE</text>
   </g>
