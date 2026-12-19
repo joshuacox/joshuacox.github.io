@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="Four-layer site-to-site WireGuard and nftables debugging ladder using RFC 5737 documentation CIDRs showing per-node portForwards override, LAN vs WAN ingress, br-lan to wg0 masquerade, and wg2 input chain SSH accept">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="560" rx="18" fill="url(#bgGrad3)"/>
+  <rect x="14" y="14" width="1132" height="532" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="28" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#f59e0b">SITE-TO-SITE WIREGUARD + EDGE NAT + NFTABLES (DOCUMENTATION CIDRS)</text>
+  <text x="28" y="68" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Four Layers of Silence Between 0 B Received and Working SSH</text>
+
+  <!-- Topology Strip -->
+  <rect x="28" y="84" width="1104" height="64" rx="10" fill="#131c31" stroke="#334155" stroke-width="1.2"/>
+  <g font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">
+    <rect x="46" y="96" width="196" height="40" rx="7" fill="#0f172a" stroke="#64748b" stroke-width="1.2"/>
+    <text x="144" y="114" text-anchor="middle" fill="#e2e8f0">Site A Host</text>
+    <text x="144" y="128" text-anchor="middle" font-size="9.5" fill="#94a3b8">10.201.0.50/24</text>
+
+    <rect x="242" y="115" width="40" height="3" fill="#38bdf8"/>
+    <polygon points="282,110.5 290,116.5 282,122.5" fill="#38bdf8"/>
+
+    <rect x="292" y="96" width="214" height="40" rx="7" fill="#083344" stroke="#06b6d4" stroke-width="1.2"/>
+    <text x="399" y="114" text-anchor="middle" fill="#67e8f9">Site A Gateway</text>
+    <text x="399" y="128" text-anchor="middle" font-size="9.5" fill="#bae6fd">br-lan -&gt; wg0 (10.250.0.1)</text>
+
+    <rect x="506" y="115" width="46" height="3" fill="#f59e0b"/>
+    <polygon points="552,110.5 560,116.5 552,122.5" fill="#f59e0b"/>
+
+    <rect x="562" y="96" width="224" height="40" rx="7" fill="#451a03" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="674" y="114" text-anchor="middle" fill="#fde68a">Edge NAT UKI</text>
+    <text x="674" y="128" text-anchor="middle" font-size="9.5" fill="#fcd34d">192.0.2.10:51822 (UDP)</text>
+
+    <rect x="786" y="115" width="46" height="3" fill="#10b981"/>
+    <polygon points="832,110.5 840,116.5 832,122.5" fill="#10b981"/>
+
+    <rect x="842" y="96" width="272" height="40" rx="7" fill="#022c22" stroke="#10b981" stroke-width="1.2"/>
+    <text x="978" y="114" text-anchor="middle" fill="#6ee7b7">Site B Gateway (wg2)</text>
+    <text x="978" y="128" text-anchor="middle" font-size="9.5" fill="#a7f3d0">10.202.0.10/24 (LAN eth0)</text>
+  </g>
+
+  <!-- 4 Debugging Gates: y = 166, 260, 354, 448 (h=82, pitch=94) -->
+  <!-- Gate 1 -->
+  <g>
+    <rect x="28" y="166" width="1104" height="82" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.3"/>
+    <rect x="28" y="166" width="6" height="82" rx="3" fill="#f43f5e"/>
+    <text x="50" y="196" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#fda4af">GATE 1</text>
+    <text x="50" y="216" font-family="ui-monospace, monospace" font-size="10.5" fill="#fecdd3">0 B received</text>
+    <text x="50" y="232" font-family="ui-monospace, monospace" font-size="9.5" fill="#94a3b8">Edge NAT UKI</text>
+    <rect x="190" y="178" width="1.5" height="58" fill="#1e293b"/>
+    <text x="210" y="196" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Per-Node portForwards Overrode Global hostedEdge Defaults</text>
+    <text x="210" y="217" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">Symptom: Site A sent 400+ KiB of handshakes; Edge dropped UDP/51822 silently.</text>
+    <text x="210" y="235" font-family="ui-monospace, monospace" font-size="10.5" fill="#6ee7b7">Fix: Add 192.0.2.10:51822 -&gt; 10.202.0.10:51822 under fleet.nodes[].portForwards.</text>
+    <rect x="946" y="189" width="166" height="36" rx="8" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+    <text x="1029" y="211" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#fda4af">CONFIG PRECEDENCE</text>
+  </g>
+
+  <!-- Gate 2 -->
+  <g>
+    <rect x="28" y="260" width="1104" height="82" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.3"/>
+    <rect x="28" y="260" width="6" height="82" rx="3" fill="#f59e0b"/>
+    <text x="50" y="290" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#fde68a">GATE 2</text>
+    <text x="50" y="310" font-family="ui-monospace, monospace" font-size="10.5" fill="#fcd34d">Still 0 B rx</text>
+    <text x="50" y="326" font-family="ui-monospace, monospace" font-size="9.5" fill="#94a3b8">Site B eth0 (lan)</text>
+    <rect x="190" y="272" width="1.5" height="58" fill="#1e293b"/>
+    <text x="210" y="290" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Forwarded UDP Arrived on LAN (eth0), Not the WAN Firewall Rule</text>
+    <text x="210" y="311" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">Symptom: tcpdump caught UDP/51822 on eth0 while allow rule matched only wan.</text>
+    <text x="210" y="329" font-family="ui-monospace, monospace" font-size="10.5" fill="#6ee7b7">Fix: Add pass udp/51822 on interface: lan -&gt; handshake &amp; ping pass (~19 ms RTT).</text>
+    <rect x="946" y="283" width="166" height="36" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+    <text x="1029" y="305" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#fde68a">INGRESS ZONE FIX</text>
+  </g>
+
+  <!-- Gate 3 -->
+  <g>
+    <rect x="28" y="354" width="1104" height="82" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.3"/>
+    <rect x="28" y="354" width="6" height="82" rx="3" fill="#06b6d4"/>
+    <text x="50" y="384" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#67e8f9">GATE 3</text>
+    <text x="50" y="404" font-family="ui-monospace, monospace" font-size="10.5" fill="#bae6fd">GW OK, LAN 100%</text>
+    <text x="50" y="420" font-family="ui-monospace, monospace" font-size="9.5" fill="#94a3b8">Site A postrouting</text>
+    <rect x="190" y="366" width="1.5" height="58" fill="#1e293b"/>
+    <text x="210" y="384" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Remote Site Lacked Return Routes for Downstream Site A LAN Hosts</text>
+    <text x="210" y="405" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">Symptom: Site A Gateway pinged Site B fine; Site A Host lost 100% of replies.</text>
+    <text x="210" y="423" font-family="ui-monospace, monospace" font-size="10.5" fill="#6ee7b7">Fix: nft add rule ... postrouting iifname "br-lan" oifname "wg0" masquerade.</text>
+    <rect x="946" y="377" width="166" height="36" rx="8" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+    <text x="1029" y="399" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#67e8f9">SNAT RETURN PATH</text>
+  </g>
+
+  <!-- Gate 4 -->
+  <g>
+    <rect x="28" y="448" width="1104" height="82" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.3"/>
+    <rect x="28" y="448" width="6" height="82" rx="3" fill="#10b981"/>
+    <text x="50" y="478" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#6ee7b7">GATE 4</text>
+    <text x="50" y="498" font-family="ui-monospace, monospace" font-size="10.5" fill="#a7f3d0">Ping OK, SSH hung</text>
+    <text x="50" y="514" font-family="ui-monospace, monospace" font-size="9.5" fill="#94a3b8">Site B input chain</text>
+    <rect x="190" y="460" width="1.5" height="58" fill="#1e293b"/>
+    <text x="210" y="478" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Site B Input Chain Allowed TCP/22 Only on Physical NICs, Not wg2</text>
+    <text x="210" y="499" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">Symptom: ICMP replies flowed cleanly; TCP/22 over wg2 timed out silently.</text>
+    <text x="210" y="517" font-family="ui-monospace, monospace" font-size="10.5" fill="#6ee7b7">Fix: Add iifname "wg2" accept to inet firewall input -&gt; SSH connects instantly.</text>
+    <rect x="946" y="471" width="166" height="36" rx="8" fill="#022c22" stroke="#10b981" stroke-width="1"/>
+    <text x="1029" y="493" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#6ee7b7">SSH VERIFIED OK</text>
+  </g>
+</svg>

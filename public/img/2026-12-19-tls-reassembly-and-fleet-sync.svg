@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580" role="img" aria-label="Technical diagram showing Axonwall PR #334 slow-drip TLS ClientHello reassembly versus segment retransmit dedupe with minTlsRetransmitChunkBytes=16, alongside retryableFailedSyncRevision fleet sync latches and Eluvix PR #67/#68/#69 stack">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="580" rx="18" fill="url(#bgGrad2)"/>
+  <rect x="14" y="14" width="1132" height="552" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="28" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#22d3ee">STREAM REASSEMBLY, SYNC LATCHES &amp; ON-DEVICE HARNESSES</text>
+  <text x="28" y="68" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">TLS Retransmit Floor, Retryable Revisions &amp; Eluvix Local Stack</text>
+
+  <!-- LEFT PANEL -->
+  <rect x="28" y="84" width="536" height="468" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="84" width="536" height="4" rx="2" fill="#06b6d4"/>
+  <text x="48" y="112" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#67e8f9">411bf9d1: Slow-Drip ClientHello vs. Retransmit Dedupe</text>
+
+  <!-- Entry Card -->
+  <rect x="48" y="128" width="496" height="66" rx="9" fill="#131c31" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="296" y="152" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#e0f2fe">observeTlsPayload(payload) · maxTlsHelloBufferBytes = 8192</text>
+  <text x="296" y="174" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#7dd3fc">Gate dedupe with minTlsRetransmitChunkBytes = 16</text>
+
+  <!-- Branch Arrows (<rect> + <polygon>, zero <filter>) -->
+  <rect x="294" y="194" width="3" height="14" fill="#64748b"/>
+  <rect x="168" y="206" width="256" height="3" fill="#64748b"/>
+  <rect x="168" y="206" width="3" height="12" fill="#10b981"/>
+  <polygon points="164,218 169.5,226 175,218" fill="#10b981"/>
+  <rect x="421" y="206" width="3" height="12" fill="#f59e0b"/>
+  <polygon points="417,218 422.5,226 428,218" fill="#f59e0b"/>
+
+  <!-- Left Branch: Small slow-drip -->
+  <rect x="48" y="228" width="240" height="128" rx="9" fill="#022c22" stroke="#10b981" stroke-width="1.4"/>
+  <text x="168" y="252" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#6ee7b7">len(payload) &lt; 16 B</text>
+  <text x="64" y="276" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">Slow-drip zero runs in</text>
+  <text x="64" y="294" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">random/padding legitimately</text>
+  <text x="64" y="312" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">repeat tiny chunks.</text>
+  <text x="64" y="336" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#6ee7b7">APPEND -&gt; SNI parsed OK</text>
+
+  <!-- Right Branch: Segment retransmit -->
+  <rect x="304" y="228" width="240" height="128" rx="9" fill="#451a03" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="424" y="252" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#fde68a">len(payload) &gt;= 16 B</text>
+  <text x="320" y="276" font-family="ui-monospace, monospace" font-size="9.5" fill="#fef3c7">Segment-sized chunk equal</text>
+  <text x="320" y="294" font-family="ui-monospace, monospace" font-size="9.5" fill="#fef3c7">to last chunk or buffer</text>
+  <text x="320" y="312" font-family="ui-monospace, monospace" font-size="9.5" fill="#fef3c7">prefix = TCP retransmit.</text>
+  <text x="320" y="336" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#fde68a">DROP DUP -&gt; SNI intact</text>
+
+  <!-- Bottom Left Card: Fail-closed PR #334 hardening -->
+  <rect x="48" y="376" width="496" height="156" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="64" y="400" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Fail-Closed Test Alignment (PR #334 · 643/643 Lib Green)</text>
+  <rect x="64" y="414" width="464" height="32" rx="6" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+  <text x="76" y="434" font-family="ui-monospace, monospace" font-size="9.5" fill="#bae6fd">c365a475: Restore '********' secrets BEFORE Zod isSafeFetchUrl</text>
+  <rect x="64" y="453" width="464" height="32" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="76" y="473" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">540fabb6: cli-emacs drops LD_LIBRARY_PATH; 28 fixtures hardened</text>
+  <rect x="64" y="492" width="464" height="28" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="76" y="510" font-family="ui-monospace, monospace" font-size="9.5" fill="#cbd5e1">b46a53c8: build-iso.sh allows canonical ${SCRIPT_DIR}/build dir</text>
+
+  <!-- RIGHT PANEL -->
+  <rect x="596" y="84" width="536" height="468" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="596" y="84" width="536" height="4" rx="2" fill="#10b981"/>
+  <text x="616" y="112" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#6ee7b7">a9fdee55: Retryable Fleet Sync &amp; Eluvix Local Stack</text>
+
+  <!-- Top Right: Fleet Sync Latch -->
+  <rect x="616" y="128" width="496" height="196" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="632" y="152" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Fleet Sync Revision Latch + MCP Ownership (a9fdee55)</text>
+
+  <g font-family="ui-monospace, monospace">
+    <rect x="632" y="166" width="136" height="58" rx="7" fill="#083344" stroke="#06b6d4" stroke-width="1.2"/>
+    <text x="700" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#67e8f9">Dispatch rev N</text>
+    <text x="700" y="210" text-anchor="middle" font-size="9" fill="#bae6fd">highestSent = N</text>
+
+    <rect x="768" y="194" width="18" height="3" fill="#f43f5e"/>
+    <polygon points="786,189.5 794,195.5 786,201.5" fill="#f43f5e"/>
+
+    <rect x="796" y="166" width="144" height="58" rx="7" fill="#3b0d14" stroke="#f43f5e" stroke-width="1.2"/>
+    <text x="868" y="190" text-anchor="middle" font-size="10" font-weight="700" fill="#fda4af">ACK success:false</text>
+    <text x="868" y="210" text-anchor="middle" font-size="9" fill="#fecdd3">Mark retryable = N</text>
+
+    <rect x="940" y="194" width="18" height="3" fill="#10b981"/>
+    <polygon points="958,189.5 966,195.5 958,201.5" fill="#10b981"/>
+
+    <rect x="968" y="166" width="128" height="58" rx="7" fill="#022c22" stroke="#10b981" stroke-width="1.2"/>
+    <text x="1032" y="190" text-anchor="middle" font-size="10" font-weight="700" fill="#6ee7b7">Retry rev N</text>
+    <text x="1032" y="210" text-anchor="middle" font-size="9" fill="#a7f3d0">Clears mark on send</text>
+  </g>
+
+  <rect x="632" y="238" width="464" height="32" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="644" y="258" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">Older rev &lt; N &amp; duplicate pending sends stay rejected.</text>
+  <rect x="632" y="278" width="464" height="32" rx="6" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+  <text x="644" y="298" font-family="ui-monospace, monospace" font-size="9.5" fill="#fde68a">Hunt2 S2-6: Only creating MCP key (createdByKeyId) may revert/confirm.</text>
+
+  <!-- Bottom Right: Eluvix Stack -->
+  <rect x="616" y="338" width="496" height="194" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="632" y="362" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#c084fc">Eluvixrouter/eluvix: Personas, LiteRT-LM &amp; Harnesses</text>
+
+  <rect x="632" y="376" width="464" height="42" rx="7" fill="#3b0764" stroke="#a855f7" stroke-width="1"/>
+  <text x="644" y="395" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#e9d5ff">PR #67 [MERGED]: Personas (coder, designer, voice secretary)</text>
+  <text x="644" y="411" font-family="ui-monospace, monospace" font-size="9" fill="#d8b4fe">30 files (+8404/-38) · memory scopes · delegation · briefings</text>
+
+  <rect x="632" y="426" width="464" height="42" rx="7" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+  <text x="644" y="445" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#67e8f9">PR #68 [MERGED]: litert-lm serve (:9379) + antigravity-sdk</text>
+  <text x="644" y="461" font-family="ui-monospace, monospace" font-size="9" fill="#bae6fd">Local $0.00 cost · Gemma 3/4 vision · LitertNode · Python runner</text>
+
+  <rect x="632" y="476" width="464" height="42" rx="7" fill="#1e293b" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="644" y="495" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#f1f5f9">PR #69 [OPEN]: Harness2 recipe + deep/batch harness kind</text>
+  <text x="644" y="511" font-family="ui-monospace, monospace" font-size="9" fill="#94a3b8">24 files (+2401/-15) · pinned upstream commit · open for review</text>
+</svg>
