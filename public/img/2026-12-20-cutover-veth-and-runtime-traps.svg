@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="Technical diagram showing Hosted Edge cutover priority ordering, net.ifnames=0 veth eth0 collision fix, NetMuxor v0.2 virtual suffixes, RepoSpec kernel sandbox, PyAV 19.1.0 vs faster-whisper incompatibility, and LuaJIT 32-bit UUID fix">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="560" rx="18" fill="url(#bgGrad3)"/>
+  <rect x="14" y="14" width="1132" height="532" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="28" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#f59e0b">CUTOVER ORDERING, VETH NAMESPACES &amp; CLASSIC RUNTIME TRAPS</text>
+  <text x="28" y="68" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Hosted Edge Apply Sequence, NetMuxor v0.2, PyAV 19 &amp; LuaJIT UUIDs</text>
+
+  <!-- TOP BAND -->
+  <rect x="28" y="84" width="1104" height="222" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="84" width="1104" height="4" rx="2" fill="#f59e0b"/>
+  <text x="48" y="110" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#fde68a">Track A  //  Deterministic Hosted Edge Cutover &amp; veth eth0 Collision Fix (6382cd63 · ca0bd6fe · 74f0f4ab)</text>
+
+  <!-- Top Left Card: Priority Ordering -->
+  <rect x="48" y="124" width="522" height="166" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="64" y="147" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#6ee7b7">1. subsystemApplyPriority() + Rollback Bridge Cleanup</text>
+  <g font-family="ui-monospace, monospace">
+    <rect x="64" y="162" width="142" height="50" rx="7" fill="#083344" stroke="#06b6d4" stroke-width="1.2"/>
+    <text x="135" y="183" text-anchor="middle" font-size="10.5" font-weight="700" fill="#67e8f9">0: Netdev</text>
+    <text x="135" y="200" text-anchor="middle" font-size="9" fill="#bae6fd">br-wan / br-lan</text>
+
+    <rect x="206" y="185" width="22" height="3" fill="#38bdf8"/>
+    <polygon points="228,180.5 236,186.5 228,192.5" fill="#38bdf8"/>
+
+    <rect x="238" y="162" width="142" height="50" rx="7" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+    <text x="309" y="183" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6ee7b7">1: Virt</text>
+    <text x="309" y="200" text-anchor="middle" font-size="9" fill="#d1fae5">Auto-start VM 100</text>
+
+    <rect x="380" y="185" width="22" height="3" fill="#10b981"/>
+    <polygon points="402,180.5 410,186.5 402,192.5" fill="#10b981"/>
+
+    <rect x="412" y="162" width="142" height="50" rx="7" fill="#3b0764" stroke="#a855f7" stroke-width="1.2"/>
+    <text x="483" y="183" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e9d5ff">2: HA</text>
+    <text x="483" y="200" text-anchor="middle" font-size="9" fill="#d8b4fe">Keepalived binds</text>
+  </g>
+  <rect x="64" y="224" width="490" height="50" rx="6" fill="#022c22" stroke="#10b981" stroke-width="1"/>
+  <text x="76" y="244" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">Rollback calls cleanupRemovedBridgesOnRollback() for br-wan/br-lan</text>
+  <text x="76" y="262" font-family="ui-monospace, monospace" font-size="9.5" fill="#a7f3d0">74f0f4ab: preserves default LAN rules on partial domain YAML init</text>
+
+  <!-- Top Right Card: veth eth0 collision -->
+  <rect x="590" y="124" width="522" height="166" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="606" y="147" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fda4af">2. Avoiding veth "eth0" Collision Under net.ifnames=0</text>
+  <rect x="606" y="162" width="490" height="50" rx="6" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+  <text x="618" y="182" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#fda4af">BEFORE: vethNs := "eth0"</text>
+  <text x="618" y="200" font-family="ui-monospace, monospace" font-size="9.5" fill="#fecdd3">Collided with physical eth0 on hosts booted with net.ifnames=0!</text>
+  <rect x="606" y="222" width="490" height="52" rx="6" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+  <text x="618" y="242" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#67e8f9">AFTER: makeProbeInterfaceNames(nowNs)</text>
+  <text x="618" y="260" font-family="ui-monospace, monospace" font-size="9.5" fill="#bae6fd">Allocates axprobe-* netns, axpv* host &amp; axpp* peer; deletes all 3</text>
+
+  <!-- BOTTOM BAND -->
+  <rect x="28" y="322" width="1104" height="212" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="322" width="1104" height="4" rx="2" fill="#38bdf8"/>
+  <text x="48" y="348" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#bae6fd">Track B  //  Multi-Tailnet Multiplexing, Read-Only Sandboxing &amp; Two Classic Runtime Pitfalls</text>
+
+  <!-- 3 Cards across x=48..1112 (w=344 each, gap 16: x = 48, 408, 768) -->
+  <g>
+    <rect x="48" y="362" width="344" height="156" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="64" y="385" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#67e8f9">NetMuxor v0.2 &amp; RepoSpec</text>
+    <rect x="64" y="397" width="312" height="50" rx="6" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+    <text x="74" y="417" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#67e8f9">NetMuxor v0.2.0 (-race verified)</text>
+    <text x="74" y="435" font-family="ui-monospace, monospace" font-size="9.2" fill="#bae6fd">Collision-free virtual per-net suffixes</text>
+    <rect x="64" y="455" width="312" height="50" rx="6" fill="#3b0764" stroke="#a855f7" stroke-width="1"/>
+    <text x="74" y="475" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#e9d5ff">repospec exec (local WIP)</text>
+    <text x="74" y="493" font-family="ui-monospace, monospace" font-size="9.2" fill="#d8b4fe">RO kernel sandbox · 0 shell:true · &lt;=80 LoC</text>
+  </g>
+
+  <g>
+    <rect x="408" y="362" width="344" height="156" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="424" y="385" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fda4af">PyAV 19.1 vs. faster-whisper</text>
+    <rect x="424" y="397" width="312" height="50" rx="6" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+    <text x="434" y="417" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#fda4af">Unpinned av==19.1.0 pulled by uv</text>
+    <text x="434" y="435" font-family="ui-monospace, monospace" font-size="9.2" fill="#fecdd3">Removed metadata_errors kwarg on open()</text>
+    <rect x="424" y="455" width="312" height="50" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+    <text x="434" y="475" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#6ee7b7">Pin av&lt;19 alongside whisper 1.2.1</text>
+    <text x="434" y="493" font-family="ui-monospace, monospace" font-size="9.2" fill="#d1fae5">Restored end-to-end STT transcription</text>
+  </g>
+
+  <g>
+    <rect x="768" y="362" width="344" height="156" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="784" y="385" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fde68a">LuaJIT 32-Bit UUID Overflow</text>
+    <rect x="784" y="397" width="312" height="50" rx="6" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+    <text x="794" y="417" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#fda4af">nvim/init.lua math.random overflow</text>
+    <text x="794" y="435" font-family="ui-monospace, monospace" font-size="9.2" fill="#fecdd3">Failed schema UUID + status \r\n crash</text>
+    <rect x="784" y="455" width="312" height="50" rx="6" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+    <text x="794" y="475" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#67e8f9">Two 24-bit %06x%06x draws + gsub</text>
+    <text x="794" y="493" font-family="ui-monospace, monospace" font-size="9.2" fill="#bae6fd">Valid UUIDv4 + single-line status bar</text>
+  </g>
+</svg>

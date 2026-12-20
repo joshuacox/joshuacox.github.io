@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580" role="img" aria-label="Technical diagram showing edf4f934 atomic temp-rename plus FS_IOC_SETFLAGS ioctl recovery for root-proof EACCES on slot_versions.json alongside f42a0322 zero-plaintext-on-disk age X25519 credential handoff">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="580" rx="18" fill="url(#bgGrad2)"/>
+  <rect x="14" y="14" width="1132" height="552" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="28" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#22d3ee">KERNEL INODE FLAGS &amp; ZERO-PLAINTEXT CRYPTOGRAPHIC HANDOFF</text>
+  <text x="28" y="68" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Atomic FS_IOC_SETFLAGS Renames &amp; RAM-Only age (X25519) Exports</text>
+
+  <!-- LEFT PANEL -->
+  <rect x="28" y="84" width="536" height="468" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="84" width="536" height="4" rx="2" fill="#06b6d4"/>
+  <text x="48" y="112" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#67e8f9">edf4f934: Root-Proof EACCES on slot_versions.json</text>
+
+  <!-- BEFORE -->
+  <rect x="48" y="128" width="496" height="96" rx="9" fill="#3b0d14" stroke="#f43f5e" stroke-width="1.2"/>
+  <text x="64" y="150" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#fda4af">BEFORE: _ = os.WriteFile(p, data, 0644)</text>
+  <text x="64" y="172" font-family="ui-monospace, monospace" font-size="9.5" fill="#fecdd3">In-place truncation hit EACCES (even as root!) when an</text>
+  <text x="64" y="190" font-family="ui-monospace, monospace" font-size="9.5" fill="#fecdd3">immutable/append-only flag or foreign owner blocked open.</text>
+  <text x="64" y="209" font-family="ui-monospace, monospace" font-size="9.5" fill="#fca5a5">Blank assignment swallowed error -&gt; stale release reported!</text>
+
+  <!-- Stage 1 -->
+  <rect x="48" y="242" width="496" height="78" rx="9" fill="#083344" stroke="#06b6d4" stroke-width="1.2"/>
+  <text x="64" y="264" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#67e8f9">1. Same-Dir Staging (os.CreateTemp)</text>
+  <text x="64" y="285" font-family="ui-monospace, monospace" font-size="9.5" fill="#bae6fd">Writes .slot_versions-*.tmp, Chmod(0664), Close()</text>
+  <text x="64" y="305" font-family="ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">defers os.Remove(tmpPath) on any early failure</text>
+
+  <rect x="294" y="320" width="3" height="12" fill="#38bdf8"/>
+  <polygon points="290,332 295.5,340 301,332" fill="#38bdf8"/>
+
+  <!-- Stage 2 -->
+  <rect x="48" y="342" width="496" height="90" rx="9" fill="#451a03" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="64" y="364" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#fde68a">2. Atomic os.Rename + SYS_IOCTL Fallback</text>
+  <text x="64" y="386" font-family="ui-monospace, monospace" font-size="9.5" fill="#fef3c7">Rename sidesteps read-only/foreign file; if still denied:</text>
+  <text x="64" y="404" font-family="ui-monospace, monospace" font-size="9.5" fill="#fcd34d">FS_IOC_GETFLAGS / FS_IOC_SETFLAGS clears</text>
+  <text x="64" y="421" font-family="ui-monospace, monospace" font-size="9.5" fill="#fcd34d">FS_IMMUTABLE_FL (0x10) | FS_APPEND_FL (0x20)</text>
+
+  <rect x="294" y="432" width="3" height="12" fill="#10b981"/>
+  <polygon points="290,444 295.5,452 301,444" fill="#10b981"/>
+
+  <!-- Stage 3 -->
+  <rect x="48" y="454" width="496" height="80" rx="9" fill="#022c22" stroke="#10b981" stroke-width="1.2"/>
+  <text x="64" y="476" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#6ee7b7">3. Single Retry &amp; Explicit Error Logging</text>
+  <text x="64" y="497" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">Retries os.Rename(tmpPath, path) once after clearing flags.</text>
+  <text x="64" y="516" font-family="ui-monospace, monospace" font-size="9.5" fill="#a7f3d0">Logs failures loudly so updater checks never drift stale.</text>
+
+  <!-- RIGHT PANEL -->
+  <rect x="596" y="84" width="536" height="468" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="596" y="84" width="536" height="4" rx="2" fill="#10b981"/>
+  <text x="616" y="112" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#6ee7b7">f42a0322: Zero-Plaintext age Credential Handoff</text>
+
+  <!-- Guardrail Strip -->
+  <rect x="616" y="128" width="496" height="92" rx="9" fill="#131c31" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="632" y="150" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#7dd3fc">Recipient Store: age-recipients.json (0600, atomic mirror)</text>
+  <rect x="632" y="162" width="464" height="44" rx="6" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+  <text x="644" y="180" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#fda4af">REJECTED: Any pasted AGE-SECRET-KEY private identity</text>
+  <text x="644" y="196" font-family="ui-monospace, monospace" font-size="9.5" fill="#fecdd3">Stores only public age1... X25519 keys; root excluded</text>
+
+  <!-- Stage 1 -->
+  <rect x="616" y="242" width="496" height="78" rx="9" fill="#083344" stroke="#06b6d4" stroke-width="1.2"/>
+  <text x="632" y="264" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#67e8f9">1. Encrypt Strictly in Server RAM (age-encryption)</text>
+  <text x="632" y="285" font-family="ui-monospace, monospace" font-size="9.5" fill="#bae6fd">Admin resets user password or exports axonwall.conf.age</text>
+  <text x="632" y="305" font-family="ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">Standard age v1 format decryptable via age / rage CLI</text>
+
+  <rect x="862" y="320" width="3" height="12" fill="#38bdf8"/>
+  <polygon points="858,332 863.5,340 869,332" fill="#38bdf8"/>
+
+  <!-- Stage 2 -->
+  <rect x="616" y="342" width="496" height="90" rx="9" fill="#3b0764" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="632" y="364" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#e9d5ff">2. Audit Event Written BEFORE Account Mutation</text>
+  <text x="632" y="386" font-family="ui-monospace, monospace" font-size="9.5" fill="#f3e8ff">Logs actor, target username &amp; recipient fingerprint only.</text>
+  <text x="632" y="404" font-family="ui-monospace, monospace" font-size="9.5" fill="#d8b4fe">Plaintext password is NEVER persisted, logged, or shown</text>
+  <text x="632" y="421" font-family="ui-monospace, monospace" font-size="9.5" fill="#d8b4fe">to the issuing admin; HA-master &amp; interactive gated.</text>
+
+  <rect x="862" y="432" width="3" height="12" fill="#10b981"/>
+  <polygon points="858,444 863.5,452 869,444" fill="#10b981"/>
+
+  <!-- Stage 3 -->
+  <rect x="616" y="454" width="496" height="80" rx="9" fill="#022c22" stroke="#10b981" stroke-width="1.2"/>
+  <text x="632" y="476" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#6ee7b7">3. Atomic Fail-Safe Commit or Discard</text>
+  <text x="632" y="497" font-family="ui-monospace, monospace" font-size="9.5" fill="#d1fae5">Encrypt or audit failure leaves the account untouched.</text>
+  <text x="632" y="516" font-family="ui-monospace, monospace" font-size="9.5" fill="#a7f3d0">Failed password set discards ciphertext + logs failure.</text>
+</svg>
