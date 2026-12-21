@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="24-Hour Systems Engineering Dispatch for Dec 19 to Dec 20, 2026 covering atomic FS_IOC_SETFLAGS renames, age X25519 credential handoff, Hosted Edge cutover and veth eth0 collision fixes, Axonwall v0.24.0, NetMuxor v0.2, RepoSpec sandbox, and PyAV 19 vs faster-whisper">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 470" width="1160" height="470" role="img" aria-label="Overview of four systems engineering stories: atomic FS_IOC_SETFLAGS renames, RAM-only age X25519 credential handoff, veth eth0 collisions and ordered cutovers, and PyAV 19 plus LuaJIT UUID fixes">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0b1120"/>
@@ -12,98 +12,59 @@
     </linearGradient>
   </defs>
 
-  <rect width="1160" height="560" rx="18" fill="url(#bgGrad)"/>
-  <rect x="14" y="14" width="1132" height="532" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="1160" height="470" rx="18" fill="url(#bgGrad)"/>
+  <rect x="14" y="14" width="1132" height="442" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
   <rect x="36" y="34" width="1088" height="3" rx="1.5" fill="url(#headerBar)" opacity="0.85"/>
 
-  <text x="36" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.4" fill="#38bdf8">24-HOUR SYSTEMS ENGINEERING DISPATCH  //  2026-12-19 TO 2026-12-20</text>
-  <text x="36" y="88" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="22.5" font-weight="700" fill="#f8fafc">Root-Proof EACCES, age Handoff, veth eth0 Collisions &amp; PyAV 19</text>
+  <text x="36" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.4" fill="#38bdf8">HIGHLIGHTS  //  DEC 19-20, 2026</text>
+  <text x="36" y="94" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="25" font-weight="700" fill="#f8fafc">Four Good Bugs and One Safe Secret Handoff</text>
 
-  <!-- KPI Row: 4 pills across x=36..1124 (width 260 each, gap 16) -->
-  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
-    <rect x="36" y="106" width="260" height="58" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
-    <rect x="36" y="106" width="5" height="58" rx="2.5" fill="#06b6d4"/>
-    <text x="54" y="133" font-size="19" font-weight="700" fill="#22d3ee">v0.24.0</text>
-    <text x="138" y="132" font-size="12" font-weight="600" fill="#e2e8f0">Axonwall Released</text>
-    <text x="54" y="152" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">v0.23.8 - v0.24.0 + 7 PRs merged</text>
-
-    <rect x="312" y="106" width="260" height="58" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
-    <rect x="312" y="106" width="5" height="58" rx="2.5" fill="#10b981"/>
-    <text x="330" y="133" font-size="19" font-weight="700" fill="#34d399">21 Fixes</text>
-    <text x="416" y="132" font-size="12" font-weight="600" fill="#e2e8f0">Slice 1 Security</text>
-    <text x="330" y="152" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">PR #342: 18 fixed · 3 partial</text>
-
-    <rect x="588" y="106" width="260" height="58" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
-    <rect x="588" y="106" width="5" height="58" rx="2.5" fill="#f59e0b"/>
-    <text x="606" y="133" font-size="19" font-weight="700" fill="#fbbf24">0 B Disk</text>
-    <text x="692" y="132" font-size="12" font-weight="600" fill="#e2e8f0">Plaintext Handoff</text>
-    <text x="606" y="152" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">RAM-only age X25519 (PR #336)</text>
-
-    <rect x="864" y="106" width="260" height="58" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
-    <rect x="864" y="106" width="5" height="58" rx="2.5" fill="#a855f7"/>
-    <text x="882" y="133" font-size="19" font-weight="700" fill="#c084fc">5 Tracks</text>
-    <text x="970" y="132" font-size="12" font-weight="600" fill="#e2e8f0">Stack Hardening</text>
-    <text x="882" y="152" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">ioctl · veth · NetMuxor · PyAV</text>
-  </g>
-
-  <!-- 5 Track Rows: y = 180, 252, 324, 396, 468 -->
+  <!-- 4 Clean, Airy Story Rows: y = 122, 202, 282, 362 (h=66, gap=14) -->
   <g>
-    <rect x="36" y="180" width="1088" height="60" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
-    <rect x="36" y="180" width="6" height="60" rx="3" fill="#06b6d4"/>
-    <text x="56" y="205" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#22d3ee">Atomic Inode Rename</text>
-    <text x="56" y="224" font-family="ui-monospace, monospace" font-size="10.5" fill="#64748b">edf4f934 · PR #338</text>
-    <rect x="276" y="190" width="1.5" height="40" fill="#1e293b"/>
-    <text x="294" y="205" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Defeating Root-Proof EACCES With Temp+Rename &amp; FS_IOC_SETFLAGS</text>
-    <text x="294" y="225" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">Clears FS_IMMUTABLE_FL / FS_APPEND_FL on retry · never swallows errors</text>
-    <rect x="946" y="193" width="162" height="34" rx="8" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
-    <text x="1027" y="214" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#67e8f9">ATOMIC IOCTL</text>
+    <rect x="36" y="122" width="1088" height="66" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="36" y="122" width="6" height="66" rx="3" fill="#06b6d4"/>
+    <text x="60" y="150" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#22d3ee">01 · Root EACCES</text>
+    <text x="60" y="170" font-family="ui-monospace, monospace" font-size="11" fill="#64748b">slot_versions.json</text>
+    <rect x="252" y="136" width="1.5" height="38" fill="#1e293b"/>
+    <text x="274" y="150" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#f1f5f9">Atomic rename + clearing immutable flags via ioctl</text>
+    <text x="274" y="171" font-family="ui-monospace, monospace" font-size="11.5" fill="#94a3b8">No more silent write errors hiding stale releases</text>
+    <rect x="942" y="138" width="164" height="34" rx="8" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+    <text x="1024" y="159" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#67e8f9">FS_IOC_SETFLAGS</text>
   </g>
 
   <g>
-    <rect x="36" y="252" width="1088" height="60" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
-    <rect x="36" y="252" width="6" height="60" rx="3" fill="#10b981"/>
-    <text x="56" y="277" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#34d399">age X25519 Handoff</text>
-    <text x="56" y="296" font-family="ui-monospace, monospace" font-size="10.5" fill="#64748b">f42a0322 · PR #336</text>
-    <rect x="276" y="262" width="1.5" height="40" fill="#1e293b"/>
-    <text x="294" y="277" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Zero-Plaintext Password Reset &amp; WireGuard .age Exports</text>
-    <text x="294" y="297" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">Rejects AGE-SECRET-KEY · audits before mutate · discards on failure</text>
-    <rect x="946" y="265" width="162" height="34" rx="8" fill="#022c22" stroke="#10b981" stroke-width="1"/>
-    <text x="1027" y="286" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#6ee7b7">MERGED · #336</text>
+    <rect x="36" y="202" width="1088" height="66" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="36" y="202" width="6" height="66" rx="3" fill="#10b981"/>
+    <text x="60" y="230" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#34d399">02 · age Handoff</text>
+    <text x="60" y="250" font-family="ui-monospace, monospace" font-size="11" fill="#64748b">X25519 · RAM only</text>
+    <rect x="252" y="216" width="1.5" height="38" fill="#1e293b"/>
+    <text x="274" y="230" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#f1f5f9">Password resets and WireGuard configs encrypted in memory</text>
+    <text x="274" y="251" font-family="ui-monospace, monospace" font-size="11.5" fill="#94a3b8">Rejects pasted private keys · audits before mutating</text>
+    <rect x="942" y="218" width="164" height="34" rx="8" fill="#022c22" stroke="#10b981" stroke-width="1"/>
+    <text x="1024" y="239" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#6ee7b7">0 B PLAINTEXT</text>
   </g>
 
   <g>
-    <rect x="36" y="324" width="1088" height="60" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
-    <rect x="36" y="324" width="6" height="60" rx="3" fill="#f59e0b"/>
-    <text x="56" y="349" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#fbbf24">Cutover &amp; veth eth0</text>
-    <text x="56" y="368" font-family="ui-monospace, monospace" font-size="10.5" fill="#64748b">6382cd63 · ca0bd6fe</text>
-    <rect x="276" y="334" width="1.5" height="40" fill="#1e293b"/>
-    <text x="294" y="349" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Deterministic Netdev-&gt;Virt-&gt;HA Order &amp; net.ifnames=0 Fix</text>
-    <text x="294" y="369" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">makeProbeInterfaceNames avoids eth0 clash · rollback bridge cleanup</text>
-    <rect x="946" y="337" width="162" height="34" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
-    <text x="1027" y="358" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#fde68a">SAFE CUTOVER</text>
+    <rect x="36" y="282" width="1088" height="66" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="36" y="282" width="6" height="66" rx="3" fill="#f59e0b"/>
+    <text x="60" y="310" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#fbbf24">03 · veth "eth0"</text>
+    <text x="60" y="330" font-family="ui-monospace, monospace" font-size="11" fill="#64748b">net.ifnames=0</text>
+    <rect x="252" y="296" width="1.5" height="38" fill="#1e293b"/>
+    <text x="274" y="310" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#f1f5f9">Unique probe interface names and ordered bridge cutovers</text>
+    <text x="274" y="331" font-family="ui-monospace, monospace" font-size="11.5" fill="#94a3b8">Netdev -&gt; Virt -&gt; HA, plus clean bridge rollback</text>
+    <rect x="942" y="298" width="164" height="34" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+    <text x="1024" y="319" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#fde68a">NO COLLISION</text>
   </g>
 
   <g>
-    <rect x="36" y="396" width="1088" height="60" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
-    <rect x="36" y="396" width="6" height="60" rx="3" fill="#a855f7"/>
-    <text x="56" y="421" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#c084fc">v0.24.0 Ops &amp; SNMP</text>
-    <text x="56" y="440" font-family="ui-monospace, monospace" font-size="10.5" fill="#64748b">PR #337-#342 · e3f67f1e</text>
-    <rect x="276" y="406" width="1.5" height="40" fill="#1e293b"/>
-    <text x="294" y="421" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Same-Origin /netbox/ Proxy, LibreNMS RWX &amp; LAN-Only SNMP</text>
-    <text x="294" y="441" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">USM allowlist · OpenEBS node labels · partial YAML LAN rule guard</text>
-    <rect x="946" y="409" width="162" height="34" rx="8" fill="#3b0764" stroke="#a855f7" stroke-width="1"/>
-    <text x="1027" y="430" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#e9d5ff">v0.24.0 LIVE</text>
-  </g>
-
-  <g>
-    <rect x="36" y="468" width="1088" height="60" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
-    <rect x="36" y="468" width="6" height="60" rx="3" fill="#38bdf8"/>
-    <text x="56" y="493" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#38bdf8">Mesh, Sandbox &amp; Bugs</text>
-    <text x="56" y="512" font-family="ui-monospace, monospace" font-size="10.5" fill="#64748b">v0.2.0 · LuaJIT · PyAV</text>
-    <rect x="276" y="478" width="1.5" height="40" fill="#1e293b"/>
-    <text x="294" y="493" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">NetMuxor Suffixes, repospec exec, LuaJIT UUIDs &amp; PyAV 19</text>
-    <text x="294" y="513" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">Zero shell:true · two 24-bit %06x draws · av==19.1.0 breaks Whisper</text>
-    <rect x="946" y="481" width="162" height="34" rx="8" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1"/>
-    <text x="1027" y="502" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#bae6fd">TEST-VERIFIED</text>
+    <rect x="36" y="362" width="1088" height="66" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="36" y="362" width="6" height="66" rx="3" fill="#38bdf8"/>
+    <text x="60" y="390" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#38bdf8">04 · Two Tiny Bugs</text>
+    <text x="60" y="410" font-family="ui-monospace, monospace" font-size="11" fill="#64748b">Python + LuaJIT</text>
+    <rect x="252" y="376" width="1.5" height="38" fill="#1e293b"/>
+    <text x="274" y="390" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#f1f5f9">PyAV 19 breaking Whisper and LuaJIT UUID math overflow</text>
+    <text x="274" y="411" font-family="ui-monospace, monospace" font-size="11.5" fill="#94a3b8">Pin av&lt;19 · split randomness into two 24-bit hex draws</text>
+    <rect x="942" y="378" width="164" height="34" rx="8" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1"/>
+    <text x="1024" y="399" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#bae6fd">SMALL &amp; SHARP</text>
   </g>
 </svg>
