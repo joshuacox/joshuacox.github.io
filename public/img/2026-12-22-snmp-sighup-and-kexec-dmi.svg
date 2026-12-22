@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" role="img" aria-label="Side-by-side diagram showing the three compounding defects that kept snmpd bound to 127.0.0.1:161 on the left, and the jittered auto-update pipeline with DMI ProLiant DL380 stage-only gating and signed kexec warmboot on the right">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="540" rx="18" fill="url(#bgGrad2)"/>
+  <rect x="14" y="14" width="1132" height="512" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="28" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#38bdf8">A/B APPLIANCE OPERATIONS</text>
+  <text x="28" y="72" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#f8fafc">snmpd Loopback Retention &amp; DMI-Gated kexec Auto-Updates</text>
+
+  <!-- LEFT PANEL: snmpd -->
+  <rect x="28" y="96" width="540" height="416" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="96" width="540" height="4" rx="2" fill="#f43f5e"/>
+  <text x="50" y="128" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#fda4af">Why snmpd Clung to 127.0.0.1:161</text>
+
+  <rect x="50" y="148" width="496" height="66" rx="8" fill="#3b0d14" stroke="#f43f5e" stroke-width="1.1"/>
+  <text x="68" y="175" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#fecdd3">1. reload-or-restart -&gt; SIGHUP</text>
+  <text x="68" y="197" font-family="ui-monospace, monospace" font-size="11" fill="#fda4af">net-snmp ignores agentAddress changes on SIGHUP</text>
+
+  <rect x="50" y="226" width="496" height="66" rx="8" fill="#3b0d14" stroke="#f43f5e" stroke-width="1.1"/>
+  <text x="68" y="253" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#fecdd3">2. Boot-apply skipped snmpd</text>
+  <text x="68" y="275" font-family="ui-monospace, monospace" font-size="11" fill="#fda4af">Restarted DHCP, DNS, and WG — forgot SNMP after ifup</text>
+
+  <rect x="50" y="304" width="496" height="66" rx="8" fill="#3b0d14" stroke="#f43f5e" stroke-width="1.1"/>
+  <text x="68" y="331" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#fecdd3">3. Unmirrored /etc/snmp &amp; /var/lib/snmp</text>
+  <text x="68" y="353" font-family="ui-monospace, monospace" font-size="11" fill="#fda4af">A/B slot switch booted distro-default loopback config</text>
+
+  <!-- Connector down to fix -->
+  <rect x="296.5" y="370" width="3" height="24" fill="#10b981"/>
+  <polygon points="291,394 305,394 298,404" fill="#10b981"/>
+
+  <rect x="50" y="408" width="496" height="80" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.3"/>
+  <text x="68" y="438" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#a7f3d0">FIX: Hard-restart snmpd + mirror across A/B slots</text>
+  <text x="68" y="460" font-family="ui-monospace, monospace" font-size="11" fill="#6ee7b7">Mirror 0640/0600 configs; restore only when missing/unmanaged</text>
+  <text x="68" y="477" font-family="ui-monospace, monospace" font-size="10.5" fill="#d1fae5">A live managed snmpd.conf always wins on boot.</text>
+
+  <!-- RIGHT PANEL: kexec + DMI -->
+  <rect x="592" y="96" width="540" height="416" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="592" y="96" width="540" height="4" rx="2" fill="#06b6d4"/>
+  <text x="614" y="128" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#67e8f9">Safe Auto-Updates With kexec Warmboot</text>
+
+  <rect x="614" y="148" width="496" height="54" rx="8" fill="#131c31" stroke="#38bdf8" stroke-width="1.1"/>
+  <text x="862" y="172" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#bae6fd">4h Poll + Per-Host Jitter</text>
+  <text x="862" y="191" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">Picks up new releases within 24h by default</text>
+
+  <rect x="860.5" y="202" width="3" height="12" fill="#38bdf8"/>
+  <polygon points="856,213 868,213 862,221" fill="#38bdf8"/>
+
+  <rect x="614" y="222" width="496" height="54" rx="8" fill="#131c31" stroke="#06b6d4" stroke-width="1.1"/>
+  <text x="862" y="246" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#67e8f9">Stage Standby A/B Slot or ZFS BE</text>
+  <text x="862" y="265" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">Fallback armed with bootcount / bootlimit=3</text>
+
+  <rect x="860.5" y="276" width="3" height="12" fill="#a855f7"/>
+  <polygon points="856,287 868,287 862,295" fill="#a855f7"/>
+
+  <rect x="614" y="296" width="496" height="38" rx="8" fill="#2e1065" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="862" y="320" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#e9d5ff">Read /sys/class/dmi/id/product_name</text>
+
+  <!-- Split connectors -->
+  <rect x="731.5" y="334" width="3" height="13" fill="#f59e0b"/>
+  <polygon points="727,346 739,346 733,354" fill="#f59e0b"/>
+  <rect x="989.5" y="334" width="3" height="13" fill="#10b981"/>
+  <polygon points="985,346 997,346 991,354" fill="#10b981"/>
+
+  <!-- Branch A -->
+  <rect x="614" y="356" width="238" height="84" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="733" y="381" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#fde68a">ProLiant DL / DL380</text>
+  <text x="733" y="403" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#fef3c7">Force stage-only</text>
+  <text x="733" y="424" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#fbbf24">Avoids F1 BIOS stall</text>
+
+  <!-- Branch B -->
+  <rect x="872" y="356" width="238" height="84" rx="8" fill="#083344" stroke="#06b6d4" stroke-width="1.2"/>
+  <text x="991" y="381" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#67e8f9">Other + Signed kexec</text>
+  <text x="991" y="403" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#cffafe">kexec warmboot</text>
+  <text x="991" y="424" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#38bdf8">Health quorum confirms</text>
+
+  <!-- Bottom note -->
+  <rect x="614" y="454" width="496" height="34" rx="7" fill="#131c31" stroke="#334155" stroke-width="1"/>
+  <text x="862" y="475" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#cbd5e1">3 stage failures -&gt; blacklist version until next release</text>
+</svg>
