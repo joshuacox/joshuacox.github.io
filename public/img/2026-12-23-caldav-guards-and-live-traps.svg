@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 550" width="1160" height="550" role="img" aria-label="Diagram with four Secretary Mode 2.0 CalDAV SSRF and security guard cards on top, and two live-run catches below: OpenCode v1 vs v2 provider schema drift and parallel Vitest temp config worker isolation">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="550" rx="18" fill="url(#bgGrad3)"/>
+  <rect x="14" y="14" width="1132" height="522" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="28" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#10b981">SECURITY INVARIANTS &amp; LIVE-RUN CATCHES</text>
+  <text x="28" y="72" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#f8fafc">Hardened CalDAV Sync, OpenCode v1 Schema &amp; Vitest Isolation</text>
+
+  <!-- TOP BAND: CalDAV SSRF Shields -->
+  <rect x="28" y="94" width="1104" height="202" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="94" width="1104" height="4" rx="2" fill="#10b981"/>
+  <text x="48" y="124" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#6ee7b7">Secretary Mode 2.0: CalDAV Sync Without Turning Into an SSRF Proxy</text>
+
+  <!-- Card 1 -->
+  <rect x="48" y="144" width="254" height="130" rx="9" fill="#131c31" stroke="#10b981" stroke-width="1.1"/>
+  <rect x="48" y="144" width="254" height="4" rx="2" fill="#10b981"/>
+  <text x="64" y="175" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#a7f3d0">Pinned DNS + SSRF</text>
+  <text x="64" y="205" font-family="ui-monospace, monospace" font-size="10.2" fill="#cbd5e1">validateUpstreamHttpEndpoint</text>
+  <text x="64" y="229" font-family="ui-monospace, monospace" font-size="10.2" fill="#94a3b8">pinned redirects in prod</text>
+  <text x="64" y="253" font-family="ui-monospace, monospace" font-size="10" fill="#6ee7b7">validated even in unit tests</text>
+
+  <!-- Card 2 -->
+  <rect x="318" y="144" width="254" height="130" rx="9" fill="#131c31" stroke="#06b6d4" stroke-width="1.1"/>
+  <rect x="318" y="144" width="254" height="4" rx="2" fill="#06b6d4"/>
+  <text x="334" y="175" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#67e8f9">Same-Origin href</text>
+  <text x="334" y="205" font-family="ui-monospace, monospace" font-size="10.2" fill="#cbd5e1">remote href must match</text>
+  <text x="334" y="229" font-family="ui-monospace, monospace" font-size="10.2" fill="#94a3b8">collectionUrl origin</text>
+  <text x="334" y="253" font-family="ui-monospace, monospace" font-size="10" fill="#67e8f9">blocks credential redirects</text>
+
+  <!-- Card 3 -->
+  <rect x="588" y="144" width="254" height="130" rx="9" fill="#131c31" stroke="#f59e0b" stroke-width="1.1"/>
+  <rect x="588" y="144" width="254" height="4" rx="2" fill="#f59e0b"/>
+  <text x="604" y="175" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#fde68a">Fail-Closed Writes</text>
+  <text x="604" y="205" font-family="ui-monospace, monospace" font-size="10.2" fill="#cbd5e1">PUT/DELETE refused unless</text>
+  <text x="604" y="229" font-family="ui-monospace, monospace" font-size="10.2" fill="#94a3b8">writeEnabled === true</text>
+  <text x="604" y="253" font-family="ui-monospace, monospace" font-size="10" fill="#fbbf24">HTTPS required off loopback</text>
+
+  <!-- Card 4 -->
+  <rect x="858" y="144" width="254" height="130" rx="9" fill="#131c31" stroke="#a855f7" stroke-width="1.1"/>
+  <rect x="858" y="144" width="254" height="4" rx="2" fill="#a855f7"/>
+  <text x="874" y="175" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#e9d5ff">Caps + Dual Scopes</text>
+  <text x="874" y="205" font-family="ui-monospace, monospace" font-size="10.2" fill="#cbd5e1">1 MiB .ics · 12s timeout</text>
+  <text x="874" y="229" font-family="ui-monospace, monospace" font-size="10.2" fill="#94a3b8">report + audio for TTS</text>
+  <text x="874" y="253" font-family="ui-monospace, monospace" font-size="10" fill="#d8b4fe">secrets never logged</text>
+
+  <!-- BOTTOM BAND: Two Live-Run Bugs -->
+  <rect x="28" y="318" width="1104" height="204" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="318" width="1104" height="4" rx="2" fill="#38bdf8"/>
+  <text x="48" y="348" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#bae6fd">Two "Works on My Machine" Bugs Caught Live</text>
+
+  <!-- Left: OpenCode v1 vs v2 -->
+  <rect x="48" y="366" width="522" height="136" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="64" y="391" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#fde68a">#81 · OpenCode v1 vs v2 Schema Drift</text>
+  <rect x="64" y="406" width="490" height="38" rx="6" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+  <text x="78" y="429" font-family="ui-monospace, monospace" font-size="10.5" fill="#fecdd3">Shipped "providers" (v2) -&gt; rejected by OpenCode v1.14</text>
+  <rect x="64" y="452" width="490" height="38" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="78" y="475" font-family="ui-monospace, monospace" font-size="10.5" fill="#6ee7b7">Fix: "provider" + {env:ELUVIX_API_KEY} + 16384 ctx</text>
+
+  <!-- Right: Parallel Vitest -->
+  <rect x="590" y="366" width="522" height="136" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="606" y="391" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#67e8f9">#80 · Parallel Vitest Shared Temp Config Race</text>
+  <rect x="606" y="406" width="490" height="38" rx="6" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+  <text x="620" y="429" font-family="ui-monospace, monospace" font-size="10.5" fill="#fecdd3">Shared /tmp/eluvix-test-config/config.json raced workers</text>
+  <rect x="606" y="452" width="490" height="38" rx="6" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+  <text x="620" y="475" font-family="ui-monospace, monospace" font-size="10.5" fill="#bae6fd">Fix: suffix dir with VITEST_WORKER_ID ?? process.pid</text>
+</svg>
