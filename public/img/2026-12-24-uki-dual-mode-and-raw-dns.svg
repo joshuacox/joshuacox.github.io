@@ -10,7 +10,7 @@
   <rect x="14" y="14" width="1132" height="512" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
 
   <text x="28" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#06b6d4">ZERO-SHELL KERNELS &amp; WIRE-SPEED PROBING</text>
-  <text x="28" y="72" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#f8fafc">Dual-Mode UKI PID 1 API &amp; C++17 Raw UDP DNS Prober</text>
+  <text x="28" y="72" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#f8fafc">Proposed Dual-Mode UKI PID 1 API &amp; C++17 Raw UDP DNS Prober</text>
 
   <!-- LEFT PANEL: UKI Dual-Mode API -->
   <rect x="28" y="96" width="540" height="416" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
@@ -24,7 +24,7 @@
 
   <rect x="308" y="148" width="238" height="66" rx="8" fill="#2e1065" stroke="#a855f7" stroke-width="1.2"/>
   <text x="427" y="176" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#e9d5ff">Hub mTLS WebSocket</text>
-  <text x="427" y="198" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#d8b4fe">UKI_API_REQUEST tunnel</text>
+  <text x="427" y="198" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#d8b4fe">tunneled API envelopes</text>
 
   <!-- Down arrows from both transports -->
   <rect x="167.5" y="214" width="3" height="17" fill="#06b6d4"/>
@@ -34,7 +34,7 @@
 
   <!-- Middle Handler Box -->
   <rect x="50" y="240" width="496" height="74" rx="8" fill="#131c31" stroke="#38bdf8" stroke-width="1.2"/>
-  <text x="298" y="270" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#bae6fd">In-Memory http.Handler (/api/v1/* + /openapi.json)</text>
+  <text x="298" y="270" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#bae6fd">In-Memory http.Handler (one contract, two transports)</text>
   <text x="298" y="294" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">Rejects wildcard binds · constant-time token compare</text>
 
   <!-- Down arrow -->
@@ -44,12 +44,12 @@
   <!-- Bottom Compiler Box -->
   <rect x="50" y="340" width="496" height="84" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
   <text x="298" y="368" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#a7f3d0">Native Go nftables Compiler + Deadman Rollback</text>
-  <text x="298" y="390" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#6ee7b7">Auto-reverts unconfirmed PUT /api/v1/config changes</text>
+  <text x="298" y="390" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#6ee7b7">Design: auto-revert unconfirmed config changes</text>
   <text x="298" y="410" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.2" fill="#d1fae5">Zero-shell companions under /usr/bin or /usr/libexec</text>
 
   <!-- Bottom note -->
   <rect x="50" y="444" width="496" height="44" rx="7" fill="#131c31" stroke="#334155" stroke-width="1"/>
-  <text x="298" y="470" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#cbd5e1">No Node.js · no /usr/sbin/nft · axonwall.hub=standalone</text>
+  <text x="298" y="470" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#cbd5e1">No Node.js · no shell · standalone or hub-paired</text>
 
   <!-- RIGHT PANEL: C++17 Raw UDP DNS -->
   <rect x="592" y="96" width="540" height="416" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
