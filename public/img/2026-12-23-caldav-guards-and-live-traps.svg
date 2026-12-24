@@ -39,7 +39,7 @@
   <text x="604" y="175" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#fde68a">Fail-Closed Writes</text>
   <text x="604" y="205" font-family="ui-monospace, monospace" font-size="10.2" fill="#cbd5e1">PUT/DELETE refused unless</text>
   <text x="604" y="229" font-family="ui-monospace, monospace" font-size="10.2" fill="#94a3b8">writeEnabled === true</text>
-  <text x="604" y="253" font-family="ui-monospace, monospace" font-size="10" fill="#fbbf24">HTTPS required off loopback</text>
+  <text x="604" y="253" font-family="ui-monospace, monospace" font-size="10" fill="#fbbf24">HTTPS off loopback/LAN</text>
 
   <!-- Card 4 -->
   <rect x="858" y="144" width="254" height="130" rx="9" fill="#131c31" stroke="#a855f7" stroke-width="1.1"/>

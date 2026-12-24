@@ -1,6 +1,6 @@
 ---
 title: "1,016 Silent Audio Packets, Multi-DC Topology LOD, Safe CalDAV, and Racing Vitest Workers"
-published: false
+published: true
 layout: post
 disqus: yes
 fbcomments: no
@@ -31,7 +31,7 @@ That was the centerpiece of a lively 24 hours—alongside giving multi-datacente
 When a voice assistant stops talking, you naturally suspect the LLM, the TTS engine, the WebSocket, or the codec. Here, every single one of those reported **100% green**:
 
 - Server STT → LLM → TTS finished with `0` errors.
-- The Wear OS client (now split out with full commit history to [`WatchTalk/watchtalk-wearos`](https://github.com/WatchTalk/watchtalk-wearos) via `git subtree split`) received **`1,016` downlink packets (~89 KB)**.
+- The Wear OS client ([`WatchTalk/watchtalk-wearos`](https://github.com/WatchTalk/watchtalk-wearos), split out with full commit history via `git subtree split` earlier this month) received **`1,016` downlink packets (~89 KB)**.
 - Decode failures: **`0`**.
 
 Then `dumpsys audio` over wireless `adb` delivered the punchline in three lines:
@@ -40,7 +40,7 @@ Then `dumpsys audio` over wireless `adb` delivered the punchline in three lines:
 2. **Do Not Disturb (`zen_mode=1`) flipped `STREAM_MUSIC: Muted: true`**—even while `volume_music_speaker` happily reported `11`. (`STREAM_VOICE_CALL` stayed unmuted the whole time.)
 3. **Wear OS blocks `adb` from clearing `zen_mode`.** No clever shell command could save the day; it took an actual human finger swiping down on the watch face to turn Do Not Disturb off.
 
-Right alongside that, the backing router graduated from a single-host `systemd` unit into `k3s` behind internal cluster DNS (`http://<service>.<namespace>.svc.cluster.local:3588`). Swapping static IPs for cluster DNS made failover cleaner, after clearing two classic `k3s` bumps: adding the toleration for `CriticalAddonsOnly=true:NoExecute`, and deleting the old pod so the `RWO` PVC detached cleanly.
+Right alongside that, the backing router graduated from a single-host `systemd` unit into `k3s` behind internal cluster DNS (`<service>.<namespace>.svc.cluster.local`). Swapping static IPs for cluster DNS made failover cleaner, after clearing two classic `k3s` bumps: adding the toleration for `CriticalAddonsOnly=true:NoExecute`, and deleting the old pod so the `RWO` PVC detached cleanly.
 
 > **Takeaway:** Always check the *final* mute gate on the device before rewriting your audio pipeline. Telemetry saying "decoded OK" only proves the bits arrived—not that the OS let the speaker make noise.
 
@@ -50,11 +50,11 @@ Right alongside that, the backing router graduated from a single-host `systemd` 
 
 Once a network spans multiple datacenters, virtualized firewalls, VPN meshes, and Kubernetes clusters, drawing every port and pod at once turns your screen into a glowing bowl of ramen.
 
-The Multi-DC Topology Studio update in [`axonwall/axonwall`](https://github.com/axonwall/axonwall) (`v0.27.0`) attacks that problem with game-engine instincts:
+The Multi-DC Topology Studio update in [`axonwall/axonwall`](https://github.com/axonwall/axonwall) (`634e74d`, shipped in `v0.27.0`) attacks that problem with game-engine instincts:
 
 - **Zoom-aware LOD (`lodMode: 'auto'`) and wallboard presets:** Views like *NOC Wallboard* collapse ports and workload clutter when zoomed out, expanding Kubernetes namespaces and interface details only as you zoom closer.
 - **Three edge color modes + live NetFlow:** Toggle between `health`, `heatmap`, and `protocol` (`https`, `vpn`, `k3s`, `dns`, `ha`, `ssh`) with live animated traffic flow and RTT / packet-loss overlays.
-- **Failure simulation and blast-radius focus:** `focusDepth` and `focusIsolate` highlight affected paths *before* you touch a live cluster—matching the operational discipline of rolling HA upgrades standby-first and rebooting the node you're sitting behind *last*.
+- **Failure simulation and blast-radius focus:** `focusDepth` and `focusIsolate` highlight affected paths *before* you touch a live cluster.
 
 ![Dark isometric hardware cutaway showing emerald acoustic waves halting against a glowing amber ring in a matte-black wrist speaker core on the left, and a three-layer smoked-glass multi-datacenter network topology cube with pulsing cyan, emerald, and amber fiber arcs on the right](/img/2026-12-23-wearos-audio-and-multidc-topology.jpg)
 
@@ -64,14 +64,14 @@ The Multi-DC Topology Studio update in [`axonwall/axonwall`](https://github.com/
 
 ## 3. Secretary Mode 2.0: Syncing CalDAV Without Building an SSRF Cannon
 
-Adding bidirectional CalDAV sync, read-only `.ics` feeds, approval queues, and spoken TTS briefings (`POST /api/v1/briefing/speak`) to [`Eluvixrouter/eluvix`](https://github.com/Eluvixrouter/eluvix) is awesome—until you realize "fetch a user-configured calendar URL" is the textbook recipe for an SSRF vulnerability.
+Adding bidirectional CalDAV sync, read-only `.ics` feeds, approval queues, and spoken TTS briefings (`POST /api/v1/briefing/speak`) to [`Eluvixrouter/eluvix`](https://github.com/Eluvixrouter/eluvix) (`fdab3d7`) is awesome—until you realize "fetch a user-configured calendar URL" is the textbook recipe for an SSRF vulnerability.
 
 So `caldav-sync.ts` and the briefing endpoints bake five non-negotiable invariants directly into the sync layer:
 
 - **SSRF guard + DNS pinning:** Every outbound URL runs through `validateUpstreamHttpEndpoint`—even when unit tests inject a mock `fetchImpl`—and production traffic uses `fetchWithPinnedDnsAndRedirects` to block DNS rebinding.
 - **Same-origin `href` checks:** Remote `href` paths returned by a CalDAV server must match the exact origin of `collectionUrl`, stopping a hostile server from redirecting credentials to another host.
 - **Fail-closed mutations:** Outbound `PUT` / `DELETE` writes are refused unless `caldav.writeEnabled === true`.
-- **Strict bounds:** HTTPS is required off loopback, `.ics` bodies cap at **`1 MiB` (`MAX_ICS_BYTES`)**, and requests time out after **`12s`**.
+- **Strict bounds:** HTTPS is required off loopback (plain HTTP only on loopback or an explicitly enabled LAN), `.ics` bodies cap at **`1 MiB` (`MAX_ICS_BYTES`)**, and requests time out after **`12s`**.
 - **Dual-scope spoken briefings:** `POST /api/v1/briefing/speak` requires *both* `report` and `audio` scopes, while resolved secrets are never logged or returned.
 
 ---
@@ -84,7 +84,7 @@ The first live end-to-end Harness² dispatch through Eluvix using a local Ollama
 The shipped runner and docs emitted OpenCode's **v2** config key (`"providers"`), which pinned OpenCode `v1.14.18` rejects at startup with `Unrecognized key: "providers"`. Switching to singular `"provider"` + `"npm": "@ai-sdk/openai-compatible"` + `options.apiKey: "{env:ELUVIX_API_KEY}"` (keeping the key strictly in the environment) fixed it cleanly—along with documenting `OLLAMA_CONTEXT_LENGTH=16384`, because Ollama's default `4096` context window quietly starves OpenCode's prompt.
 
 ### The Parallel Vitest Worker That Stole Another Test's Config
-Right after another CI merge, 1 of 331 Next.js tests failed with `expected ['next-lemonade'], got ['sglang-1']` ([PR #80](https://github.com/Eluvixrouter/eluvix/pull/80)). The suite *already* isolated XDG directories per worker—yet `deployLocal()` bypassed XDG and wrote to a single shared `os.tmpdir()/eluvix-test-config/config.json`.
+In CI, 1 of 331 Next.js tests failed (a pre-existing race, not a regression from the merge that preceded it) with `expected ['next-lemonade'], got ['sglang-1']` ([PR #80](https://github.com/Eluvixrouter/eluvix/pull/80)). The suite *already* isolated XDG directories per worker—yet `deployLocal()` bypassed XDG and wrote to a single shared `os.tmpdir()/eluvix-test-config/config.json`.
 
 Whenever the SGLang compose test landed between another worker's seed and read-back, the assertion flipped. Four lines ended the race permanently:
 
