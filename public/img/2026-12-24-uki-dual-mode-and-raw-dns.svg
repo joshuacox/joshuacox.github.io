@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" role="img" aria-label="Side-by-side diagram showing a single pure-Go http.Handler served over standalone TLS 1.3 or outbound Hub mTLS WebSocket with native nftables compilation and deadman rollback on the left, and the C++17 2-5L domain brute-forcer raw UDP DNS and WHOIS verification pipeline on the right">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="540" rx="18" fill="url(#bgGrad2)"/>
+  <rect x="14" y="14" width="1132" height="512" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="28" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#06b6d4">ZERO-SHELL KERNELS &amp; WIRE-SPEED PROBING</text>
+  <text x="28" y="72" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#f8fafc">Dual-Mode UKI PID 1 API &amp; C++17 Raw UDP DNS Prober</text>
+
+  <!-- LEFT PANEL: UKI Dual-Mode API -->
+  <rect x="28" y="96" width="540" height="416" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="38" y="96" width="520" height="3.5" rx="1.75" fill="#06b6d4"/>
+  <text x="50" y="128" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#67e8f9">One Pure-Go http.Handler, Two Transports</text>
+
+  <!-- Two Top Transport Boxes -->
+  <rect x="50" y="148" width="238" height="66" rx="8" fill="#083344" stroke="#06b6d4" stroke-width="1.2"/>
+  <text x="169" y="176" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#67e8f9">Standalone TLS 1.3</text>
+  <text x="169" y="198" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#bae6fd">mTLS cert or Bearer</text>
+
+  <rect x="308" y="148" width="238" height="66" rx="8" fill="#2e1065" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="427" y="176" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#e9d5ff">Hub mTLS WebSocket</text>
+  <text x="427" y="198" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#d8b4fe">UKI_API_REQUEST tunnel</text>
+
+  <!-- Down arrows from both transports -->
+  <rect x="167.5" y="214" width="3" height="17" fill="#06b6d4"/>
+  <polygon points="162,230 176,230 169,238" fill="#06b6d4"/>
+  <rect x="425.5" y="214" width="3" height="17" fill="#a855f7"/>
+  <polygon points="420,230 434,230 427,238" fill="#a855f7"/>
+
+  <!-- Middle Handler Box -->
+  <rect x="50" y="240" width="496" height="74" rx="8" fill="#131c31" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="298" y="270" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#bae6fd">In-Memory http.Handler (/api/v1/* + /openapi.json)</text>
+  <text x="298" y="294" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">Rejects wildcard binds · constant-time token compare</text>
+
+  <!-- Down arrow -->
+  <rect x="296.5" y="314" width="3" height="17" fill="#10b981"/>
+  <polygon points="291,330 305,330 298,338" fill="#10b981"/>
+
+  <!-- Bottom Compiler Box -->
+  <rect x="50" y="340" width="496" height="84" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="298" y="368" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#a7f3d0">Native Go nftables Compiler + Deadman Rollback</text>
+  <text x="298" y="390" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#6ee7b7">Auto-reverts unconfirmed PUT /api/v1/config changes</text>
+  <text x="298" y="410" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.2" fill="#d1fae5">Zero-shell companions under /usr/bin or /usr/libexec</text>
+
+  <!-- Bottom note -->
+  <rect x="50" y="444" width="496" height="44" rx="7" fill="#131c31" stroke="#334155" stroke-width="1"/>
+  <text x="298" y="470" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#cbd5e1">No Node.js · no /usr/sbin/nft · axonwall.hub=standalone</text>
+
+  <!-- RIGHT PANEL: C++17 Raw UDP DNS -->
+  <rect x="592" y="96" width="540" height="416" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="602" y="96" width="520" height="3.5" rx="1.75" fill="#10b981"/>
+  <text x="614" y="128" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#6ee7b7">C++17 2–5L Domain Brute-Forcer Pipeline</text>
+
+  <rect x="614" y="148" width="496" height="72" rx="8" fill="#083344" stroke="#06b6d4" stroke-width="1.2"/>
+  <text x="632" y="177" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#67e8f9">1. Pronounceability Filter</text>
+  <text x="632" y="200" font-family="ui-monospace, monospace" font-size="10.8" fill="#bae6fd">Require vowel · drop 3+ runs &amp; double qq/xx/jj/vv/ww</text>
+
+  <rect x="860.5" y="220" width="3" height="19" fill="#10b981"/>
+  <polygon points="855,238 869,238 862,246" fill="#10b981"/>
+
+  <rect x="614" y="248" width="496" height="72" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="632" y="277" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#a7f3d0">2. Raw 12-Byte UDP DNS NS Query</text>
+  <text x="632" y="300" font-family="ui-monospace, monospace" font-size="10.8" fill="#6ee7b7">SOCK_DGRAM + poll() rotated over 1.1.1.1 / 8.8.8.8 / 9.9.9.9</text>
+
+  <rect x="860.5" y="320" width="3" height="19" fill="#f59e0b"/>
+  <polygon points="855,338 869,338 862,346" fill="#f59e0b"/>
+
+  <rect x="614" y="348" width="496" height="72" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="632" y="377" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#fde68a">3. NXDOMAIN -&gt; Cached WHOIS Verify</text>
+  <text x="632" y="400" font-family="ui-monospace, monospace" font-size="10.8" fill="#fcd34d">rcode == 3 or 0 answers -&gt; confirm via TLD WHOIS server</text>
+
+  <rect x="614" y="444" width="496" height="44" rx="7" fill="#131c31" stroke="#334155" stroke-width="1"/>
+  <text x="862" y="470" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#cbd5e1">./namgen --bruteforce-domains --help · -v prints checked/found</text>
+</svg>
