@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 550" width="1160" height="550" role="img" aria-label="Top band showing NetMuxor v0.3.0 split-DNS routing across exact peer synthesis, MagicDNS suffix forwarding, and generation-counter caching; bottom band showing EluvixOS Vault ZFS WORM snapshot holds and diff-first cai agent harness safety">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="550" rx="18" fill="url(#bgGrad3)"/>
+  <rect x="14" y="14" width="1132" height="522" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="28" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#10b981">MULTI-TAILNET DNS &amp; IMMUTABLE BACKUPS</text>
+  <text x="28" y="72" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#f8fafc">NetMuxor v0.3 Split-DNS, ZFS WORM Holds &amp; Diff-First Harnesses</text>
+
+  <!-- TOP BAND: NetMuxor Split-DNS -->
+  <rect x="28" y="94" width="1104" height="204" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="38" y="94" width="1084" height="3.5" rx="1.75" fill="#10b981"/>
+  <text x="48" y="124" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#6ee7b7">NetMuxor v0.3.0 Split-DNS Routing (127.0.0.1:1053 UDP+TCP)</text>
+
+  <!-- Card 1 -->
+  <rect x="48" y="144" width="344" height="132" rx="9" fill="#131c31" stroke="#334155" stroke-width="1.1"/>
+  <rect x="58" y="144" width="324" height="3" rx="1.5" fill="#10b981"/>
+  <text x="66" y="175" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#a7f3d0">1. Exact Discovered Peer</text>
+  <text x="66" y="203" font-family="ui-monospace, monospace" font-size="11" fill="#cbd5e1">Synthesize A/AAAA (TTL 60)</text>
+  <text x="66" y="227" font-family="ui-monospace, monospace" font-size="10.8" fill="#94a3b8">Works even with MagicDNS off</text>
+  <text x="66" y="251" font-family="ui-monospace, monospace" font-size="10.5" fill="#34d399">EDNS0 OPT echoed cleanly</text>
+
+  <!-- Card 2 -->
+  <rect x="408" y="144" width="344" height="132" rx="9" fill="#131c31" stroke="#334155" stroke-width="1.1"/>
+  <rect x="418" y="144" width="324" height="3" rx="1.5" fill="#06b6d4"/>
+  <text x="426" y="175" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#67e8f9">2. Tailnet Suffix Match</text>
+  <text x="426" y="203" font-family="ui-monospace, monospace" font-size="11" fill="#cbd5e1">Forward to 100.100.100.100:53</text>
+  <text x="426" y="227" font-family="ui-monospace, monospace" font-size="10.8" fill="#94a3b8">Health-aware failover</text>
+  <text x="426" y="251" font-family="ui-monospace, monospace" font-size="10.5" fill="#22d3ee">All down -&gt; SERVFAIL (no leak)</text>
+
+  <!-- Card 3 -->
+  <rect x="768" y="144" width="344" height="132" rx="9" fill="#131c31" stroke="#334155" stroke-width="1.1"/>
+  <rect x="778" y="144" width="324" height="3" rx="1.5" fill="#f59e0b"/>
+  <text x="786" y="175" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#fde68a">3. No Match + Gen Cache</text>
+  <text x="786" y="203" font-family="ui-monospace, monospace" font-size="11" fill="#cbd5e1">direct -&gt; upstream / reject</text>
+  <text x="786" y="227" font-family="ui-monospace, monospace" font-size="10.8" fill="#94a3b8">5–300s TTL response cache</text>
+  <text x="786" y="251" font-family="ui-monospace, monospace" font-size="10.5" fill="#fbbf24">Flushed by router gen counter</text>
+
+  <!-- BOTTOM BAND: WORM & Harness -->
+  <rect x="28" y="318" width="1104" height="204" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="38" y="318" width="1084" height="3.5" rx="1.75" fill="#a855f7"/>
+  <text x="48" y="348" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#e9d5ff">Immutable Vaults &amp; Honest Agent Harnesses</text>
+
+  <!-- Left card: ZFS WORM -->
+  <rect x="48" y="366" width="522" height="136" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="64" y="391" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#a7f3d0">EluvixOS Vault: Kernel-Enforced ZFS WORM Holds</text>
+  <rect x="64" y="405" width="490" height="34" rx="6" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+  <text x="78" y="426" font-family="ui-monospace, monospace" font-size="10.4" fill="#bae6fd">Daily snapshot: vaultdata@vault-worm-YYYYMMDD</text>
+  <rect x="64" y="445" width="490" height="34" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="78" y="466" font-family="ui-monospace, monospace" font-size="10.4" fill="#6ee7b7">zfs hold -r eluvixos_worm -&gt; blocks destroy for 30d</text>
+  <text x="64" y="495" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">Protects embedded PBS (:8007) &amp; SeaweedFS (:8333)</text>
+
+  <!-- Right card: cai diff-first harness -->
+  <rect x="590" y="366" width="522" height="136" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="606" y="391" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#67e8f9">Eluvix Router: cai Harness Treats git diff as Truth</text>
+  <rect x="606" y="405" width="490" height="34" rx="6" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+  <text x="620" y="426" font-family="ui-monospace, monospace" font-size="10.4" fill="#fecdd3">Trap: dead-gateway retries can still exit 0 (0 edits)</text>
+  <rect x="606" y="445" width="490" height="34" rx="6" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+  <text x="620" y="466" font-family="ui-monospace, monospace" font-size="10.4" fill="#bae6fd">Fix: git diff before/after · strip OPENAI_* · no --yolo</text>
+  <text x="606" y="495" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">Usage measured from request_logs, never char estimates</text>
+</svg>
