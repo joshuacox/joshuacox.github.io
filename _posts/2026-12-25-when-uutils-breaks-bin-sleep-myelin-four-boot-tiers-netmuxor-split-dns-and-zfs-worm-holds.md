@@ -1,6 +1,6 @@
 ---
 title: "When uutils Breaks /bin/sleep, Myelin's Four Boot Tiers, Split-DNS, and ZFS WORM Holds"
-published: false
+published: true
 layout: post
 disqus: yes
 fbcomments: no
@@ -88,7 +88,7 @@ zfs hold -r "$HOLD_TAG" "$_today_snap" 2>/dev/null || true
 Only after a snapshot ages past `RETENTION_DAYS` does the script call `zfs release -r` and prune it.
 
 ### Treating `git diff` as the Source of Truth
-Over in [`Eluvixos/router`](https://github.com/Eluvixos/router), wiring up the `cai` batch coding-agent harness surfaced a subtle automation trap: **a dead-gateway retry can still exit `0` with zero edits**. So the harness snapshots `git status` and `git diff` before and after every run, separates pre-existing dirty files, strips ambient `OPENAI_*` env vars, refuses `--yolo`, and measures real token usage from `request_logs` instead of guessing from character counts. (Meanwhile, [`axonwall/axonwall#352`](https://github.com/axonwall/axonwall/pull/352) closed a neat audit gap by masking pending fleet pairing codes as `•••-•••` everywhere after initial creation.)
+Over in [`Eluvixos/router#89`](https://github.com/Eluvixos/router/pull/89) (open, not yet merged — its live gateway checks haven't run), wiring up the `cai` batch coding-agent harness surfaced a subtle automation trap: **a dead-gateway retry can still exit `0` with zero edits**. So the harness snapshots `git status` and `git diff` before and after every run, separates pre-existing dirty files, strips ambient `OPENAI_*` env vars, refuses `--yolo`, and measures real token usage from `request_logs` instead of guessing from character counts. (Meanwhile, [`axonwall/axonwall#352`](https://github.com/axonwall/axonwall/pull/352) closed a neat audit gap by masking pending fleet pairing codes as `•••-•••` everywhere after initial creation.)
 
 ![Dark macro editorial illustration showing an obsidian optical prism splitting incoming light into emerald, cyan, and amber armored fiber trunks on the left, beside a neat stack of glowing emerald glass snapshot plates locked inside a dark-titanium vault by golden retention clamps on the right](/img/2026-12-25-split-dns-prism-and-zfs-worm-vault.jpg)
 
