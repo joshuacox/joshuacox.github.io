@@ -71,3 +71,33 @@ for (const file of files) {
 }
 
 console.log(`Generated ${redirectCount} redirect stubs.`);
+
+const externalRedirectsPath = path.join(process.cwd(), 'scripts', 'devlog-redirects.json');
+if (fs.existsSync(externalRedirectsPath)) {
+  const externalRedirects = JSON.parse(fs.readFileSync(externalRedirectsPath, 'utf8'));
+  let extCount = 0;
+  for (const { from, to } of externalRedirects) {
+    const cleanFrom = String(from).replace(/^\/+/, '');
+    const outTarget = path.join(OUT_DIR, cleanFrom);
+    const targetFilePath = cleanFrom.endsWith('.html')
+      ? outTarget
+      : path.join(outTarget, 'index.html');
+    fs.mkdirSync(path.dirname(targetFilePath), { recursive: true });
+    const htmlContent = `<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Moved to joshuacox/devlogs</title>
+    <link rel="canonical" href="${to}">
+    <meta http-equiv="refresh" content="0; url=${to}">
+  </head>
+  <body>
+    <h1>Moved</h1>
+    <p>This AI-assisted daily devlog moved to <a href="${to}">${to}</a>.</p>
+  </body>
+</html>`;
+    fs.writeFileSync(targetFilePath, htmlContent);
+    extCount++;
+  }
+  console.log(`Generated ${extCount} external devlog redirect stubs.`);
+}

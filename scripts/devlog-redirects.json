@@ -1,0 +1,170 @@
+[
+  {
+    "from": "/blog/2026/12/01/ring0-ebpf-barriers-netflow-flood-gates-and-fail-closed-seams/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-01-ring0-ebpf-barriers-netflow-flood-gates-and-fail-closed-seams.md"
+  },
+  {
+    "from": "/2026/12/01/ring0-ebpf-barriers-netflow-flood-gates-and-fail-closed-seams/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-01-ring0-ebpf-barriers-netflow-flood-gates-and-fail-closed-seams.md"
+  },
+  {
+    "from": "/blog/2026/12/02/signed-kexec-hardened-mcp-android-appops-and-nvfp4-reality-checks/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-02-signed-kexec-hardened-mcp-android-appops-and-nvfp4-reality-checks.md"
+  },
+  {
+    "from": "/2026/12/02/signed-kexec-hardened-mcp-android-appops-and-nvfp4-reality-checks/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-02-signed-kexec-hardened-mcp-android-appops-and-nvfp4-reality-checks.md"
+  },
+  {
+    "from": "/blog/2026/12/03/closing-the-blind-spots-orphaned-pipes-zero-patch-scim-honest-ui/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-03-closing-the-blind-spots-orphaned-pipes-zero-patch-scim-honest-ui.md"
+  },
+  {
+    "from": "/2026/12/03/closing-the-blind-spots-orphaned-pipes-zero-patch-scim-honest-ui/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-03-closing-the-blind-spots-orphaned-pipes-zero-patch-scim-honest-ui.md"
+  },
+  {
+    "from": "/blog/2026/12/04/breaking-the-hbm-wall-kexec-etxtbsy-hidden-5s-stalls-and-honest-clusters/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-04-breaking-the-hbm-wall-kexec-etxtbsy-hidden-5s-stalls-and-honest-clusters.md"
+  },
+  {
+    "from": "/2026/12/04/breaking-the-hbm-wall-kexec-etxtbsy-hidden-5s-stalls-and-honest-clusters/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-04-breaking-the-hbm-wall-kexec-etxtbsy-hidden-5s-stalls-and-honest-clusters.md"
+  },
+  {
+    "from": "/blog/2026/12/05/zero-server-apt-af-packet-dhcp-failover-guards-and-46-adapter-seams/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-05-zero-server-apt-af-packet-dhcp-failover-guards-and-46-adapter-seams.md"
+  },
+  {
+    "from": "/2026/12/05/zero-server-apt-af-packet-dhcp-failover-guards-and-46-adapter-seams/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-05-zero-server-apt-af-packet-dhcp-failover-guards-and-46-adapter-seams.md"
+  },
+  {
+    "from": "/blog/2026/12/06/silicon-sockets-and-silent-traps-gh200-64k-pages-46-audit-seams-bpf-lsm-and-ipv6-xdp/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-06-silicon-sockets-and-silent-traps-gh200-64k-pages-46-audit-seams-bpf-lsm-and-ipv6-xdp.md"
+  },
+  {
+    "from": "/2026/12/06/silicon-sockets-and-silent-traps-gh200-64k-pages-46-audit-seams-bpf-lsm-and-ipv6-xdp/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-06-silicon-sockets-and-silent-traps-gh200-64k-pages-46-audit-seams-bpf-lsm-and-ipv6-xdp.md"
+  },
+  {
+    "from": "/blog/2026/12/07/swapping-engines-mid-flight-libvirt-uki-udp-socket-internals-resigned-docs-and-honest-containers/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-07-swapping-engines-mid-flight-libvirt-uki-udp-socket-internals-resigned-docs-and-honest-containers.md"
+  },
+  {
+    "from": "/2026/12/07/swapping-engines-mid-flight-libvirt-uki-udp-socket-internals-resigned-docs-and-honest-containers/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-07-swapping-engines-mid-flight-libvirt-uki-udp-socket-internals-resigned-docs-and-honest-containers.md"
+  },
+  {
+    "from": "/blog/2026/12/08/glowing-wires-modular-plugins-three-missing-awaits-sovereign-wrist-mesh-and-virtqemud/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-08-glowing-wires-modular-plugins-three-missing-awaits-sovereign-wrist-mesh-and-virtqemud.md"
+  },
+  {
+    "from": "/2026/12/08/glowing-wires-modular-plugins-three-missing-awaits-sovereign-wrist-mesh-and-virtqemud/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-08-glowing-wires-modular-plugins-three-missing-awaits-sovereign-wrist-mesh-and-virtqemud.md"
+  },
+  {
+    "from": "/blog/2026/12/09/pinned-sockets-zero-trust-agents-sni-multiplexers-autonomous-pentests-and-wrist-intents/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-09-pinned-sockets-zero-trust-agents-sni-multiplexers-autonomous-pentests-and-wrist-intents.md"
+  },
+  {
+    "from": "/2026/12/09/pinned-sockets-zero-trust-agents-sni-multiplexers-autonomous-pentests-and-wrist-intents/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-09-pinned-sockets-zero-trust-agents-sni-multiplexers-autonomous-pentests-and-wrist-intents.md"
+  },
+  {
+    "from": "/blog/2026/12/10/nine-security-fixes-bgp-looking-glass-tsnet-multi-tailnet-muxing-scm-rights-and-rwo-k3s-rollouts/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-10-nine-security-fixes-bgp-looking-glass-tsnet-multi-tailnet-muxing-scm-rights-and-rwo-k3s-rollouts.md"
+  },
+  {
+    "from": "/2026/12/10/nine-security-fixes-bgp-looking-glass-tsnet-multi-tailnet-muxing-scm-rights-and-rwo-k3s-rollouts/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-10-nine-security-fixes-bgp-looking-glass-tsnet-multi-tailnet-muxing-scm-rights-and-rwo-k3s-rollouts.md"
+  },
+  {
+    "from": "/blog/2026/12/13/btrfs-sdev-bpf-lsm-sixty-four-audit-fixes-capability-contracts-10gbase-t-phy-traps-and-etcd-raft-recovery/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-13-btrfs-sdev-bpf-lsm-sixty-four-audit-fixes-capability-contracts-10gbase-t-phy-traps-and-etcd-raft-recovery.md"
+  },
+  {
+    "from": "/2026/12/13/btrfs-sdev-bpf-lsm-sixty-four-audit-fixes-capability-contracts-10gbase-t-phy-traps-and-etcd-raft-recovery/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-13-btrfs-sdev-bpf-lsm-sixty-four-audit-fixes-capability-contracts-10gbase-t-phy-traps-and-etcd-raft-recovery.md"
+  },
+  {
+    "from": "/blog/2026/12/14/ldap-code-49-vs-503-edge-uki-v020-zones-tag-materializer-openebs-rbac-and-bridge-ko-rarp/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-14-ldap-code-49-vs-503-edge-uki-v020-zones-tag-materializer-openebs-rbac-and-bridge-ko-rarp.md"
+  },
+  {
+    "from": "/2026/12/14/ldap-code-49-vs-503-edge-uki-v020-zones-tag-materializer-openebs-rbac-and-bridge-ko-rarp/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-14-ldap-code-49-vs-503-edge-uki-v020-zones-tag-materializer-openebs-rbac-and-bridge-ko-rarp.md"
+  },
+  {
+    "from": "/blog/2026/12/15/135-security-fixes-fail-closed-routers-ha-standby-fencing-live-build-klipper-443-and-self-healing-datastore/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-15-135-security-fixes-fail-closed-routers-ha-standby-fencing-live-build-klipper-443-and-self-healing-datastore.md"
+  },
+  {
+    "from": "/2026/12/15/135-security-fixes-fail-closed-routers-ha-standby-fencing-live-build-klipper-443-and-self-healing-datastore/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-15-135-security-fixes-fail-closed-routers-ha-standby-fencing-live-build-klipper-443-and-self-healing-datastore.md"
+  },
+  {
+    "from": "/blog/2026/12/16/the-lab-always-wins-ldap-newlines-ssha512-reused-esps-oci-helmcharts-sbsign-uki-and-http11-derp/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-16-the-lab-always-wins-ldap-newlines-ssha512-reused-esps-oci-helmcharts-sbsign-uki-and-http11-derp.md"
+  },
+  {
+    "from": "/2026/12/16/the-lab-always-wins-ldap-newlines-ssha512-reused-esps-oci-helmcharts-sbsign-uki-and-http11-derp/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-16-the-lab-always-wins-ldap-newlines-ssha512-reused-esps-oci-helmcharts-sbsign-uki-and-http11-derp.md"
+  },
+  {
+    "from": "/blog/2026/12/17/when-ebpf-tried-to-blackhole-1-1-1-1-kernel-dns-hints-ja4t-bpf-lsm-sha256-git-and-per-config-checksums/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-17-when-ebpf-tried-to-blackhole-1-1-1-1-kernel-dns-hints-ja4t-bpf-lsm-sha256-git-and-per-config-checksums.md"
+  },
+  {
+    "from": "/2026/12/17/when-ebpf-tried-to-blackhole-1-1-1-1-kernel-dns-hints-ja4t-bpf-lsm-sha256-git-and-per-config-checksums/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-17-when-ebpf-tried-to-blackhole-1-1-1-1-kernel-dns-hints-ja4t-bpf-lsm-sha256-git-and-per-config-checksums.md"
+  },
+  {
+    "from": "/blog/2026/12/19/slow-drip-tls-retransmits-retryable-fleet-sync-litert-antigravity-harnesses-and-four-layer-wireguard-debugging/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-19-slow-drip-tls-retransmits-retryable-fleet-sync-litert-antigravity-harnesses-and-four-layer-wireguard-debugging.md"
+  },
+  {
+    "from": "/2026/12/19/slow-drip-tls-retransmits-retryable-fleet-sync-litert-antigravity-harnesses-and-four-layer-wireguard-debugging/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-19-slow-drip-tls-retransmits-retryable-fleet-sync-litert-antigravity-harnesses-and-four-layer-wireguard-debugging.md"
+  },
+  {
+    "from": "/blog/2026/12/20/when-even-root-gets-eacces-atomic-fs-ioc-setflags-age-handoff-veth-eth0-collisions-netmuxor-v02-and-pyav-19/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-20-when-even-root-gets-eacces-atomic-fs-ioc-setflags-age-handoff-veth-eth0-collisions-netmuxor-v02-and-pyav-19.md"
+  },
+  {
+    "from": "/2026/12/20/when-even-root-gets-eacces-atomic-fs-ioc-setflags-age-handoff-veth-eth0-collisions-netmuxor-v02-and-pyav-19/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-20-when-even-root-gets-eacces-atomic-fs-ioc-setflags-age-handoff-veth-eth0-collisions-netmuxor-v02-and-pyav-19.md"
+  },
+  {
+    "from": "/blog/2026/12/22/when-sighup-wont-rebind-snmpd-kexec-dmi-guards-four-vllm-router-bugs-and-uki-ebpf-sensors/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-22-when-sighup-wont-rebind-snmpd-kexec-dmi-guards-four-vllm-router-bugs-and-uki-ebpf-sensors.md"
+  },
+  {
+    "from": "/2026/12/22/when-sighup-wont-rebind-snmpd-kexec-dmi-guards-four-vllm-router-bugs-and-uki-ebpf-sensors/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-22-when-sighup-wont-rebind-snmpd-kexec-dmi-guards-four-vllm-router-bugs-and-uki-ebpf-sensors.md"
+  },
+  {
+    "from": "/blog/2026/12/23/1016-silent-audio-packets-multidc-topology-lod-safe-caldav-and-racing-vitest-workers/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-23-1016-silent-audio-packets-multidc-topology-lod-safe-caldav-and-racing-vitest-workers.md"
+  },
+  {
+    "from": "/2026/12/23/1016-silent-audio-packets-multidc-topology-lod-safe-caldav-and-racing-vitest-workers/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-23-1016-silent-audio-packets-multidc-topology-lod-safe-caldav-and-racing-vitest-workers.md"
+  },
+  {
+    "from": "/blog/2026/12/24/zero-shell-pid1-apis-raw-cpp17-dns-vanishing-runners-and-signed-ai-scopes/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-24-zero-shell-pid1-apis-raw-cpp17-dns-vanishing-runners-and-signed-ai-scopes.md"
+  },
+  {
+    "from": "/2026/12/24/zero-shell-pid1-apis-raw-cpp17-dns-vanishing-runners-and-signed-ai-scopes/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-24-zero-shell-pid1-apis-raw-cpp17-dns-vanishing-runners-and-signed-ai-scopes.md"
+  },
+  {
+    "from": "/blog/2026/12/25/when-uutils-breaks-bin-sleep-myelin-four-boot-tiers-netmuxor-split-dns-and-zfs-worm-holds/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-25-when-uutils-breaks-bin-sleep-myelin-four-boot-tiers-netmuxor-split-dns-and-zfs-worm-holds.md"
+  },
+  {
+    "from": "/2026/12/25/when-uutils-breaks-bin-sleep-myelin-four-boot-tiers-netmuxor-split-dns-and-zfs-worm-holds/",
+    "to": "https://joshuacox.github.io/devlogs/posts/2026-12-25-when-uutils-breaks-bin-sleep-myelin-four-boot-tiers-netmuxor-split-dns-and-zfs-worm-holds.md"
+  }
+]
