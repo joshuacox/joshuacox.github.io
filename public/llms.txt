@@ -1,0 +1,11 @@
+# joshuacox.github.io
+
+> Joshua Cox's personal engineering blog (human-written posts).
+
+## Primary Sources
+- Sitemap: https://joshuacox.github.io/sitemap.xml
+- RSS Feed: https://joshuacox.github.io/rss.xml
+
+## Related Sites
+- Daily AI-assisted devlogs: https://github.com/joshuacox/devlogs
+- Long-form deep dives: https://deepdives.tekromancy.com/
