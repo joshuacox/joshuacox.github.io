@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" role="img" aria-label="Side-by-side diagram showing the /run tmpfs reboot deadlock and snapper --ambit classic rollback on the left, and Btrfs copy-on-write etcd latency dropping from 1,932 ms to 362 ms after applying chattr +C NOCOW on the right">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="540" rx="18" fill="url(#bgGrad2)"/>
+  <rect x="14" y="14" width="1132" height="512" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="28" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#f43f5e">EPHEMERAL STATE &amp; FILESYSTEM PHYSICS</text>
+  <text x="28" y="72" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#f8fafc">The /run tmpfs Deadlock &amp; Btrfs's 5.3× etcd CoW Tax</text>
+
+  <!-- LEFT PANEL: /run tmpfs Deadlock -->
+  <rect x="28" y="96" width="540" height="416" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="38" y="96" width="520" height="3.5" rx="1.75" fill="#f43f5e"/>
+  <text x="50" y="128" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#fda4af">How a Reboot Turned Into a Catch-22</text>
+
+  <rect x="50" y="148" width="496" height="62" rx="8" fill="#3b0d14" stroke="#f43f5e" stroke-width="1.1"/>
+  <text x="68" y="175" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#fecdd3">1. Edge VM pointed at /run/libvirt/qemu/...</text>
+  <text x="68" y="196" font-family="ui-monospace, monospace" font-size="10.6" fill="#fda4af">Cloud-Init seeds AND .efi kernel lived on tmpfs</text>
+
+  <rect x="296.5" y="210" width="3" height="14" fill="#f43f5e"/>
+  <polygon points="291,223 305,223 298,231" fill="#f43f5e"/>
+
+  <rect x="50" y="232" width="496" height="62" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1.1"/>
+  <text x="68" y="259" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#fde68a">2. Reboot wipes /run -&gt; VM won't start</text>
+  <text x="68" y="280" font-family="ui-monospace, monospace" font-size="10.6" fill="#fcd34d">No Edge VM -&gt; no WAN -&gt; can't curl missing .efi</text>
+
+  <rect x="296.5" y="294" width="3" height="14" fill="#f59e0b"/>
+  <polygon points="291,307 305,307 298,315" fill="#f59e0b"/>
+
+  <rect x="50" y="316" width="496" height="62" rx="8" fill="#2e1065" stroke="#a855f7" stroke-width="1.1"/>
+  <text x="68" y="343" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#e9d5ff">3. snapper rollback hit a second trap</text>
+  <text x="68" y="364" font-family="ui-monospace, monospace" font-size="10.6" fill="#d8b4fe">Unknown default subvolume blocked plain rollback</text>
+
+  <rect x="296.5" y="378" width="3" height="14" fill="#10b981"/>
+  <polygon points="291,391 305,391 298,399" fill="#10b981"/>
+
+  <rect x="50" y="400" width="496" height="86" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="68" y="429" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#a7f3d0">Recovery + Permanent Fix</text>
+  <text x="68" y="451" font-family="ui-monospace, monospace" font-size="10.6" fill="#6ee7b7">snapper --ambit classic rollback &lt;snap&gt;</text>
+  <text x="68" y="471" font-family="ui-monospace, monospace" font-size="10.4" fill="#d1fae5">Recreate VM assets pre-start via systemd boot unit</text>
+
+  <!-- RIGHT PANEL: Btrfs CoW vs NOCOW Bar Chart -->
+  <rect x="592" y="96" width="540" height="416" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="602" y="96" width="520" height="3.5" rx="1.75" fill="#06b6d4"/>
+  <text x="614" y="128" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#67e8f9">etcd Latency on Btrfs: CoW vs chattr +C (NOCOW)</text>
+
+  <!-- Chart Panel -->
+  <rect x="614" y="148" width="496" height="232" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+
+  <!-- Bar 1: Btrfs CoW (1932 ms -> full width 390px) -->
+  <text x="634" y="180" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#fecdd3">Btrfs default (CoW on etcd WAL)</text>
+  <rect x="634" y="191" width="456" height="28" rx="6" fill="#1e293b"/>
+  <rect x="634" y="191" width="388" height="28" rx="6" fill="#f43f5e"/>
+  <text x="1032" y="209" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#fda4af">1,932 ms</text>
+
+  <!-- Bar 2: Btrfs NOCOW (362 ms -> 73px) -->
+  <text x="634" y="250" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#a7f3d0">After chattr +C + --reflink=never</text>
+  <rect x="634" y="261" width="456" height="28" rx="6" fill="#1e293b"/>
+  <rect x="634" y="261" width="73" height="28" rx="6" fill="#10b981"/>
+  <text x="717" y="279" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#6ee7b7">362 ms (5.3× faster)</text>
+
+  <!-- Bar 3: ZFS peer range (6-116 ms -> 23px max) -->
+  <text x="634" y="320" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#bae6fd">Sibling ZFS cluster nodes (range)</text>
+  <rect x="634" y="331" width="456" height="28" rx="6" fill="#1e293b"/>
+  <rect x="634" y="331" width="23" height="28" rx="6" fill="#06b6d4"/>
+  <text x="667" y="349" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#67e8f9">6 – 116 ms</text>
+
+  <!-- Bonus Note Boxes -->
+  <rect x="614" y="396" width="496" height="44" rx="7" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+  <text x="862" y="422" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.6" fill="#bae6fd">Draining overloaded node: load avg 152.5 -&gt; 3.39</text>
+
+  <rect x="614" y="448" width="496" height="40" rx="7" fill="#131c31" stroke="#334155" stroke-width="1"/>
+  <text x="862" y="472" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.4" fill="#cbd5e1">Always set +C on fresh empty db/etcd dir before copy</text>
+</svg>

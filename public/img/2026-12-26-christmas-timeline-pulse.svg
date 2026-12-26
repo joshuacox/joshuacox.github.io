@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 470" width="1160" height="470" role="img" aria-label="Overview of the four-act Christmas Day systems-engineering postmortem: /run tmpfs evaporation plus snapper ambit rollback, severing a remote gateway with a partial patch, Btrfs etcd CoW latency and missing nfs-common under load 152.5, and halting the v0.33.0 rollout at node one of five">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="headerBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="35%" stop-color="#f59e0b"/>
+      <stop offset="70%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="470" rx="18" fill="url(#bgGrad)"/>
+  <rect x="14" y="14" width="1132" height="442" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="36" y="34" width="1088" height="3" rx="1.5" fill="url(#headerBar)" opacity="0.88"/>
+
+  <text x="36" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.4" fill="#fb7185">POSTMORTEM  //  DEC 25-26, 2026</text>
+  <text x="36" y="94" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="22.5" font-weight="700" fill="#f8fafc">Two Data Centers, One Christmas: Four Acts of Honest Failure</text>
+
+  <!-- Row 1 -->
+  <g>
+    <rect x="36" y="122" width="1088" height="66" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="36" y="128" width="5" height="54" rx="2.5" fill="#f43f5e"/>
+    <text x="60" y="150" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#fb7185">01 · /run tmpfs</text>
+    <text x="60" y="170" font-family="ui-monospace, monospace" font-size="11" fill="#64748b">Site #1 · 06:28</text>
+    <rect x="252" y="136" width="1.5" height="38" fill="#1e293b"/>
+    <text x="274" y="150" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#f1f5f9">Hosted edge VM seeds &amp; .efi kernel vanished on reboot</text>
+    <text x="274" y="171" font-family="ui-monospace, monospace" font-size="11.5" fill="#94a3b8">No net to curl a replacement · snapper needed --ambit classic rollback</text>
+    <rect x="934" y="138" width="172" height="34" rx="8" fill="#3b0d14" stroke="#f43f5e" stroke-width="1"/>
+    <text x="1020" y="159" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#fecdd3">SITE #1 DOWN</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g>
+    <rect x="36" y="202" width="1088" height="66" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="36" y="208" width="5" height="54" rx="2.5" fill="#f59e0b"/>
+    <text x="60" y="230" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#fbbf24">02 · Partial Patch</text>
+    <text x="60" y="250" font-family="ui-monospace, monospace" font-size="11" fill="#64748b">Site #2 · 22:54</text>
+    <rect x="252" y="216" width="1.5" height="38" fill="#1e293b"/>
+    <text x="274" y="230" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#f1f5f9">Repeated the mistake on a remote gateway with no OOB</text>
+    <text x="274" y="251" font-family="ui-monospace, monospace" font-size="11.5" fill="#94a3b8">Unpackaged hotfix missed sibling units · severed remote management</text>
+    <rect x="934" y="218" width="172" height="34" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+    <text x="1020" y="239" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#fde68a">SITE #2 DOWN</text>
+  </g>
+
+  <!-- Row 3 -->
+  <g>
+    <rect x="36" y="282" width="1088" height="66" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="36" y="288" width="5" height="54" rx="2.5" fill="#06b6d4"/>
+    <text x="60" y="310" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#22d3ee">03 · Btrfs &amp; NFS</text>
+    <text x="60" y="330" font-family="ui-monospace, monospace" font-size="11" fill="#64748b">Cluster · 00:00</text>
+    <rect x="252" y="296" width="1.5" height="38" fill="#1e293b"/>
+    <text x="274" y="310" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#f1f5f9">Load 152.5, 1.93s etcd fsync on Btrfs, missing nfs-common</text>
+    <text x="274" y="331" font-family="ui-monospace, monospace" font-size="11.5" fill="#94a3b8">chattr +C cut etcd latency 5.3x (1,932 ms -&gt; 362 ms) · 5 pods fixed</text>
+    <rect x="934" y="298" width="172" height="34" rx="8" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+    <text x="1020" y="319" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#67e8f9">5.3× FASTER</text>
+  </g>
+
+  <!-- Row 4 -->
+  <g>
+    <rect x="36" y="362" width="1088" height="66" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="36" y="368" width="5" height="54" rx="2.5" fill="#10b981"/>
+    <text x="60" y="390" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#34d399">04 · Stop at 1/5</text>
+    <text x="60" y="410" font-family="ui-monospace, monospace" font-size="11" fill="#64748b">v0.33.0 · 02:26</text>
+    <rect x="252" y="376" width="1.5" height="38" fill="#1e293b"/>
+    <text x="274" y="390" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#f1f5f9">First node missed ping/ARP — circuit breaker halted rollout</text>
+    <text x="274" y="411" font-family="ui-monospace, monospace" font-size="11.5" fill="#94a3b8">Other 4 cluster nodes stayed untouched &amp; Ready on v0.30.0</text>
+    <rect x="934" y="378" width="172" height="34" rx="8" fill="#022c22" stroke="#10b981" stroke-width="1"/>
+    <text x="1020" y="399" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#6ee7b7">BLAST = 1 NODE</text>
+  </g>
+</svg>
